@@ -115,3 +115,10 @@
 /* Portfolio to pricing spacing */
 .studio-page .work-gallery{padding-bottom:clamp(8px,1.2vw,18px)}
 .studio-page .work-gallery + .pricing-content{padding-top:clamp(12px,2vw,28px)}
+
+/* Full-width final development row */
+@media(min-width:1001px){
+  .pricing-content [aria-labelledby="services-heading"] > .price-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .pricing-content [aria-labelledby="services-heading"] > .price-grid > .price-card{grid-column:span 2}
+  .pricing-content [aria-labelledby="services-heading"] > .price-grid > .price-card:nth-last-child(-n+2){grid-column:span 3}
+}
