@@ -65,3 +65,26 @@
 
 /* Match the large contact key on the home page. */
 .pricing-content .price-end .price-end-contact{margin-top:clamp(22px,3vw,36px)}
+
+/* Industry solutions */
+.pricing-content .industry-grid{align-items:start}
+.pricing-content .industry-tile.price-card{display:block;padding:0;min-width:0}
+.pricing-content .industry-tile>summary{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:210px;padding:clamp(20px,2.5vw,32px);cursor:pointer;list-style:none}
+.pricing-content .industry-tile>summary::-webkit-details-marker{display:none}
+.pricing-content .industry-tile>summary:focus-visible{outline:2px solid #498ac5;outline-offset:-5px;border-radius:24px}
+.pricing-content .industry-tile>summary h3{font-size:clamp(16px,1.65vw,22px);line-height:1.4;text-wrap:balance}
+.pricing-content .industry-tile>summary .industry-open{display:flex;align-items:center;gap:8px;margin-top:auto;font-size:11px;color:#498ac5}
+.pricing-content .industry-open::after{content:"+";font-size:20px;line-height:1}
+.pricing-content .industry-tile[open] .industry-open::after{content:"−"}
+.pricing-content .industry-tile[open]>summary{min-height:0}
+.pricing-content .industry-details{padding:0 clamp(20px,2.5vw,32px) clamp(20px,2.5vw,32px);display:grid;gap:16px}
+.pricing-content .industry-solution{border-top:1px solid #795e4830;padding-top:15px;min-width:0}
+.pricing-content .industry-solution h4{font-size:12px;font-weight:500;line-height:1.5;margin:0 0 8px}
+.pricing-content .industry-solution p{font-size:11px;line-height:1.8}
+.pricing-content .industry-details .price-table{margin:0;font-size:10px}
+.pricing-content .industry-details .price-table th:last-child,.pricing-content .industry-details .price-table td:last-child{width:34%}
+.pricing-content .industry-details .price-table td{padding-block:12px}
+.pricing-content .industry-details .price-table strong{font-weight:500}
+.pricing-content .industry-details .price-note{margin:0}
+.pricing-content .industry-icon{display:block;width:100px;height:86px;object-fit:contain}
+@media(max-width:600px){.pricing-content .industry-tile>summary{min-height:0;gap:12px}.pricing-content .industry-tile>summary h3{font-size:18px}}
