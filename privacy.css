@@ -58,3 +58,14 @@ html:has(.legal-page){scroll-behavior:smooth}
 .privacy-banner .privacy-actions button[data-accept]{color:var(--brand-brown)}
 .privacy-banner .privacy-actions button[data-reject]{color:var(--brand-blue)}
 .privacy-actions button[data-accept] > .keytop{background:rgba(255,250,240,.01)}
+
+/* Minimal cookie controls — retain the existing STARK LAB palette and Liquid Glass accept key. */
+.privacy-banner{width:min(350px,calc(100% - 48px));padding:12px 14px}
+.privacy-banner p{margin:0 0 3px}
+.privacy-banner .privacy-actions{align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.privacy-banner .privacy-actions button[data-reject]{display:inline-flex;flex:0 0 auto;min-height:36px;padding:4px 3px;background:none;border:0;box-shadow:none;text-decoration:underline;text-underline-offset:3px}
+.privacy-banner .privacy-actions button[data-reject]>.keytop{display:inline;margin:0;padding:0;background:none;box-shadow:none}
+.privacy-banner .privacy-actions button[data-reject]>.keytop::before{display:none}
+.privacy-banner .privacy-actions button[data-accept]{flex:0 0 125px;min-height:36px}
+.privacy-banner .privacy-actions button[data-accept]>.keytop{padding:6px 8px}
+@media(max-width:700px){.privacy-banner{width:min(350px,calc(100% - 24px));padding:12px 14px}}
