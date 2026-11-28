@@ -74,3 +74,8 @@ html:has(.legal-page){scroll-behavior:smooth}
 .privacy-banner{box-sizing:border-box;left:max(10px,env(safe-area-inset-left));right:auto;bottom:max(10px,env(safe-area-inset-bottom));width:min(320px,calc(100% - 20px));padding:9px 11px;border-radius:13px;z-index:1000}
 .privacy-banner p{margin:0 0 2px;line-height:1.45}.privacy-banner .privacy-consent-link{line-height:1.4}
 .privacy-banner .privacy-actions{margin-top:4px;gap:6px}.privacy-banner .privacy-actions button[data-accept]{flex:0 0 96px;min-height:32px}.privacy-banner .privacy-actions button[data-reject]{min-height:32px}.privacy-banner .privacy-actions button[data-accept]>.keytop{padding:4px 6px}
+
+/* Match banquet landing cookie notice dimensions, retaining STARK LAB colors and Liquid Glass. */
+.privacy-banner{box-sizing:border-box;width:min(320px,calc(100% - 20px));padding:10px 12px;border-radius:14px;font-size:12px;line-height:1.4;text-transform:none}
+.privacy-banner p{margin:0 0 5px;font-size:12px;line-height:1.4;text-transform:none}.privacy-banner p a{font-size:inherit;line-height:inherit;text-transform:none;text-decoration:underline}
+.privacy-banner .privacy-actions{margin:0;gap:8px;align-items:center;justify-content:space-between}.privacy-banner .privacy-actions button[data-accept]{flex:0 0 108px;min-height:32px;font-size:12px;text-transform:none}.privacy-banner .privacy-actions button[data-reject]{min-height:32px;padding:3px;font-size:12px;text-transform:none}.privacy-banner .privacy-actions button[data-accept]>.keytop{padding:3px 6px}
