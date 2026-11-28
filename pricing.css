@@ -96,3 +96,13 @@
 .pricing-content .extra-services-card .price-table td{padding-block:18px}
 .pricing-content .extra-services-card .price-table tbody tr:last-child td{border-bottom:0;padding-bottom:0}
 @media(max-width:600px){.pricing-content .extra-services-card{padding:20px 16px}.pricing-content .extra-services-card .price-table td{padding-block:14px}}
+
+/* Two industry categories */
+.pricing-content .industry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pricing-content .industry-group{display:grid;gap:14px;border-top:1px solid #795e4845;padding-top:22px;margin-top:8px;min-width:0}
+.pricing-content .industry-group:first-child{border-top:0;padding-top:0;margin-top:0}
+.pricing-content .industry-group-heading{display:flex;align-items:center;gap:12px}
+.pricing-content .industry-group-heading .industry-icon{width:58px;height:50px;flex:none}
+.pricing-content .industry-group-heading h4{font-size:clamp(14px,1.45vw,20px);font-weight:500;line-height:1.4;margin:0;overflow-wrap:anywhere}
+.pricing-content .industry-group .price-cta{margin-top:4px}
+@media(max-width:600px){.pricing-content .industry-grid{grid-template-columns:minmax(0,1fr)}}
