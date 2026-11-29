@@ -66,6 +66,7 @@
 
 /* Match the large contact key on the home page. */
 .pricing-content .price-end .price-end-contact{margin-top:clamp(22px,3vw,36px)}
+.studio-page .pricing-content .price-end .price-end-contact.mechanical-key{--glass-tint:linear-gradient(145deg,#c8e2ffb3,#8ec5ff65);color:var(--brand-brown)}
 
 /* Industry solutions */
 .pricing-content .industry-grid{align-items:start}
