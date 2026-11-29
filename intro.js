@@ -12,7 +12,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('.back-to-top')?.addEventListener('click', backToTop);
     // The 3D keyboard loads independently; it never gates the intro.
-    import('./keyboard.js?v=printed-logo').catch(() => {});
+    import('./keyboard.js?v=form-focus').catch(() => {});
   }, { once: true });
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');

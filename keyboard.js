@@ -273,7 +273,18 @@ renderer.domElement.addEventListener('pointermove',e=>{renderer.domElement.style
 renderer.domElement.addEventListener('pointerleave',()=>{tiltX=tiltY=0;});
 function releaseAll(){release();keys.forEach(k=>k.down=false);tiltX=tiltY=0;}
 window.addEventListener('blur',releaseAll);
-window.addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;const key=keys.find(k=>String(k.n)===e.key);if(key){e.preventDefault();setDown(key,true);}});
+window.addEventListener('keydown', event => {
+  if (event.defaultPrevented || event.isComposing || event.repeat ||
+      event.metaKey || event.ctrlKey || event.altKey) return;
+  const target = event.target;
+  if (target instanceof Element &&
+      (target.closest('form, input, textarea, select') || target.isContentEditable)) return;
+
+  const key = keys.find(key => String(key.n) === event.key);
+  if (!key) return;
+  event.preventDefault();
+  setDown(key, true);
+});
 window.addEventListener('keyup',e=>setDown(keys.find(k=>String(k.n)===e.key),false));
 for(const button of document.querySelectorAll('[data-key]')){const key=keys.find(k=>k.n===Number(button.dataset.key));button.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();setDown(key,true);}});button.addEventListener('keyup',()=>setDown(key,false));button.addEventListener('blur',()=>setDown(key,false));}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let last=0;
