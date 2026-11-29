@@ -40,3 +40,34 @@
 
 .studio-page .lead-card::before{content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;pointer-events:none;background:linear-gradient(140deg,#ffffffa6,#ffffff26 38%,#795e4838 76%,#ffffff80);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;backdrop-filter:blur(4px);backdrop-filter:url("#glass-ripple")}
 @media(prefers-reduced-transparency:reduce){.studio-page .lead-card{background:#e4eaf0}.studio-page .lead-card::before{backdrop-filter:none}}
+
+/* Individual clear glass field cards. */
+.lead-card :is(label.lead-field,.lead-contact-field){
+  position:relative;isolation:isolate;box-sizing:border-box;
+  padding:14px 16px 10px;gap:6px;
+  border:0;border-radius:18px;background:transparent;box-shadow:none;
+}
+.lead-card :is(label.lead-field,.lead-contact-field)::before{
+  content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(140deg,#ffffffa6,#ffffff26 38%,#795e4838 76%,#ffffff80);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  backdrop-filter:url("#glass-ripple");
+}
+.lead-card :is(label.lead-field,.lead-contact-field)>:is(input:not([type=checkbox]),select,textarea){
+  border:0;border-radius:8px;background:transparent;box-shadow:none;
+  padding:8px 0;min-height:38px;
+}
+.lead-card :is(label.lead-field,.lead-contact-field)>textarea{min-height:112px}
+.lead-card :is(label.lead-field,.lead-contact-field):focus-within{outline:1px solid rgba(73,138,197,.7);outline-offset:2px}
+.lead-card :is(label.lead-field,.lead-contact-field)>:is(input,select,textarea):focus-visible{outline:none}
+@media(max-width:700px){
+  .lead-card :is(label.lead-field,.lead-contact-field){padding:13px 14px 9px;border-radius:16px}
+}
+@media(prefers-reduced-transparency:reduce){
+  .lead-card :is(label.lead-field,.lead-contact-field)::before{backdrop-filter:none}
+}
+@supports not ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
+  .lead-card :is(label.lead-field,.lead-contact-field){border:1px solid rgba(59,36,24,.22)}
+  .lead-card :is(label.lead-field,.lead-contact-field)::before{display:none}
+}
