@@ -22,7 +22,7 @@
     if (telegramDraft) {
       const d = Object.fromEntries(new FormData(form));
       if (d.website) return;
-      const message = ['ЗАЯВКА · STARK LAB','С сайта starklab.art','', 'Имя: '+d.name.trim(), 'Компания / проект: '+(d.company.trim() || '—'), 'Услуга: '+d.service, 'Бюджет: '+d.budget, 'Способ связи: '+d.method, 'Контакт: '+d.contact.trim(), '', 'Описание проекта:', d.details.trim() || '—'].join('\n');
+      const message = ['ЗАЯВКА · STARK LAB','С сайта starklab.art','Согласие на обработку данных: версия 2026-11-29.3','', 'Имя: '+d.name.trim(), 'Компания / проект: '+(d.company.trim() || '—'), 'Услуга: '+d.service, 'Бюджет: '+d.budget, 'Способ связи: '+d.method, 'Контакт: '+d.contact.trim(), '', 'Описание проекта:', d.details.trim() || '—'].join('\n');
       const link = new URL('https://t.me/xxlssss');
       link.searchParams.set('text', message);
       status.textContent = 'Черновик подготовлен. Нажмите «Отправить» в Telegram, чтобы передать заявку. На сайте она не сохранена.';
