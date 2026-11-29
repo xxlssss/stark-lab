@@ -22,7 +22,7 @@ if (!str_starts_with(strtolower($_SERVER['CONTENT_TYPE'] ?? ''), 'application/js
 $raw = file_get_contents('php://input', false, null, 0, 16001);
 if ($raw === false || strlen($raw) > 16000) reply(413, false);
 $data = json_decode($raw, true);
-if (!is_array($data) || ($data['consent'] ?? null) !== true || ($data['consent_version'] ?? null) !== '2026-11-29' || !empty($data['website'])) reply(422, false);
+if (!is_array($data) || ($data['consent'] ?? null) !== true || ($data['consent_version'] ?? null) !== '2026-11-29.2' || !empty($data['website'])) reply(422, false);
 function value(array $data, string $key, int $max, bool $required = false): string {
     $v = $data[$key] ?? '';
     if (!is_string($v)) reply(422, false);
@@ -67,7 +67,7 @@ try {
     $q=$db->prepare('SELECT COUNT(*) FROM rate_limits WHERE key_hash=? AND ts>=?');$q->execute([$key,$now-900]);
     if ((int)$q->fetchColumn()>=5) {$db->exec('ROLLBACK');reply(429,false);}
     $id=bin2hex(random_bytes(8));
-    $payload=json_encode(compact('name','company','service','budget','details','method','contact','utm')+['consent'=>true,'consent_version'=>'2026-11-29','source'=>'starklab.art'],JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
+    $payload=json_encode(compact('name','company','service','budget','details','method','contact','utm')+['consent'=>true,'consent_version'=>'2026-11-29.2','source'=>'starklab.art'],JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
     $q=$db->prepare('INSERT INTO leads(id,created_at,payload) VALUES(?,?,?)');$q->execute([$id,$now,$payload]);
     $q=$db->prepare('INSERT INTO rate_limits(key_hash,ts) VALUES(?,?)');$q->execute([$key,$now]);
     $db->exec('COMMIT');
