@@ -1,0 +1,22 @@
+/* STARK LAB — project enquiry */
+.studio-page .lead-card{box-sizing:border-box;width:min(920px,calc(100% - 32px));margin:clamp(20px,3vw,40px) auto 0;padding:clamp(20px,4vw,44px);text-align:left;color:var(--brand-brown);border:1px solid rgba(255,255,255,.72);border-radius:clamp(24px,4vw,42px);background:linear-gradient(145deg,rgba(255,255,255,.40),rgba(255,255,255,.10) 52%,rgba(142,197,255,.14));box-shadow:inset 0 1px 2px rgba(255,255,255,.6),0 14px 40px rgba(59,36,24,.055);backdrop-filter:blur(16px)}
+.lead-card h3{font-size:clamp(20px,3vw,32px);line-height:1.25;margin:0 0 10px;font-weight:600}
+.lead-card h3 span{color:#498ac5}
+.lead-card .lead-intro{font-size:clamp(12px,1.2vw,15px);line-height:1.7;margin:0 0 24px}
+.lead-card .lead-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;min-width:0}
+.lead-card label.lead-field{display:flex;flex-direction:column;gap:8px;min-width:0;font-size:12px;font-weight:500}
+.lead-card .lead-wide{grid-column:1/-1}
+.lead-card :is(input:not([type=checkbox]),select,textarea){box-sizing:border-box;width:100%;min-width:0;max-width:100%;border:1px solid rgba(255,255,255,.8);border-radius:16px;padding:13px 15px;min-height:48px;background:rgba(255,255,255,.24);box-shadow:inset 0 1px 4px rgba(59,36,24,.045);font:inherit;font-size:14px;color:var(--brand-brown);outline:none}
+.lead-card :is(input,textarea)::placeholder{color:#826c5e}
+.lead-card :is(input,select,textarea,button,a):focus-visible{outline:2px solid #498ac5;outline-offset:3px}
+.lead-card textarea{resize:vertical;min-height:112px}
+.lead-card select{appearance:auto}
+.lead-card .lead-consent{display:flex;align-items:flex-start;gap:10px;font-size:11px;line-height:1.7;font-weight:400}
+.lead-card .lead-consent input{width:18px;height:18px;min-width:18px;margin:2px 0;accent-color:#498ac5}
+.lead-card .lead-consent a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.lead-card .lead-submit{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;border:1px solid rgba(255,255,255,.8);border-radius:18px;min-height:56px;padding:14px 20px;background:linear-gradient(150deg,rgba(142,197,255,.76),rgba(101,168,234,.42));box-shadow:inset 0 1px 3px #ffffff80,0 7px 20px #498ac514;color:#3b2418;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.lead-card .lead-submit svg{width:21px;height:21px;fill:currentColor}
+.lead-card .lead-submit:disabled{opacity:.55;cursor:not-allowed}
+.lead-card .lead-status{margin:0;text-align:center;font-size:12px;line-height:1.6}
+.lead-card .lead-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(max-width:700px){.lead-card .lead-grid{grid-template-columns:minmax(0,1fr);gap:15px}.lead-card :is(input:not([type=checkbox]),select,textarea){font-size:16px}.lead-card .lead-submit{font-size:13px}}
