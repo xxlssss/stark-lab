@@ -22,7 +22,7 @@
     try {
       const data = Object.fromEntries(new FormData(form));
       data.consent = form.elements.consent.checked;
-      data.consent_version = '2026-11-29';
+      data.consent_version = '2026-11-29.2';
       let analytics = false;
       try {
         const saved = JSON.parse(localStorage.getItem('stark.analytics-consent'));
