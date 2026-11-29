@@ -281,3 +281,14 @@
 .pricing-content .subscription-faq summary:focus-visible{border-radius:12px}
 @media(max-width:650px){.pricing-content .subscription-process{grid-template-columns:minmax(0,1fr)}.pricing-content .subscription-process li.price-card{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start;padding:14px}.pricing-content .subscription-process li.price-card strong{font-size:26px}}
 @media(max-width:480px){.pricing-content .subscription-faq{grid-template-columns:minmax(0,1fr)}}
+
+/* Compact subscription benefit tiles, aligned with the smaller process cards. */
+.pricing-content .subscription-benefits{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,14px);align-items:stretch}
+.pricing-content .subscription-benefit.price-card{padding:clamp(12px,1.35vw,18px);gap:8px;border-radius:18px}
+.pricing-content .subscription-benefit svg{width:24px;height:24px}
+.pricing-content .subscription-benefit h3{font-size:clamp(13px,1.3vw,17px);line-height:1.35;letter-spacing:-.025em}
+.pricing-content .subscription-benefit p{font-size:clamp(11px,.95vw,12px);line-height:1.55;margin:0}
+.pricing-content .subscription-benefits-block{margin-top:clamp(24px,3vw,40px)}
+.pricing-content .subscription-benefits-block .subscription-subheading{font-size:clamp(20px,2.35vw,30px);margin:0 0 12px}
+@media(max-width:800px){.pricing-content .subscription-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.pricing-content .subscription-benefits{grid-template-columns:minmax(0,1fr)}}
