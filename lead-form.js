@@ -30,7 +30,7 @@
     if(busy||!token||!endpoint||!form.reportValidity())return;
     const d=Object.fromEntries(new FormData(form));
     if(d.website)return;
-    const data={name:d.name.trim(),company:d.company.trim(),service:d.service,budget:d.budget,details:d.details.trim(),method:d.method,contact:d.contact.trim(),website:d.website,consent:form.elements.consent.checked,consent_version:'2026-11-29.4',token};
+    const data={name:d.name.trim(),company:d.company.trim(),service:d.service,budget:d.budget,details:d.details.trim(),method:d.method,contact:d.contact.trim(),website:d.website,consent:form.elements.consent.checked,consent_version:'2026-11-29.5',token};
     busy=true;sync();status.textContent='Отправляем заявку…';
     try{
       const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',cache:'no-store',body:JSON.stringify(data),signal:AbortSignal.timeout(24000)});
