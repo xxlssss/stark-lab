@@ -147,6 +147,7 @@
 .pricing-content .extra-mini-name{font-size:clamp(10px,1.05vw,14px);font-weight:500;line-height:1.5;overflow-wrap:anywhere}
 .pricing-content .extra-mini-price{font-size:clamp(10px,.95vw,13px);line-height:1.4;margin-top:auto;color:var(--brand-brown)}
 .pricing-content .extra-mini-description{padding:0 clamp(13px,1.5vw,21px) 18px;font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+.pricing-content .extra-mini-card .extra-mini-description,.pricing-content .extra-mini-card .extra-mini-description p,.pricing-content .extra-mini-card .extra-mini-description div,.pricing-content .extra-mini-card .extra-mini-description strong{font-size:12px;line-height:1.65;letter-spacing:inherit}
 .studio-page .pricing-content .extra-services-layout>.price-cta.mechanical-key{width:min(100%,440px);margin:0 auto;--glass-tint:linear-gradient(145deg,#c8e2ffb3,#8ec5ff65);color:var(--brand-brown)}
 @media(max-width:1000px){.pricing-content .extra-mini-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.pricing-content .extra-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pricing-content .extra-mini-card summary{min-height:142px}.pricing-content .extra-mini-name{font-size:11px}}
