@@ -904,10 +904,10 @@ html:has(.studio-page),body.studio-page{height:auto;min-height:100%;overflow-x:c
 }
 .studio-about .studio-founder-card { padding:clamp(22px,4vw,48px); align-items:center; }
 .studio-about .studio-founder-card h3 strong { color:var(--brand-brown); overflow-wrap:anywhere; }
-.studio-about .studio-team-count { padding:clamp(20px,3vw,36px); align-self:start; }
-.studio-about .studio-team-count .team-number { font-size:clamp(90px,12vw,160px); }
+.studio-about .studio-team-count { padding:0; align-self:start; }
+
 .studio-about .studio-role-cards { min-width:0; }
-.studio-about .studio-roles-label { font-size:12px; margin-bottom:12px; }
+.studio-about .studio-roles-label { font-size:12px; margin-bottom:12px; color:#65A8EA; }
 .studio-about .studio-roles-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); list-style:none; padding:0; margin:0; gap:12px; }
 .studio-about .studio-role-card { display:flex; flex-direction:column; gap:7px; padding:clamp(12px,1.7vw,20px); min-width:0; border-radius:18px; }
 .studio-about .studio-role-number { color:#65a8ea; font-size:clamp(24px,2.6vw,38px); font-weight:600; line-height:1.1; }
