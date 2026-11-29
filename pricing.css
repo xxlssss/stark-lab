@@ -297,3 +297,5 @@
 .pricing-content .subscription-plan .subscription-plan-label{min-height:16px;font-size:10px;font-weight:500;line-height:1.5;letter-spacing:.035em;color:#498ac5;margin:0}
 .pricing-content .subscription-plan .subscription-plan-label[aria-hidden="true"]{visibility:hidden}
 @media(max-width:760px){.pricing-content .subscription-plan .subscription-plan-label[aria-hidden="true"]{display:none}}
+
+.pricing-content .subscription-hero .price-eyebrow{color:var(--brand-blue);font-weight:700}
