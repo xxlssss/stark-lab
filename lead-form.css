@@ -1,5 +1,5 @@
 /* STARK LAB — project enquiry */
-.studio-page .lead-card{box-sizing:border-box;width:min(920px,calc(100% - 32px));margin:clamp(20px,3vw,40px) auto 0;padding:clamp(20px,4vw,44px);text-align:left;color:var(--brand-brown);position:relative;isolation:isolate;border:0;border-radius:clamp(24px,4vw,42px);background:linear-gradient(145deg,#c8e2ff65,#8ec5ff0d);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.studio-page .lead-card{box-sizing:border-box;width:min(920px,calc(100% - 32px));margin:clamp(20px,3vw,40px) auto 0;padding:clamp(20px,4vw,44px);text-align:left;color:var(--brand-brown);position:relative;isolation:isolate;border:0;border-radius:24px;background:linear-gradient(145deg,#c8e2ff65,#8ec5ff0d);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .lead-card h3{font-size:clamp(20px,3vw,32px);line-height:1.25;margin:0 0 10px;font-weight:600}
 .lead-card h3 span{color:#498ac5}
 .lead-card .lead-intro{font-size:clamp(12px,1.2vw,15px);line-height:1.7;margin:0 0 24px}
@@ -35,5 +35,8 @@
 /* Static liquid-glass focus; text remains sharp. */
 .lead-card :is(input:not([type=checkbox]),select,textarea):focus{background:transparent;border-color:rgba(59,36,24,.55)}
 
-/* Blue glass tint matches the Internet stores card; no white rim. */
+/* Blue glass tint and rim match the other industries card. */
 .lead-card .lead-contact-modes button[aria-pressed="true"]{font-weight:600}
+
+.studio-page .lead-card::before{content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;pointer-events:none;background:linear-gradient(140deg,#ffffffa6,#ffffff26 38%,#795e4838 76%,#ffffff80);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;backdrop-filter:blur(4px);backdrop-filter:url("#glass-ripple")}
+@media(prefers-reduced-transparency:reduce){.studio-page .lead-card{background:#e4eaf0}.studio-page .lead-card::before{backdrop-filter:none}}
