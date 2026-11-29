@@ -207,3 +207,60 @@
 @media(prefers-reduced-motion:no-preference){
   .pricing-content .service-bento-card.price-card-wide{--price-side:0px;--price-turn:0deg}
 }
+
+/* Subscription offer — dedicated editorial hero, plans and FAQ. */
+.pricing-content .subscription-offer{padding:clamp(22px,4vw,50px)}
+.pricing-content .subscription-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,48px)}
+.pricing-content .subscription-hero h2{font-size:clamp(36px,5.6vw,78px);line-height:1.05;letter-spacing:-.055em;margin:12px 0 22px}
+.pricing-content .subscription-hero .price-intro{max-width:540px;font-size:clamp(13px,1.35vw,17px);line-height:1.7;margin:0}
+.pricing-content .subscription-hero .price-highlight{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;margin:28px 0 8px}
+.pricing-content .subscription-hero .price-highlight>div{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.pricing-content .subscription-hero .price-highlight strong{font-size:clamp(27px,3.65vw,51px);line-height:1.15;white-space:nowrap}
+.pricing-content .subscription-hero .price-highlight>div+div strong{color:var(--brand-brown)}
+.pricing-content .subscription-hero .price-highlight small{font-size:12px;line-height:1.5}
+.pricing-content .subscription-art{display:block;width:100%;height:auto;aspect-ratio:640/430;overflow:visible;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pricing-content .subscription-art:hover{transform:scale(1.025)}
+.pricing-content .subscription-included{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid #795e4829;border-bottom:1px solid #795e4829;padding:20px 0;margin:24px 0 0}
+.pricing-content .subscription-included>div{display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(11px,1.1vw,15px);text-align:center}
+.pricing-content .subscription-included svg,.pricing-content .subscription-benefit svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--brand-brown);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pricing-content .subscription-block{margin-top:clamp(34px,4.5vw,64px)}
+.pricing-content .subscription-offer .subscription-subheading{font-size:clamp(22px,3vw,38px);font-weight:500;line-height:1.25;letter-spacing:-.04em;margin:0 0 16px}
+.pricing-content .subscription-offer .price-subscriptions{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;margin-top:22px}
+.pricing-content .subscription-plan{gap:14px;padding:clamp(18px,2vw,28px)}
+.pricing-content .subscription-plan h3{font-size:clamp(21px,2.5vw,32px);line-height:1.2}
+.pricing-content .subscription-plan .subscription-plan-tag{min-height:3.4em;font-size:13px;line-height:1.6}
+.pricing-content .subscription-plan .price-amount{font-size:clamp(24px,2.7vw,39px);display:flex;flex-direction:column;gap:5px;white-space:nowrap}
+.pricing-content .subscription-plan .price-amount small{font-size:12px;line-height:1.3}
+.pricing-content .subscription-plan .price-zero{color:#498ac5;font-size:11px}
+.pricing-content .subscription-plan.blue{background:linear-gradient(145deg,#c8e2ff8c,#8ec5ff26)}
+.pricing-content .subscription-plan .price-features{flex:1;align-content:start}
+.pricing-content .subscription-plan .price-features li{font-size:12px;line-height:1.65}
+.studio-page .pricing-content .subscription-plan .price-cta.mechanical-key{--glass-tint:linear-gradient(145deg,#fff9f38c,#fff9f320);color:var(--brand-brown);min-height:58px}
+.studio-page .pricing-content .subscription-plan.blue .price-cta.mechanical-key{--glass-tint:linear-gradient(145deg,#c8e2ffb3,#8ec5ff65)}
+.pricing-content .subscription-benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.5vw,20px)}
+.pricing-content .subscription-benefit{gap:12px;padding:clamp(18px,2.4vw,30px)}
+.pricing-content .subscription-benefit h3{font-size:clamp(16px,1.65vw,23px)}
+.pricing-content .subscription-benefit p{font-size:13px;line-height:1.7}
+.pricing-content .subscription-process{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.pricing-content .subscription-process li{display:grid;grid-template-columns:clamp(52px,8vw,102px) minmax(0,1fr);align-items:center;gap:clamp(12px,2vw,28px);padding:20px 0;border-bottom:1px solid #795e4829}
+.pricing-content .subscription-process li:last-child{border-bottom:0}
+.pricing-content .subscription-process strong{font-size:clamp(30px,4vw,54px);font-weight:500;color:#65A8EA;line-height:1}
+.pricing-content .subscription-process h3{font-size:clamp(17px,1.9vw,25px);font-weight:500;margin:0 0 7px}
+.pricing-content .subscription-process p{font-size:13px;line-height:1.7;margin:0}
+.pricing-content .subscription-faq{display:grid;gap:10px}
+.pricing-content .subscription-faq details{border:1px solid #fff9f0a6;border-radius:17px;background:#fff9f238;overflow:hidden}
+.pricing-content .subscription-faq summary{display:flex;justify-content:space-between;align-items:center;gap:14px;cursor:pointer;list-style:none;padding:18px 20px;font-size:clamp(13px,1.3vw,16px);font-weight:500;line-height:1.5}
+.pricing-content .subscription-faq summary::-webkit-details-marker{display:none}
+.pricing-content .subscription-faq summary::after{content:"+";font:400 24px/1 system-ui;flex:none;color:#795c49}
+.pricing-content .subscription-faq details[open] summary::after{content:"−"}
+.pricing-content .subscription-faq summary:focus-visible{outline:2px solid #498ac5;outline-offset:-3px;border-radius:17px}
+.pricing-content .subscription-faq details p{padding:0 20px 20px;margin:0;font-size:13px;line-height:1.75;color:#795c49}
+.pricing-content .subscription-finale{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.pricing-content .subscription-finale .subscription-subheading{margin:0}
+.pricing-content .subscription-finale>p{font-size:14px;line-height:1.6}
+.studio-page .pricing-content .subscription-finale .subscription-final-cta.mechanical-key{display:grid;width:min(100%,550px);margin:14px auto 0;--glass-tint:linear-gradient(145deg,#c8e2ffb3,#8ec5ff65);color:var(--brand-brown)}
+.pricing-content .subscription-final-cta>.keytop{background:linear-gradient(145deg,#c8e2ffb3,#8ec5ff65)}
+@media(max-width:1000px){.pricing-content .subscription-hero{gap:20px}.pricing-content .subscription-offer .price-subscriptions{grid-template-columns:repeat(3,minmax(0,1fr))}.pricing-content .subscription-plan{padding:18px 14px}.pricing-content .subscription-plan .price-amount{font-size:clamp(22px,3vw,30px)}}
+@media(max-width:760px){.pricing-content .subscription-hero{grid-template-columns:minmax(0,1fr)}.pricing-content .subscription-art{max-width:550px;margin:auto}.pricing-content .subscription-offer .price-subscriptions{grid-template-columns:minmax(0,1fr)}.pricing-content .subscription-plan .subscription-plan-tag{min-height:0}.pricing-content .subscription-plan{padding:24px 20px}.pricing-content .subscription-plan .price-amount{font-size:32px}}
+@media(max-width:480px){.pricing-content .subscription-offer{padding:22px 14px}.pricing-content .subscription-included{gap:5px}.pricing-content .subscription-included>div{flex-direction:column;gap:8px;font-size:10px}.pricing-content .subscription-benefits{grid-template-columns:minmax(0,1fr)}.pricing-content .subscription-hero .price-highlight strong{font-size:clamp(25px,7vw,35px)}.pricing-content .subscription-faq summary{padding:15px 13px}.pricing-content .subscription-faq details p{padding:0 13px 15px}}
+@media(prefers-reduced-motion:reduce){.pricing-content .subscription-art{transition:none}.pricing-content .subscription-art:hover{transform:none}}
