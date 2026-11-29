@@ -158,7 +158,7 @@
 .pricing-content [aria-labelledby="services-heading"] > .service-bento-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:clamp(12px,1.5vw,22px)}
 .pricing-content [aria-labelledby="services-heading"] > .service-bento-grid > .service-bento-card,.pricing-content [aria-labelledby="services-heading"] > .service-bento-grid > .service-bento-card:nth-last-child(-n+2){grid-column:auto}
 .pricing-content [aria-labelledby="services-heading"] > .service-bento-grid > .service-bento-card.price-card-wide{grid-column:1/-1}
-.pricing-content .service-bento-card{padding:clamp(20px,2.3vw,32px);gap:12px;overflow:hidden;transform:none;cursor:pointer;transition:background .25s ease}
+.pricing-content .service-bento-card{padding:clamp(20px,2.3vw,32px);gap:12px;overflow:hidden;cursor:pointer;transition:background .25s ease}
 .pricing-content .service-bento-card h3{font-size:clamp(20px,2.1vw,29px);line-height:1.22;min-height:2.44em}
 .pricing-content .service-bento-card .bento-tagline{font-size:clamp(12px,1.05vw,14px);line-height:1.55;min-height:3.1em;color:#795c49}
 .pricing-content .bento-art{display:block;width:100%;height:auto;aspect-ratio:16/10;margin:4px 0;overflow:visible;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -202,3 +202,8 @@
 .studio-page .pricing-content [aria-labelledby="extra-heading"] .extra-services-cta.mechanical-key{display:grid;width:min(100%,550px);margin:0 auto;justify-self:center;align-self:center;grid-column:1/-1;--glass-tint:linear-gradient(145deg,#c8e2ffb3,#8ec5ff65);color:var(--brand-brown)}
 .studio-page .pricing-content [aria-labelledby="extra-heading"] .extra-services-cta-row{display:flex;width:100%;justify-content:center;align-items:center;margin-top:clamp(20px,2vw,30px)}
 .studio-page .pricing-content [aria-labelledby="extra-heading"] .extra-services-cta.mechanical-key > .keytop{background:linear-gradient(145deg,#c8e2ffb3,#8ec5ff65)}
+
+/* Restore scroll-driven appearance of the main Bento service cards. */
+@media(prefers-reduced-motion:no-preference){
+  .pricing-content .service-bento-card.price-card-wide{--price-side:0px;--price-turn:0deg}
+}
