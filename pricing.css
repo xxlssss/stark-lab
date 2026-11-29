@@ -292,3 +292,8 @@
 .pricing-content .subscription-benefits-block .subscription-subheading{font-size:clamp(20px,2.35vw,30px);margin:0 0 12px}
 @media(max-width:800px){.pricing-content .subscription-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:360px){.pricing-content .subscription-benefits{grid-template-columns:minmax(0,1fr)}}
+
+/* Highlight the recommended subscription plan without changing card alignment. */
+.pricing-content .subscription-plan .subscription-plan-label{min-height:16px;font-size:10px;font-weight:500;line-height:1.5;letter-spacing:.035em;color:#498ac5;margin:0}
+.pricing-content .subscription-plan .subscription-plan-label[aria-hidden="true"]{visibility:hidden}
+@media(max-width:760px){.pricing-content .subscription-plan .subscription-plan-label[aria-hidden="true"]{display:none}}
