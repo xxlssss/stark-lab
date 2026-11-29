@@ -7,10 +7,14 @@
   const endpoint=form.dataset.endpoint;
   const syncContact=()=>{
     const email=method.value==='Email',phone=['Телефон','WhatsApp'].includes(method.value);
-    contact.type=email?'email':phone?'tel':'text';
+    const type=email?'email':phone?'tel':'text';
+    if(contact.type!==type)contact.type=type;
     contact.inputMode=email?'email':phone?'tel':'text';
     contact.placeholder=email?'name@example.com':phone?'+7 (___) ___-__-__':'@username или номер телефона';
     contact.autocomplete=email?'email':phone?'tel':'off';
+    contact.autocapitalize='off';
+    contact.spellcheck=false;
+    contact.setAttribute('autocorrect','off');
   };
   const sync=()=>{button.disabled=busy||!endpoint||!token;};
   method.addEventListener('change',syncContact);syncContact();sync();
