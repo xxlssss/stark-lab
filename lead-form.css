@@ -25,3 +25,9 @@
 
 /* Native contact text rendering, including the iOS keyboard. */
 .lead-card input[name="contact"]{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:normal;font-feature-settings:normal;font-variant-ligatures:none;letter-spacing:normal;-webkit-text-fill-color:var(--brand-brown)}
+
+.lead-card .lead-contact-field{display:flex;flex-direction:column;gap:8px;min-width:0;font-size:12px;font-weight:500}
+.lead-card .lead-contact-modes{display:flex;gap:6px;flex-wrap:wrap}
+.lead-card .lead-contact-modes button{font:inherit;font-size:11px;border:1px solid rgba(255,255,255,.8);border-radius:12px;background:rgba(255,255,255,.24);color:var(--brand-brown);padding:9px 12px;cursor:pointer}
+.lead-card .lead-contact-modes button[aria-pressed="true"]{background:rgba(142,197,255,.55);border-color:#8ec5ff}
+.lead-card [data-contact-field][hidden],.lead-card .lead-contact-modes[hidden]{display:none!important}
