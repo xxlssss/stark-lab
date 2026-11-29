@@ -177,7 +177,10 @@
 .pricing-content .service-bento-card.price-card-wide .price-amount{font-size:clamp(24px,3vw,38px)}
 .service-detail-dialog{box-sizing:border-box;width:min(92vw,680px);max-height:88vh;overflow:auto;padding:clamp(24px,4vw,44px);border:1px solid #ffffffba;border-radius:28px;background:#f7efe5;color:var(--brand-brown,#49382d);box-shadow:0 24px 90px #3b241830;font-family:var(--brand-font,system-ui)}
 .service-detail-dialog::backdrop{background:#392c2359;backdrop-filter:blur(12px)}
-.service-detail-dialog .service-dialog-close{position:sticky;top:0;float:right;z-index:2;width:40px;height:40px;border:1px solid #ffffffa0;border-radius:50%;background:#ffffffad;color:inherit;font-size:25px;cursor:pointer}
+.studio-page .service-detail-dialog .service-dialog-close.mechanical-key{position:sticky;top:0;float:right;z-index:2;flex:0 0 48px;width:48px;height:48px;min-height:48px;background:transparent;box-shadow:none;border:0;padding:0;border-radius:14px;color:var(--brand-brown)}
+.service-detail-dialog .service-dialog-close.mechanical-key > .keytop{border-radius:14px}
+.service-detail-dialog .service-dialog-close.mechanical-key svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.studio-page .service-detail-dialog .service-dialog-close.mechanical-key:focus-visible{outline:2px solid var(--brand-brown);outline-offset:3px}
 .service-detail-dialog .service-dialog-art{width:min(100%,340px);margin:0 auto 16px}
 .service-detail-dialog .service-dialog-art .bento-art{width:100%;height:auto;display:block}
 .service-detail-dialog h3{font-size:clamp(24px,4vw,36px);line-height:1.25;letter-spacing:-.04em;margin:0 0 12px}
