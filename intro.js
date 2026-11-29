@@ -1,22 +1,19 @@
 (() => {
   const curtain = document.getElementById('intro-curtain');
   const counter = curtain.querySelector('.intro-progress span');
-  const exitDuration = 350;
-  const duration = 1500 - exitDuration; // Include the curtain exit in the 1.5 s intro.
-  let ready = false;
+  const totalDuration = 800;
+  const exitDuration = 330; // Matches the CSS transition.
+  const duration = totalDuration - exitDuration;
   let frame;
+  let exitTimer;
   let hideTimer;
+  let generation = 0;
 
-  function finishLoading() {
-    ready = true;
-  }
-  window.addEventListener('keyboard:first-frame', finishLoading, { once: true });
   document.addEventListener('DOMContentLoaded', () => {
-    document.querySelector('.back-to-top').addEventListener('click', backToTop);
-    import('./keyboard.js?v=printed-logo').catch(finishLoading);
+    document.querySelector('.back-to-top')?.addEventListener('click', backToTop);
+    // The 3D keyboard loads independently; it never gates the intro.
+    import('./keyboard.js?v=printed-logo').catch(() => {});
   }, { once: true });
-  // Keep the site accessible if the renderer never produces a frame.
-  const timeout = setTimeout(finishLoading, 15000);
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let headline;
@@ -64,33 +61,54 @@
   }
 
   function showCurtain() {
+    const run = ++generation;
     cancelAnimationFrame(frame);
+    clearTimeout(exitTimer);
     clearTimeout(hideTimer);
     curtain.classList.remove('is-leaving');
     counter.textContent = '001';
     curtain.hidden = false;
-    let start;
-    function advance(now) {
-      start ??= now;
-      const progress = Math.min(ready ? 100 : 99, 1 + Math.floor(99 * (now - start) / duration));
-      counter.textContent = String(progress).padStart(3, '0');
-      if (progress < 100) {
-        frame = requestAnimationFrame(advance);
+    const start = performance.now();
+    let leaving = false;
+
+    function hide() {
+      if (run !== generation) return;
+      cancelAnimationFrame(frame);
+      clearTimeout(exitTimer);
+      counter.textContent = '100';
+      curtain.hidden = true;
+    }
+
+    function leave() {
+      if (run !== generation || leaving) return;
+      leaving = true;
+      cancelAnimationFrame(frame);
+      counter.textContent = '100';
+      if (performance.now() - start >= totalDuration || motion.matches) {
+        hide();
         return;
       }
-      clearTimeout(timeout);
-      frame = requestAnimationFrame(() => {
-        curtain.classList.add('is-leaving');
-        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (headline && isHome() && !reducedMotion) {
-          scale = .72;
-          previousTime = now;
-          headline.style.transform = 'scale(.72)';
-          syncScale();
-        }
-        hideTimer = setTimeout(() => { curtain.hidden = true; }, reducedMotion ? 0 : exitDuration);
-      });
+      curtain.classList.add('is-leaving');
+      if (headline && isHome()) {
+        scale = .72;
+        previousTime = performance.now();
+        headline.style.transform = 'scale(.72)';
+        syncScale();
+      }
     }
+
+    function advance(now) {
+      if (run !== generation || leaving) return;
+      const elapsed = now - start;
+      if (elapsed >= totalDuration) return hide();
+      if (elapsed >= duration) return leave();
+      counter.textContent = String(Math.max(1, Math.min(99, 1 + Math.floor(99 * elapsed / duration)))).padStart(3, '0');
+      frame = requestAnimationFrame(advance);
+    }
+
+    // Set both timers from the same start: the final deadline never waits for a frame or asset.
+    hideTimer = setTimeout(hide, totalDuration);
+    exitTimer = setTimeout(leave, duration);
     frame = requestAnimationFrame(advance);
   }
 
