@@ -23,8 +23,8 @@
 
 .lead-card .lead-consent-block{display:grid;gap:5px}.lead-card .lead-consent{font-size:12px;line-height:1.65}.lead-card .lead-policy{margin:0 0 0 28px;font-size:11px;line-height:1.5}.lead-card .lead-policy a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 
-/* Native contact text rendering, including the iOS keyboard. */
-.lead-card input[name="contact"]{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:normal;font-feature-settings:normal;font-variant-ligatures:none;letter-spacing:normal;-webkit-text-fill-color:var(--brand-brown)}
+/* Brand typography for contact fields; retain native input behavior. */
+.lead-card input[name="contact"]{font-family:var(--brand-font);font-variant-numeric:normal;font-feature-settings:normal;font-variant-ligatures:none;letter-spacing:normal;-webkit-text-fill-color:var(--brand-brown)}
 
 .lead-card .lead-contact-field{display:flex;flex-direction:column;gap:8px;min-width:0;font-size:12px;font-weight:500}
 .lead-card .lead-contact-modes{display:flex;gap:6px;flex-wrap:wrap}
