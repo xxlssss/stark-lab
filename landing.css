@@ -882,3 +882,53 @@ html:has(.studio-page),body.studio-page{height:auto;min-height:100%;overflow-x:c
 /* Minimal divider between the Telegram button and approved enquiry form. */
 .studio-page .contact-choice-divider{display:flex;align-items:center;justify-content:center;gap:16px;width:min(320px,calc(100% - 48px));margin:clamp(18px,2.5vw,28px) auto 0;color:#65A8EA;font:500 13px/1.4 var(--brand-font)}
 .studio-page .contact-choice-divider::before,.studio-page .contact-choice-divider::after{content:"";height:1px;flex:1;background:rgba(169,141,123,.38)}
+
+/* Studio section only: reuse the established Liquid Glass language. */
+.studio-about .studio-glass-card {
+  position: relative; isolation: isolate; box-sizing: border-box;
+  border: 0; border-radius: 24px; background: rgba(255,250,240,.10);
+  box-shadow: none;
+}
+.studio-about .studio-glass-blue { background: linear-gradient(145deg,#c8e2ff65,#8ec5ff0d); }
+.studio-about .studio-glass-card::before {
+  content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(140deg,#ffffffa6,#ffffff26 38%,#795e4838 76%,#ffffff80);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);backdrop-filter:url("#glass-ripple");
+}
+.studio-about .studio-profile {
+  width:min(1100px,calc(100% - 32px)); border:0; box-sizing:border-box;
+  margin:var(--studio-gap) auto 0; padding:0; gap:clamp(16px,2.5vw,32px);
+  grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+}
+.studio-about .studio-founder-card { padding:clamp(22px,4vw,48px); align-items:center; }
+.studio-about .studio-founder-card h3 strong { color:var(--brand-brown); overflow-wrap:anywhere; }
+.studio-about .studio-team-count { padding:clamp(20px,3vw,36px); align-self:start; }
+.studio-about .studio-team-count .team-number { font-size:clamp(90px,12vw,160px); }
+.studio-about .studio-role-cards { min-width:0; }
+.studio-about .studio-roles-label { font-size:12px; margin-bottom:12px; }
+.studio-about .studio-roles-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); list-style:none; padding:0; margin:0; gap:12px; }
+.studio-about .studio-role-card { display:flex; flex-direction:column; gap:7px; padding:clamp(12px,1.7vw,20px); min-width:0; border-radius:18px; }
+.studio-about .studio-role-number { color:#65a8ea; font-size:clamp(24px,2.6vw,38px); font-weight:600; line-height:1.1; }
+.studio-about .studio-role-card strong { color:var(--brand-brown); font-size:clamp(11px,1.12vw,16px); font-weight:600; overflow-wrap:anywhere; }
+.studio-about .studio-role-detail { font-size:clamp(10px,.95vw,13px); line-height:1.5; overflow-wrap:anywhere; }
+.studio-about .studio-philosophy { grid-template-columns:minmax(0,1fr); padding:clamp(24px,4.5vw,56px); }
+.studio-about .studio-philosophy .studio-story { max-width:900px; }
+.studio-about .studio-philosophy .studio-lead:first-child { font-size:clamp(23px,3vw,42px); }
+.studio-about .studio-philosophy .studio-lead:first-child .studio-accent { color:var(--brand-brown); }
+@media(max-width:700px) {
+  .studio-about .studio-profile { grid-template-columns:minmax(0,1fr); }
+  .studio-about .studio-team-count { gap:12px; }
+  .studio-about .studio-role-card { padding:14px 12px; }
+  .studio-about .studio-roles-grid { gap:10px; }
+}
+@supports not ((mask-composite:exclude) or (-webkit-mask-composite:xor)) {
+  .studio-about .studio-glass-card { border:1px solid rgba(255,255,255,.55); }
+  .studio-about .studio-glass-card::before { display:none; }
+}
+@media(prefers-reduced-transparency:reduce) {
+  .studio-about .studio-glass-card { background:#eadac6; }
+  .studio-about .studio-glass-blue { background:#cbdce8; }
+  .studio-about .studio-glass-card::before { -webkit-backdrop-filter:none;backdrop-filter:none; }
+}
