@@ -2,22 +2,33 @@
   'use strict';
   const form = document.querySelector('#project-enquiry');
   if (!form) return;
-  const method=form.elements.method,contact=form.elements.contact,button=form.querySelector('button[type=submit]'),status=form.querySelector('.lead-status');
-  let token='',widget=null,busy=false;
+  const method=form.elements.method,button=form.querySelector('button[type=submit]'),status=form.querySelector('.lead-status');
+  const contactModes=form.querySelector('#lead-contact-modes');
+  const contactFields=Array.from(form.querySelectorAll('[data-contact-field]'));
+  const modeButtons=Array.from(contactModes.querySelectorAll('[data-contact-mode]'));
+  let token='',widget=null,busy=false,telegramMode='phone';
   const endpoint=form.dataset.endpoint;
   const syncContact=()=>{
-    const email=method.value==='Email',phone=['Телефон','WhatsApp'].includes(method.value);
-    const type=email?'email':phone?'tel':'text';
-    if(contact.type!==type)contact.type=type;
-    contact.inputMode=email?'email':phone?'tel':'text';
-    contact.placeholder=email?'name@example.com':phone?'+7 (___) ___-__-__':'@username или номер телефона';
-    contact.autocomplete=email?'email':phone?'tel':'off';
-    contact.autocapitalize='off';
-    contact.spellcheck=false;
-    contact.setAttribute('autocorrect','off');
+    const telegram=method.value==='Telegram';
+    const active=method.value==='Email'?'email':telegram?telegramMode:'phone';
+    contactModes.hidden=!telegram;
+    modeButtons.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.contactMode===telegramMode)));
+    contactFields.forEach(el=>{
+      const enabled=el.dataset.contactField===active;
+      el.hidden=!enabled;
+      el.disabled=!enabled;
+      el.required=enabled;
+    });
   };
   const sync=()=>{button.disabled=busy||!endpoint||!token;};
-  method.addEventListener('change',syncContact);syncContact();sync();
+  method.addEventListener('change',syncContact);
+  modeButtons.forEach(el=>el.addEventListener('click',()=>{
+    telegramMode=el.dataset.contactMode;
+    syncContact();
+    const input=contactFields.find(el=>!el.disabled);
+    if(input)input.focus();
+  }));
+  syncContact();sync();
   window.initStarkLeadTurnstile=()=>{
     if(widget!==null||!window.turnstile)return;
     widget=window.turnstile.render('#lead-challenge',{
@@ -40,7 +51,7 @@
       const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',cache:'no-store',body:JSON.stringify(data),signal:AbortSignal.timeout(24000)});
       const result=await res.json();
       if(!res.ok||result.ok!==true)throw Error(result.error||'Не удалось отправить заявку. Попробуйте ещё раз.');
-      form.reset();syncContact();status.textContent='Заявка отправлена! Спасибо, скоро свяжемся с вами.';
+      form.reset();telegramMode='phone';syncContact();status.textContent='Заявка отправлена! Спасибо, скоро свяжемся с вами.';
       try{const saved=JSON.parse(localStorage.getItem('stark.analytics-consent'));if(saved?.choice==='accepted'&&saved.version==='2026-11-15.3'&&Date.now()>=saved.time&&Date.now()-saved.time<180*86400000&&typeof window.ym==='function')window.ym(114258827,'reachGoal','project_enquiry_sent');}catch{}
     }catch(error){status.textContent=error.message==='Failed to fetch'||error.name==='TimeoutError'?'Не удалось подтвердить доставку. Попробуйте ещё раз или напишите в Telegram.':(error.message||'Не удалось отправить заявку.');}
     finally{busy=false;token='';sync();if(widget!==null&&window.turnstile)window.turnstile.reset(widget);}
