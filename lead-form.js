@@ -5,6 +5,7 @@
   const method = form.elements.method, contact = form.elements.contact;
   const button = form.querySelector('button[type=submit]'), status = form.querySelector('.lead-status');
   const endpoint = form.dataset.endpoint;
+  const telegramDraft = form.dataset.delivery === 'telegram-draft';
   const sync = () => {
     const email = method.value === 'Email', phone = ['Телефон','WhatsApp'].includes(method.value);
     contact.type = email ? 'email' : phone ? 'tel' : 'text';
@@ -13,11 +14,21 @@
     contact.autocomplete = email ? 'email' : phone ? 'tel' : 'off';
   };
   method.addEventListener('change', sync); sync();
-  button.disabled = !endpoint;
+  button.disabled = !endpoint && !telegramDraft;
   if(endpoint) status.textContent = 'Поля со звёздочкой обязательны.';
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!endpoint || button.disabled || !form.reportValidity()) return;
+    if ((!endpoint && !telegramDraft) || button.disabled || !form.reportValidity()) return;
+    if (telegramDraft) {
+      const d = Object.fromEntries(new FormData(form));
+      if (d.website) return;
+      const message = ['ЗАЯВКА · STARK LAB','С сайта starklab.art','', 'Имя: '+d.name.trim(), 'Компания / проект: '+(d.company.trim() || '—'), 'Услуга: '+d.service, 'Бюджет: '+d.budget, 'Способ связи: '+d.method, 'Контакт: '+d.contact.trim(), '', 'Описание проекта:', d.details.trim() || '—'].join('\n');
+      const link = new URL('https://t.me/xxlssss');
+      link.searchParams.set('text', message);
+      status.textContent = 'Черновик подготовлен. Нажмите «Отправить» в Telegram, чтобы передать заявку. На сайте она не сохранена.';
+      window.location.assign(link.href);
+      return;
+    }
     button.disabled = true; status.textContent = 'Отправляем заявку…';
     try {
       const data = Object.fromEntries(new FormData(form));
