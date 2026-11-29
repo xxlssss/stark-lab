@@ -39,7 +39,7 @@
 .lead-card .lead-contact-modes button[aria-pressed="true"]{font-weight:600}
 
 .studio-page .lead-card::before{content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;pointer-events:none;background:linear-gradient(140deg,#ffffffa6,#ffffff26 38%,#795e4838 76%,#ffffff80);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;backdrop-filter:blur(4px);backdrop-filter:url("#glass-ripple")}
-@media(prefers-reduced-transparency:reduce){.studio-page .lead-card::before{backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){.studio-page .lead-card{background:#e4eaf0}.studio-page .lead-card::before{backdrop-filter:none}}
 
 /* Individual clear glass field cards. */
 .lead-card :is(label.lead-field,.lead-contact-field){
@@ -70,13 +70,4 @@
 @supports not ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
   .lead-card :is(label.lead-field,.lead-contact-field){border:1px solid rgba(59,36,24,.22)}
   .lead-card :is(label.lead-field,.lead-contact-field)::before{display:none}
-}
-
-
-/* Use the site's neutral paper surface inside each field, with no blue bleed.
-   The glass rim and the transparent input remain separate from this surface. */
-.lead-card :is(label.lead-field,.lead-contact-field){
-  background-color:#e8d7c0;
-  background-image:url("assets/paper.svg"),linear-gradient(120deg,#e5d2ba,#ebdbc6 55%,#e4d0b7);
-  background-blend-mode:soft-light,normal;
 }
