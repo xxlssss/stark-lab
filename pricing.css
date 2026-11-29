@@ -153,3 +153,44 @@
 @media(max-width:700px){.pricing-content .extra-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pricing-content .extra-mini-card summary{min-height:142px}.pricing-content .extra-mini-name{font-size:11px}}
 @supports not ((mask-composite:exclude) or (-webkit-mask-composite:xor)){.pricing-content .extra-mini-card{border:1px solid rgba(255,255,255,.55)}.pricing-content .extra-mini-card::before{display:none}}
 @media(prefers-reduced-transparency:reduce){.pricing-content .extra-mini-card{background:#f2e5d5}.pricing-content .extra-mini-card.extra-mini-blue{background:#e4eaf0}.pricing-content .extra-mini-card::before{backdrop-filter:none}}
+
+/* Main services — large product illustrations and stable Bento layout. */
+.pricing-content [aria-labelledby="services-heading"] > .service-bento-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:clamp(12px,1.5vw,22px)}
+.pricing-content [aria-labelledby="services-heading"] > .service-bento-grid > .service-bento-card,.pricing-content [aria-labelledby="services-heading"] > .service-bento-grid > .service-bento-card:nth-last-child(-n+2){grid-column:auto}
+.pricing-content [aria-labelledby="services-heading"] > .service-bento-grid > .service-bento-card.price-card-wide{grid-column:1/-1}
+.pricing-content .service-bento-card{padding:clamp(20px,2.3vw,32px);gap:12px;overflow:hidden;transform:none;cursor:pointer;transition:background .25s ease}
+.pricing-content .service-bento-card h3{font-size:clamp(20px,2.1vw,29px);line-height:1.22;min-height:2.44em}
+.pricing-content .service-bento-card .bento-tagline{font-size:clamp(12px,1.05vw,14px);line-height:1.55;min-height:3.1em;color:#795c49}
+.pricing-content .bento-art{display:block;width:100%;height:auto;aspect-ratio:16/10;margin:4px 0;overflow:visible;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pricing-content .service-bento-card:hover .bento-art{transform:scale(1.035)}
+.pricing-content .service-bento-card .bento-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;min-width:0}
+.pricing-content .service-bento-card .price-amount{font-size:clamp(19px,2vw,28px);white-space:normal;overflow-wrap:anywhere}
+.pricing-content .bento-more{font:500 12px/1.4 var(--brand-font);display:flex;align-items:center;justify-content:center;gap:7px;border:0;background:transparent;color:var(--brand-brown);cursor:pointer;padding:0;text-align:left;flex-shrink:0}
+.pricing-content .bento-more-mark{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:21px;font-weight:400;background:#ffffff70;border:1px solid #ffffffb0}
+.pricing-content .bento-more:focus-visible,.service-dialog-close:focus-visible{outline:2px solid #498ac5;outline-offset:3px}
+.pricing-content .service-bento-card.price-card-wide{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr auto;column-gap:clamp(16px,4vw,64px);align-items:center;min-height:280px}
+.pricing-content .service-bento-card.price-card-wide h3{grid-column:1;grid-row:1;min-height:0;font-size:clamp(26px,3.4vw,46px)}
+.pricing-content .service-bento-card.price-card-wide .bento-tagline{grid-column:1;grid-row:2;min-height:0}
+.pricing-content .service-bento-card.price-card-wide .bento-art{grid-column:2;grid-row:1/5;margin:0;max-height:350px;align-self:center}
+.pricing-content .service-bento-card.price-card-wide .bento-wide-summary{grid-column:1;grid-row:3;color:#795c49;font-size:clamp(12px,1.15vw,15px);line-height:1.65;align-self:start}
+.pricing-content .service-bento-card.price-card-wide .bento-bottom{grid-column:1;grid-row:4;align-self:end}
+.pricing-content .service-bento-card.price-card-wide .price-amount{font-size:clamp(24px,3vw,38px)}
+.service-detail-dialog{box-sizing:border-box;width:min(92vw,680px);max-height:88vh;overflow:auto;padding:clamp(24px,4vw,44px);border:1px solid #ffffffba;border-radius:28px;background:#f7efe5;color:var(--brand-brown,#49382d);box-shadow:0 24px 90px #3b241830;font-family:var(--brand-font,system-ui)}
+.service-detail-dialog::backdrop{background:#392c2359;backdrop-filter:blur(12px)}
+.service-detail-dialog .service-dialog-close{position:sticky;top:0;float:right;z-index:2;width:40px;height:40px;border:1px solid #ffffffa0;border-radius:50%;background:#ffffffad;color:inherit;font-size:25px;cursor:pointer}
+.service-detail-dialog .service-dialog-art{width:min(100%,340px);margin:0 auto 16px}
+.service-detail-dialog .service-dialog-art .bento-art{width:100%;height:auto;display:block}
+.service-detail-dialog h3{font-size:clamp(24px,4vw,36px);line-height:1.25;letter-spacing:-.04em;margin:0 0 12px}
+.service-detail-dialog .price-amount{font-size:28px;font-weight:500;line-height:1.2;margin:0 0 16px}
+.service-detail-dialog .price-amount small{font-size:12px}
+.service-detail-dialog p{font-size:14px;line-height:1.7;margin:0 0 16px}
+.service-detail-dialog .price-features{display:grid;gap:10px;padding:16px 0 0;border-top:1px solid #795e4830;list-style:none;margin:0 0 20px}
+.service-detail-dialog .price-features li{font-size:13px;line-height:1.6;position:relative;padding-left:20px}
+.service-detail-dialog .price-features li::before{content:"✓";position:absolute;left:0;color:#498ac5}
+.service-detail-dialog .price-duration{font-size:12px;color:#795c49}
+.studio-page .service-detail-dialog .price-cta.mechanical-key{width:100%;height:64px;color:var(--brand-brown);font:500 15px/1.5 var(--brand-font);--glass-tint:linear-gradient(145deg,#c8e2ffb3,#8ec5ff65)}
+.service-detail-dialog .price-cta .keytop{display:flex;align-items:center;justify-content:center;gap:8px}
+.service-detail-dialog .price-cta svg{width:1.25em;height:1.25em;fill:currentColor}
+@media(max-width:1000px){.pricing-content [aria-labelledby="services-heading"] > .service-bento-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pricing-content [aria-labelledby="services-heading"] > .service-bento-grid > .service-bento-card:nth-child(3),.pricing-content [aria-labelledby="services-heading"] > .service-bento-grid > .service-bento-card:last-child{grid-column:1/-1}.pricing-content .service-bento-card:not(.price-card-wide) .bento-art{max-height:240px}}
+@media(max-width:600px){.pricing-content [aria-labelledby="services-heading"] > .service-bento-grid{grid-template-columns:minmax(0,1fr)}.pricing-content .service-bento-card h3,.pricing-content .service-bento-card .bento-tagline{min-height:0}.pricing-content .service-bento-card.price-card-wide{display:flex;flex-direction:column;align-items:stretch;gap:12px}.pricing-content .service-bento-card.price-card-wide .bento-art{order:3;max-height:none}.pricing-content .service-bento-card.price-card-wide .bento-bottom{order:4;align-self:stretch}.pricing-content .service-bento-card.price-card-wide .bento-wide-summary{order:2}}
+@media(prefers-reduced-motion:reduce){.pricing-content .service-bento-card,.pricing-content .bento-art{transition:none}.pricing-content .service-bento-card:hover .bento-art{transform:none}}
