@@ -57,4 +57,3 @@
     finally{busy=false;token='';sync();if(widget!==null&&window.turnstile)window.turnstile.reset(widget);}
   });
 })();
-
