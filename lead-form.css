@@ -20,3 +20,5 @@
 .lead-card .lead-status{margin:0;text-align:center;font-size:12px;line-height:1.6}
 .lead-card .lead-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 @media(max-width:700px){.lead-card .lead-grid{grid-template-columns:minmax(0,1fr);gap:15px}.lead-card :is(input:not([type=checkbox]),select,textarea){font-size:16px}.lead-card .lead-submit{font-size:13px}}
+
+.lead-card .lead-consent-block{display:grid;gap:5px}.lead-card .lead-consent{font-size:12px;line-height:1.65}.lead-card .lead-policy{margin:0 0 0 28px;font-size:11px;line-height:1.5}.lead-card .lead-policy a{color:inherit;text-decoration:underline;text-underline-offset:3px}
