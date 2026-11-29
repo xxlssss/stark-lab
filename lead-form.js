@@ -57,3 +57,41 @@
     finally{busy=false;token='';sync();if(widget!==null&&window.turnstile)window.turnstile.reset(widget);}
   });
 })();
+
+/* The blue glass layer has real transparent cutouts beneath the fields. */
+(() => {
+  const form=document.querySelector('#project-enquiry');
+  const surface=form?.querySelector('.lead-tint-surface');
+  if(!surface)return;
+  const path=surface.querySelector('path');
+  const gradient=surface.querySelector('linearGradient');
+  const fields=Array.from(form.querySelectorAll('label.lead-field,.lead-contact-field'));
+  const roundedRect=(x,y,w,h,r)=>{
+    r=Math.min(r,w/2,h/2);
+    return `M${x+r},${y} H${x+w-r} Q${x+w},${y} ${x+w},${y+r} V${y+h-r} Q${x+w},${y+h} ${x+w-r},${y+h} H${x+r} Q${x},${y+h} ${x},${y+h-r} V${y+r} Q${x},${y} ${x+r},${y} Z`;
+  };
+  function paint(){
+    const base=surface.getBoundingClientRect(),w=base.width,h=base.height;
+    if(!w||!h)return;
+    surface.setAttribute('viewBox',`0 0 ${w} ${h}`);
+    const dx=Math.sin(145*Math.PI/180),dy=-Math.cos(145*Math.PI/180),length=w*Math.abs(dx)+h*Math.abs(dy);
+    gradient.setAttribute('x1',w/2-dx*length/2);
+    gradient.setAttribute('y1',h/2-dy*length/2);
+    gradient.setAttribute('x2',w/2+dx*length/2);
+    gradient.setAttribute('y2',h/2+dy*length/2);
+    const shapes=[roundedRect(0,0,w,h,parseFloat(getComputedStyle(form).borderTopLeftRadius)||24)];
+    fields.forEach(field=>{
+      const box=field.getBoundingClientRect();
+      if(box.width&&box.height)shapes.push(roundedRect(box.left-base.left,box.top-base.top,box.width,box.height,parseFloat(getComputedStyle(field).borderTopLeftRadius)||18));
+    });
+    path.setAttribute('d',shapes.join(' '));
+  }
+  paint();
+  if(typeof ResizeObserver==='function'){
+    const observer=new ResizeObserver(paint);
+    observer.observe(form);
+    fields.forEach(field=>observer.observe(field));
+  }
+  window.addEventListener('resize',paint,{passive:true});
+  document.fonts?.ready.then(paint);
+})();
