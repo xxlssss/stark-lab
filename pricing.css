@@ -329,3 +329,13 @@
 .pricing-content .subscription-comparison .excluded{color:inherit;opacity:.5;font-size:16px;font-weight:400}
 @media(min-width:761px) and (max-width:1000px){.pricing-content .subscription-plan .subscription-comparison{grid-auto-rows:minmax(60px,auto)}.pricing-content .subscription-comparison-row{gap:5px}.pricing-content .subscription-comparison dt,.pricing-content .subscription-comparison dd{font-size:11px}.pricing-content .subscription-comparison dd.detail{white-space:normal;max-width:85px;overflow-wrap:anywhere}}
 @media(max-width:760px){.pricing-content .subscription-plan .subscription-comparison{grid-auto-rows:minmax(42px,auto)}.pricing-content .subscription-comparison dt,.pricing-content .subscription-comparison dd{font-size:13px}}
+
+/* AI service tiers */
+.service-detail-dialog .ai-offer-tiers{display:grid;gap:0;margin:20px 0}
+.service-detail-dialog .ai-offer-tier{border-top:1px solid #795e4830;padding:17px 0;display:grid;gap:7px}
+.service-detail-dialog .ai-offer-tier h4{font-size:15px;font-weight:600;line-height:1.45;margin:0}
+.service-detail-dialog .ai-offer-tier .price-amount{font-size:clamp(23px,4vw,32px);line-height:1.25;margin:0;color:var(--brand-brown,#49382d)}
+.service-detail-dialog .ai-offer-tier p{margin:0;line-height:1.6}
+.service-detail-dialog .ai-offer-tier details{margin-top:5px;font-size:13px}
+.service-detail-dialog .ai-offer-tier summary{cursor:pointer;color:var(--brand-brown,#49382d);font-weight:500;line-height:1.5}
+.service-detail-dialog .ai-offer-tier details .price-features{margin:12px 0 0}
