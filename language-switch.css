@@ -1,0 +1,8 @@
+/* Compact bilingual header control; shared by RU and EN. */
+.studio-page .site-header .header-socials{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:clamp(7px,1vw,16px)}
+.studio-page .site-header .header-language{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:2px;border:1px solid #795e4835;border-radius:12px;padding:3px;background:#fff2;font-size:12px;font-weight:600;line-height:1;letter-spacing:.02em;white-space:nowrap;color:var(--brand-brown,#49382d)}
+.studio-page .site-header .header-language a,.studio-page .site-header .header-language span{display:grid;place-items:center;box-sizing:border-box;width:auto;height:auto;min-width:30px;min-height:32px;padding:4px 6px;border-radius:8px;font-size:inherit;color:inherit;text-decoration:none;background:transparent;transform:none}
+.studio-page .site-header .header-language [aria-current=true]{background:#b4d6f1;color:#203b54}
+.studio-page .site-header .header-language a:hover{background:#ffffff55;transform:none}
+.studio-page .site-header .header-language a:focus-visible{outline:2px solid #498ac5;outline-offset:2px}
+@media(max-width:700px){.studio-page .site-header .header-language{font-size:11px}.studio-page .site-header .header-language a,.studio-page .site-header .header-language span{min-width:28px;min-height:32px}}
