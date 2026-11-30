@@ -274,7 +274,7 @@ renderer.domElement.addEventListener('pointerleave',()=>{tiltX=tiltY=0;});
 function releaseAll(){release();keys.forEach(k=>k.down=false);tiltX=tiltY=0;}
 window.addEventListener('blur',releaseAll);
 window.addEventListener('keydown', event => {
-  if (event.defaultPrevented || event.isComposing || event.repeat ||
+  if (!animating || event.defaultPrevented || event.isComposing || event.repeat ||
       event.metaKey || event.ctrlKey || event.altKey) return;
   const target = event.target;
   if (target instanceof Element &&
@@ -295,8 +295,22 @@ function animate(t){const dt=Math.min((t-last)/1000||.016,.032);last=t;for(const
  }
 }
 let firstFrame = true;
-renderer.setAnimationLoop(animate);
-document.addEventListener('visibilitychange',()=>{releaseAll();last=0;renderer.setAnimationLoop(document.hidden?null:animate);});
+let sceneVisible = false;
+let animating = false;
+function syncAnimation() {
+  const shouldAnimate = sceneVisible && !document.hidden;
+  if (animating === shouldAnimate) return;
+  animating = shouldAnimate;
+  last = 0;
+  if (!animating) releaseAll();
+  renderer.setAnimationLoop(animating ? animate : null);
+}
+const visibilityObserver = new IntersectionObserver(([entry]) => {
+  sceneVisible = entry.isIntersecting;
+  syncAnimation();
+});
+visibilityObserver.observe(root);
+document.addEventListener('visibilitychange', syncAnimation);
 // Fit the mobile view to the case, excluding the wider shadow plane.
 const caseBounds = new THREE.Box3().setFromObject(board);
 function resize() {
@@ -354,22 +368,3 @@ function resize() {
   backdrop.style.top = (bottom - side * 0.81) + 'px';
 }
 new ResizeObserver(resize).observe(root);resize();
-
-
-const panels = [...document.querySelectorAll('[data-page]')];
-function renderPage() {
-  const requested = location.hash.slice(1);
-  const page = panels.some(panel => panel.dataset.page === requested) ? requested : 'home';
-  for (const panel of panels) panel.hidden = panel.dataset.page !== page;
-  for (const link of document.querySelectorAll('.site-header nav a')) {
-    if (link.hash === '#' + page) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-  }
-}
-function navigateTo(page) {
-  if (location.hash !== '#' + page) location.hash = page;
-  else document.getElementById(page)?.scrollIntoView({behavior: reduced.matches ? 'instant' : 'smooth'});
-  renderPage();
-}
-window.addEventListener('hashchange', renderPage);
-renderPage();

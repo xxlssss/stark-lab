@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-// Deploy on a PHP 8.1+ HTTPS server; SQLite directory must be outside web root.
+// Legacy reference only. The current enquiry form uses the Cloudflare Worker.
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
