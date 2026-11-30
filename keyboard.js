@@ -145,11 +145,12 @@ function binaryInk(ctx, left, right, step, ink) {
   ctx.restore();
 }
 
-await document.fonts.load('700 96px Unbounded', 'САЙТЫ TELEGRAM');
+const keyboardEnglish = document.documentElement.lang === 'en';
+await document.fonts.load('700 96px Unbounded', keyboardEnglish ? 'WEBSITES TELEGRAM' : 'САЙТЫ TELEGRAM');
 const captions = new Map([
-  [2, ['САЙТЫ']],
-  [3, ['ИИ АГЕНТЫ', 'ДЛЯ БИЗНЕСА']],
-  [5, ['TELEGRAM', 'MINI-APP /', 'БОТЫ']]
+  [2, keyboardEnglish ? ['WEBSITES'] : ['САЙТЫ']],
+  [3, keyboardEnglish ? ['AI AGENTS', 'FOR BUSINESS'] : ['ИИ АГЕНТЫ', 'ДЛЯ БИЗНЕСА']],
+  [5, ['TELEGRAM', 'MINI-APP /', keyboardEnglish ? 'BOTS' : 'БОТЫ']]
 ]);
 
 // Typeset directly at the target width; never scale an existing inscription.
