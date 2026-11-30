@@ -318,3 +318,14 @@
 .pricing-content .industry-fold-body{display:grid;gap:14px;padding:0 16px 16px}
 .pricing-content .industry-fold:not([open])>.industry-fold-body{display:none}
 @media(max-width:480px){.pricing-content .industry-fold>summary{padding:12px;gap:8px;flex-wrap:wrap}.pricing-content .industry-fold>summary .industry-icon{width:46px;height:40px}.pricing-content .industry-fold>summary h4{flex:1 1 120px}.pricing-content .industry-fold>summary .industry-fold-toggle{margin-left:auto}.pricing-content .industry-fold-body{padding:0 12px 12px}}
+
+
+/* Subscription plan comparison: the same rows in all three cards. */
+.pricing-content .subscription-plan .subscription-comparison{display:grid;grid-auto-rows:minmax(48px,auto);margin:0;padding:0;flex:1;align-content:start;border-top:1px solid #795e4830}
+.pricing-content .subscription-comparison-row{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:8px;min-width:0;padding:9px 0;border-bottom:1px solid #795e4824}
+.pricing-content .subscription-comparison dt{font-size:12px;line-height:1.45;overflow-wrap:anywhere;font-weight:400}
+.pricing-content .subscription-comparison dd{margin:0;font-size:12px;line-height:1.45;text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pricing-content .subscription-comparison .included{color:#286b9b;font-size:17px}
+.pricing-content .subscription-comparison .excluded{color:inherit;opacity:.5;font-size:16px;font-weight:400}
+@media(min-width:761px) and (max-width:1000px){.pricing-content .subscription-plan .subscription-comparison{grid-auto-rows:minmax(60px,auto)}.pricing-content .subscription-comparison-row{gap:5px}.pricing-content .subscription-comparison dt,.pricing-content .subscription-comparison dd{font-size:11px}.pricing-content .subscription-comparison dd.detail{white-space:normal;max-width:85px;overflow-wrap:anywhere}}
+@media(max-width:760px){.pricing-content .subscription-plan .subscription-comparison{grid-auto-rows:minmax(42px,auto)}.pricing-content .subscription-comparison dt,.pricing-content .subscription-comparison dd{font-size:13px}}
