@@ -299,3 +299,8 @@
 @media(max-width:760px){.pricing-content .subscription-plan .subscription-plan-label[aria-hidden="true"]{display:none}}
 
 .pricing-content .subscription-hero .price-eyebrow{color:var(--brand-blue);font-weight:700}
+
+/* Public starting prices for the other-industry solutions. */
+.pricing-content .industry-solution .industry-solution-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-bottom:8px}
+.pricing-content .industry-solution .industry-solution-heading h4{margin:0;flex:1 1 155px;min-width:0}
+.pricing-content .industry-solution .industry-solution-price{color:var(--brand-blue,#498ac5);font-size:13px;font-weight:600;line-height:1.5;white-space:nowrap;font-variant-numeric:tabular-nums}
