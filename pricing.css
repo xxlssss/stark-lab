@@ -304,3 +304,17 @@
 .pricing-content .industry-solution .industry-solution-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-bottom:8px}
 .pricing-content .industry-solution .industry-solution-heading h4{margin:0;flex:1 1 155px;min-width:0}
 .pricing-content .industry-solution .industry-solution-price{color:var(--brand-blue,#498ac5);font-size:13px;font-weight:600;line-height:1.5;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Compact nested industry accordions; prices stay inside each opened card. */
+.pricing-content .industry-group.industry-fold{display:block;border:1px solid #ffffff80;border-radius:20px;background:linear-gradient(145deg,#ffffff38,#ffffff0d);padding:0;margin:0;min-width:0}
+.pricing-content .industry-fold>summary{display:flex;align-items:center;gap:12px;padding:16px;cursor:pointer;list-style:none;border-radius:20px}
+.pricing-content .industry-fold>summary::-webkit-details-marker{display:none}
+.pricing-content .industry-fold>summary::marker{content:""}
+.pricing-content .industry-fold>summary:focus-visible{outline:2px solid #498ac5;outline-offset:-3px}
+.pricing-content .industry-fold>summary h4{flex:1;min-width:0}
+.pricing-content .industry-fold>summary .industry-fold-toggle{display:flex;align-items:center;gap:7px;color:#498ac5;font-size:11px;white-space:nowrap;flex:none}
+.pricing-content .industry-fold-toggle::after{content:"+";font-size:20px;line-height:1}
+.pricing-content .industry-fold[open]>summary .industry-fold-toggle::after{content:"−"}
+.pricing-content .industry-fold-body{display:grid;gap:14px;padding:0 16px 16px}
+.pricing-content .industry-fold:not([open])>.industry-fold-body{display:none}
+@media(max-width:480px){.pricing-content .industry-fold>summary{padding:12px;gap:8px;flex-wrap:wrap}.pricing-content .industry-fold>summary .industry-icon{width:46px;height:40px}.pricing-content .industry-fold>summary h4{flex:1 1 120px}.pricing-content .industry-fold>summary .industry-fold-toggle{margin-left:auto}.pricing-content .industry-fold-body{padding:0 12px 12px}}
