@@ -76,3 +76,12 @@ body.studio-page:has(.concierge-dialog[open]){overflow:hidden;overscroll-behavio
 .concierge-dialog-toolbar .mechanical-key > .keytop{border-radius:14px}
 .concierge-dialog-toolbar .mechanical-key:focus-visible{outline:2px solid var(--brand-brown);outline-offset:3px}
 @media(max-width:700px){.studio-page .concierge-dialog-toolbar .case-toolbar-link.mechanical-key{font-size:11px}.concierge-dialog-toolbar .case-toolbar-link > .keytop{padding-inline:12px;gap:6px}}
+
+/* QR menu portfolio: reveal the approved artwork only once it is available. */
+.work-gallery .qr-portfolio-work[hidden],.work-gallery .qr-portfolio-fallback[hidden]{display:none!important}
+.qr-portfolio-work .concierge-card-visual img{width:100%;height:auto;max-height:100%;object-fit:contain}
+.qr-case-screens{grid-template-columns:minmax(0,1fr);justify-items:center}
+.qr-case-screens figure{width:min(100%,1000px);margin:0 auto}
+.qr-case-screens img{background:transparent}
+.qr-case-screens figcaption{text-align:center}
+@media(max-width:700px){.qr-case-screens figure{width:100%}}
