@@ -35,11 +35,12 @@
     strips.forEach((strip, row) => {
       const step = stripStep(strip);
       if (!step) return;
-      const period = strip.children.length * step;
+      const cards = Array.from(strip.children).filter(card => !card.hidden);
+      const period = cards.length * step;
       const travel = rowState[row].manual * step + stripScrollOffset(row);
       const inset = strip.getBoundingClientRect().left;
       const offset = (((travel - inset) % period) + period) % period + inset;
-      Array.from(strip.children).forEach((card, i) => {
+      cards.forEach((card, i) => {
         const wrap = (i + 1) * step + inset <= offset + 0.01 ? period : 0;
         card.style.transform = 'translateX(' + (wrap - offset) + 'px)';
       });
