@@ -339,3 +339,9 @@
 .service-detail-dialog .ai-offer-tier details{margin-top:5px;font-size:13px}
 .service-detail-dialog .ai-offer-tier summary{cursor:pointer;color:var(--brand-brown,#49382d);font-weight:500;line-height:1.5}
 .service-detail-dialog .ai-offer-tier details .price-features{margin:12px 0 0}
+
+/* Restaurant solutions: typography consistent with the nested industry cards. */
+.pricing-content .restaurant-industry>summary h3{font-family:inherit;font-size:clamp(14px,1.45vw,20px);font-weight:500;line-height:1.4;letter-spacing:normal}
+.pricing-content .restaurant-industry .price-table td:first-child{font-family:inherit;font-size:11px;font-weight:400;line-height:1.8}
+.pricing-content .restaurant-industry .price-table td:first-child strong{font-family:inherit;font-size:12px;font-weight:500;line-height:1.5}
+.pricing-content .restaurant-industry .price-table td:last-child{font-family:inherit;color:var(--brand-blue,#498ac5);font-size:13px;font-weight:600;line-height:1.5;font-variant-numeric:tabular-nums}
