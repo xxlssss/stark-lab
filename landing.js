@@ -6,6 +6,19 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const gallery = document.querySelector('.work-gallery');
   const strips = [...gallery.querySelectorAll('.work-strip')];
+  // A second sequence of real cards keeps the looping track filled even
+  // when a row contains exactly two projects on a two-card desktop layout.
+  strips.forEach(strip => {
+    const originals = [...strip.children];
+    if (originals.length < 2) return;
+    originals.forEach(card => {
+      const copy = card.cloneNode(true);
+      copy.dataset.carouselCopy = 'true';
+      // Copies remain clickable; the original sequence is keyboard accessible.
+      copy.querySelectorAll('button,a,input,[tabindex]').forEach(el => el.tabIndex = -1);
+      strip.append(copy);
+    });
+  });
   const worksHeading = document.getElementById('works');
   const rowState = strips.map(() => ({ manual: 0, target: 0, frame: 0 }));
   function stripStep(strip) {
