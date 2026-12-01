@@ -22,13 +22,3 @@
     dialog.addEventListener('close', () => trigger.focus({preventScroll: true}));
   }
 })();
-
-(() => {
-  const card=document.querySelector('.qr-portfolio-work');
-  const fallback=document.querySelector('.qr-portfolio-fallback');
-  const img=card?.querySelector('img');
-  if(!card||!fallback||!img)return;
-  const reveal=()=>{if(img.naturalWidth>0){card.hidden=false;fallback.hidden=true;}};
-  img.addEventListener('load',reveal);
-  if(img.complete)reveal();
-})();
