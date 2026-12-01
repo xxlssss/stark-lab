@@ -47,7 +47,7 @@
     if(busy||!token||!endpoint||!form.reportValidity())return;
     const d=Object.fromEntries(new FormData(form));
     if(d.website)return;
-    const data={name:d.name.trim(),service:serviceMap[d.service]||'',details:d.details.trim(),method:d.method,contact:d.contact.trim(),website:d.website,consent:form.elements.consent.checked,consent_version:'2026-11-29.4',token};
+    const data={name:d.name.trim(),service:serviceMap[d.service]||'',details:d.details.trim(),method:d.method,contact:d.contact.trim(),website:d.website,consent:form.elements.consent.checked,consent_version:'2026-11-29.4',language:'en',token};
     busy=true;sync();status.textContent='Sending your enquiry…';
     try{
       const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',cache:'no-store',body:JSON.stringify(data),signal:AbortSignal.timeout(24000)});
