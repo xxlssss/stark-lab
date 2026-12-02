@@ -959,14 +959,15 @@ html:has(.studio-page),body.studio-page{height:auto;min-height:100%;overflow-x:c
   color: var(--brand-brown);
   pointer-events: none;
 }
-.keyboard-loader-value {
-  justify-self: end;
+.keyboard-loader-value { justify-self: end; }
+.keyboard-loader-label, .keyboard-loader-value {
   font-size: .875rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   letter-spacing: .06em;
 }
 .keyboard-loader-track {
+  grid-column: 1 / -1;
   height: .375rem;
   overflow: hidden;
   border-radius: 1rem;
