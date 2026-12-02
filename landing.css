@@ -947,3 +947,37 @@ html:has(.studio-page),body.studio-page{height:auto;min-height:100%;overflow-x:c
 @media(max-width:700px){.studio-page .home-hero{--hero-glass-pad:clamp(15px,4vw,24px)}.studio-page .home-hero .hero-statement-glass h1{font-size:clamp(22px,6.25vw,44px)}.studio-page .home-hero .hero-statement-glass .hero-description{margin-top:18px;padding-top:14px}}
 @supports not ((mask-composite:exclude) or (-webkit-mask-composite:xor)){.studio-page .home-hero .hero-statement-glass{border:1px solid #ffffffb3}.studio-page .home-hero .hero-statement-glass::before{display:none}}
 @media(prefers-reduced-transparency:reduce){.studio-page .home-hero .hero-statement-glass{background:#f3e9dc}.studio-page .home-hero .hero-statement-glass::before{-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+.keyboard-loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(58%, 16rem);
+  display: grid;
+  gap: .65rem;
+  color: var(--brand-brown);
+  pointer-events: none;
+}
+.keyboard-loader-value {
+  justify-self: end;
+  font-size: .875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .06em;
+}
+.keyboard-loader-track {
+  height: .375rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: rgba(59, 36, 24, .12);
+  box-shadow: inset 0 1px 2px rgba(59, 36, 24, .12), 0 1px rgba(255, 255, 255, .55);
+}
+.keyboard-loader-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #639ed7, var(--brand-blue) 70%, #d2eaff);
+  transform: scaleX(.01);
+  transform-origin: left center;
+}
+#scene.keyboard-loading > canvas { opacity: 0; }

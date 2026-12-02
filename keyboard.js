@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
 
+window.dispatchEvent(new CustomEvent('keyboard:progress', { detail: 48 }));
 const root=document.querySelector('#scene');
 // CSS tokens also drive the 3D material palette.
 const brandStyles=getComputedStyle(document.documentElement);
@@ -79,6 +80,7 @@ const serviceTop=ivory.clone();serviceTop.color.set(brand.surface);
 const botCream=ivory.clone();botCream.color.set(brand.surface);
 const step=1.18,unit=1.06;
 const layout=[{n:1,x:-step,z:-step,w:unit,mat:black,ink:'#ffffff'},{n:2,x:step/2,z:-step,w:unit+step,mat:ivory},{n:3,x:-step/2,z:0,w:unit+step,mat:chrome},{n:5,x:step,z:0,w:unit,mat:botCream,ink:brand.brown},{n:6,x:-step/2,z:step,w:unit+step,mat:orange,ink:brand.brown},{n:7,x:step,z:step,w:unit,mat:amber}];
+window.dispatchEvent(new CustomEvent('keyboard:progress', { detail: 70 }));
 await document.fonts.load('600 64px Unbounded');
 
 const keys=[];
@@ -241,6 +243,7 @@ function labelTexture(n, ink) {
   texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
   return texture;
 }
+window.dispatchEvent(new CustomEvent('keyboard:progress', { detail: 85 }));
 for(const config of layout){
  box(config.w+.055,.055,unit+.055,.14,inset,config.x,.058,config.z);
  const stemMat=new THREE.MeshPhysicalMaterial({color:config.n===7?brand.blue:brand.line,roughness:.32,metalness:.15});
@@ -368,4 +371,5 @@ function resize() {
   backdrop.style.left = (right - side * 0.87) + 'px';
   backdrop.style.top = (bottom - side * 0.81) + 'px';
 }
+window.dispatchEvent(new CustomEvent('keyboard:progress', { detail: 96 }));
 new ResizeObserver(resize).observe(root);resize();
