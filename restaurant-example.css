@@ -79,3 +79,9 @@
 .pricing-content .flagship-case .fc-bar-gallery{grid-template-columns:minmax(0,1fr);width:min(100%,480px);margin:16px auto 0}
 .pricing-content .flagship-case .fc-bar-gallery img{height:clamp(140px,18vw,220px)}
 @media(max-width:700px){.pricing-content .flagship-case .fc-intro-copy{grid-template-columns:minmax(0,1fr)}.pricing-content .flagship-case .fc-intro-copy .fc-facts{grid-column:1;grid-row:auto;margin:10px 0 0}.pricing-content .flagship-case .fc-device-showcase{grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:16px 10px}.pricing-content .flagship-case .fc-device-showcase .fc-website-preview{grid-column:1/-1;width:100%;max-width:520px;justify-self:center}.pricing-content .flagship-case .fc-device-showcase .fc-device-phone img{max-width:110px}.pricing-content .flagship-case .fc-device-showcase figcaption{min-height:2.8em}.pricing-content .flagship-case .fc-bar-gallery{max-width:340px}}
+
+/* Restaurant website CTA, scoped to the flagship case. */
+.pricing-content .flagship-case .fc-site-action{display:flex;justify-content:center;margin:clamp(16px,2.4vw,28px) 0}
+.studio-page .flagship-case .fc-site-link.mechanical-key{width:max-content;max-width:100%;height:52px;font:500 clamp(12px,1.1vw,15px)/1.4 var(--brand-font);--glass-tint:rgba(142,197,255,.17);color:var(--brand-brown)}
+.pricing-content .flagship-case .fc-site-link .keytop{display:flex;align-items:center;justify-content:center;gap:12px;padding:0 20px;white-space:nowrap}
+.pricing-content .flagship-case .fc-site-link:focus-visible{outline:2px solid #498ac5;outline-offset:3px}
