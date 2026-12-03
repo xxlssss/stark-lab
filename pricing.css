@@ -345,3 +345,8 @@
 .pricing-content .restaurant-industry .price-table td:first-child{font-family:inherit;font-size:11px;font-weight:400;line-height:1.8}
 .pricing-content .restaurant-industry .price-table td:first-child strong{font-family:inherit;font-size:12px;font-weight:500;line-height:1.5}
 .pricing-content .restaurant-industry .price-table td:last-child{font-family:inherit;color:var(--brand-blue,#498ac5);font-size:13px;font-weight:600;line-height:1.5;font-variant-numeric:tabular-nums}
+
+/* Compact service catalog: two equal middle cards between full-width sections. */
+.pricing-content [aria-labelledby="services-heading"] > .service-bento-grid.service-bento-compact{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pricing-content [aria-labelledby="services-heading"] > .service-bento-grid.service-bento-compact > .service-bento-card:not(.price-card-wide){grid-column:auto}
+@media(max-width:600px){.pricing-content [aria-labelledby="services-heading"] > .service-bento-grid.service-bento-compact{grid-template-columns:minmax(0,1fr)}}
