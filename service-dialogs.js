@@ -9,7 +9,7 @@
     card.addEventListener('click',e=>{if(!e.target.closest('button,a'))open();});
     dialog.querySelector('.service-dialog-close').addEventListener('click',()=>dialog.close());
     dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-    dialog.querySelector('a[data-project-service]').addEventListener('click',()=>dialog.close());
+    dialog.querySelectorAll('a[data-project-service]').forEach(link=>link.addEventListener('click',()=>dialog.close()));
     dialog.addEventListener('close',()=>button.focus({preventScroll:true}));
   });
 })();
