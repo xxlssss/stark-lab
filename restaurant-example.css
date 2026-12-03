@@ -52,7 +52,7 @@
 .pricing-content .flagship-case .fc-gallery figure{padding:14px}
 .pricing-content .flagship-case .fc-gallery img{height:clamp(130px,18vw,220px);width:100%;object-fit:contain}
 @media(max-width:900px){.pricing-content .flagship-case .fc-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.pricing-content .flagship-case .fc-intro{grid-template-columns:minmax(0,1fr)}.pricing-content .flagship-case .fc-gallery figure{padding:8px}.pricing-content .flagship-case .fc-gallery figcaption{font-size:9px}.pricing-content .flagship-case .fc-gallery img{height:110px}.pricing-content .flagship-case .fc-group{padding:14px}.pricing-content .flagship-case .fc-node{padding:12px 5px}.pricing-content }
+@media(max-width:700px){.pricing-content .flagship-case .fc-intro{grid-template-columns:minmax(0,1fr)}.pricing-content .flagship-case .fc-gallery figure{padding:8px}.pricing-content .flagship-case .fc-gallery figcaption{font-size:9px}.pricing-content .flagship-case .fc-gallery img{height:110px}.pricing-content .flagship-case .fc-group{padding:14px}.pricing-content .flagship-case .fc-node{padding:12px 5px}}
 @media(max-width:400px){.pricing-content .flagship-case .fc-groups{grid-template-columns:minmax(0,1fr)}.pricing-content .flagship-case .fc-gallery{grid-template-columns:minmax(0,1fr)}.pricing-content .flagship-case .fc-gallery img{height:180px}}
 
 .pricing-content .flagship-case .fc-flow-inputs,.pricing-content .flagship-case .fc-flow-outputs{max-width:600px}
@@ -64,3 +64,18 @@
 @media(max-width:480px){.studio-page .pricing-content .flagship-case{padding:14px}.pricing-content .flagship-case .fc-intro,.pricing-content .flagship-case .fc-architecture{padding:12px}.pricing-content .flagship-case .fc-hub{padding:14px 10px}}
 
 .pricing-content .flagship-case .fc-groups{margin-top:clamp(10px,1.4vw,18px)}
+
+/* One device lineup, keeping the original MacBook and iPhone artwork. */
+.pricing-content .flagship-case .fc-intro{grid-template-columns:minmax(0,1fr);gap:clamp(16px,2.5vw,32px)}
+.pricing-content .flagship-case .fc-intro-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.66fr);column-gap:clamp(16px,4vw,48px);align-items:center}
+.pricing-content .flagship-case .fc-intro-copy .fc-lead,.pricing-content .flagship-case .fc-intro-copy>p{grid-column:1}
+.pricing-content .flagship-case .fc-intro-copy .fc-facts{grid-column:2;grid-row:1/3;margin:0}
+.pricing-content .flagship-case .fc-device-showcase{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(0,.45fr) minmax(0,1.03fr);gap:clamp(8px,2vw,24px);align-items:end;min-width:0}
+.pricing-content .flagship-case .fc-device-showcase figure{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;margin:0}
+.pricing-content .flagship-case .fc-device-showcase figure>img{width:100%;height:auto;object-fit:contain}
+.pricing-content .flagship-case .fc-device-showcase .fc-device-phone img{max-width:145px}
+.pricing-content .flagship-case .fc-device-showcase .fc-device-ipad img{filter:drop-shadow(0 3px 4px rgba(34,28,24,.12))}
+.pricing-content .flagship-case .fc-device-showcase figcaption{font-size:clamp(9px,.9vw,12px);min-height:2.8em;display:flex;align-items:flex-start;justify-content:center;text-wrap:balance}
+.pricing-content .flagship-case .fc-bar-gallery{grid-template-columns:minmax(0,1fr);width:min(100%,480px);margin:16px auto 0}
+.pricing-content .flagship-case .fc-bar-gallery img{height:clamp(140px,18vw,220px)}
+@media(max-width:700px){.pricing-content .flagship-case .fc-intro-copy{grid-template-columns:minmax(0,1fr)}.pricing-content .flagship-case .fc-intro-copy .fc-facts{grid-column:1;grid-row:auto;margin:10px 0 0}.pricing-content .flagship-case .fc-device-showcase{grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:16px 10px}.pricing-content .flagship-case .fc-device-showcase .fc-website-preview{grid-column:1/-1;width:100%;max-width:520px;justify-self:center}.pricing-content .flagship-case .fc-device-showcase .fc-device-phone img{max-width:110px}.pricing-content .flagship-case .fc-device-showcase figcaption{min-height:2.8em}.pricing-content .flagship-case .fc-bar-gallery{max-width:340px}}
