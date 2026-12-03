@@ -367,3 +367,7 @@
 /* Preserve the first-screen separator after moving the portfolio below the studio. */
 .studio-page .section-content + .pricing-content::before{content:"";display:block;width:min(100%,1100px);margin:0 auto clamp(20px,3vw,42px);border-top:1px solid rgba(83,57,39,.19)}
 .studio-page .section-content + .pricing-content{padding-top:0}
+
+/* Place industry solutions immediately after the compact extras grid. */
+.pricing-content .price-section.price-industry-compact{margin-top:clamp(8px,1vw,12px)}
+.pricing-content .price-industry-compact > .industry-grid{margin-top:0;gap:clamp(8px,1vw,12px)}
