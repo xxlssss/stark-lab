@@ -1027,3 +1027,14 @@ html:has(.studio-page),body.studio-page{height:auto;min-height:100%;overflow-x:c
   .studio-page:has(.home-hero:not([hidden])) .home-hero .hero-statement-glass .hero-description{margin-top:16px;padding-top:14px}
   .studio-page:has(.home-hero:not([hidden])) .home-hero .hero-project-cta.mechanical-key{margin-top:14px;height:60px}
 }
+
+/* Viewport-aligned desktop hero: the portfolio divider marks the end of the first screen. */
+@media (min-width:701px){
+  body.studio-page:has(.home-hero:not([hidden])){--desktop-header-height:150px;--desktop-hero-height:calc(100svh - var(--desktop-header-height) - 1px);grid-template-rows:auto minmax(var(--desktop-hero-height),auto) auto}
+  .studio-page:has(.home-hero:not([hidden])) .site-header{height:var(--desktop-header-height)}
+  .studio-page:has(.home-hero:not([hidden])) .section-content{align-self:center;padding-top:12px;padding-bottom:12px}
+  .studio-page:has(.home-hero:not([hidden])) .hero-stage{align-self:center}
+  .studio-page:not(.show-contacts):has(.home-hero:not([hidden])) #scene{height:clamp(280px,min(68vw,calc(var(--desktop-hero-height) - 16px)),900px)}
+}
+@media (min-width:701px) and (max-width:1000px){body.studio-page:has(.home-hero:not([hidden])){--desktop-header-height:125px}}
+@media (min-width:701px) and (max-height:850px){body.studio-page:has(.home-hero:not([hidden])){--desktop-header-height:clamp(90px,16svh,125px)}}
