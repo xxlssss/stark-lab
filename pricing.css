@@ -398,3 +398,8 @@
 @media(max-width:1100px){.pricing-content .problem-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.pricing-content .problem-card{padding:12px;border-radius:16px;gap:9px}.pricing-content .problem-card h3{font-size:14px}.pricing-content .problem-card p{font-size:11px}.pricing-content .problem-product{font-size:10px;padding:7px 5px}.pricing-content .problem-product svg{width:11px;height:11px}.pricing-content .problem-grid{gap:8px}}
 @media(max-width:340px){.pricing-content .problem-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Remove stacked spacing above business problems after hiding the catalog heading. */
+.pricing-content .price-section[aria-labelledby="services-heading"]{margin-top:clamp(16px,2vw,24px)}
+.pricing-content [aria-labelledby="services-heading"] > .service-bento-grid{margin-top:0}
+.pricing-content [aria-labelledby="services-heading"] .business-problems{margin-top:0}
