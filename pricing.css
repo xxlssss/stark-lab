@@ -403,3 +403,6 @@
 .pricing-content .price-section[aria-labelledby="services-heading"]{margin-top:clamp(16px,2vw,24px)}
 .pricing-content [aria-labelledby="services-heading"] > .service-bento-grid{margin-top:0}
 .pricing-content [aria-labelledby="services-heading"] .business-problems{margin-top:0}
+
+/* Emphasise the subscription offer eyebrow in both languages. */
+.pricing-content .subscription-hero .price-eyebrow{font-size:clamp(14px,1.5vw,19px);line-height:1.35;letter-spacing:.06em}
