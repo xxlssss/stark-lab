@@ -363,3 +363,7 @@
 .pricing-content .price-extras-compact .extra-mini-description{padding:0 12px 14px}
 @media(max-width:1000px){.pricing-content .price-extras-compact .extra-mini-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.pricing-content .price-extras-compact .extra-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pricing-content .price-extras-compact .extra-mini-card summary{min-height:118px}.pricing-content .price-extras-compact .extra-mini-name{font-size:11px}}
+
+/* Preserve the first-screen separator after moving the portfolio below the studio. */
+.studio-page .section-content + .pricing-content::before{content:"";display:block;width:min(100%,1100px);margin:0 auto clamp(20px,3vw,42px);border-top:1px solid rgba(83,57,39,.19)}
+.studio-page .section-content + .pricing-content{padding-top:0}
