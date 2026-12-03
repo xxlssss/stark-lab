@@ -108,3 +108,8 @@
   .pricing-content .flagship-case .fc-group h4{font-size:14px}
   .pricing-content .flagship-case .fc-group li,.pricing-content .flagship-case .fc-culture p{font-size:12px;line-height:1.5}
 }
+
+/* Compact project heading. */
+.pricing-content .flagship-case .fc-heading h2{font-size:clamp(18px,2.4vw,32px);font-weight:600;line-height:1.35;letter-spacing:-.035em;overflow-wrap:anywhere}
+.pricing-content .flagship-case .fc-heading .fc-subtitle{margin:10px 0 0;font-size:clamp(12px,1.3vw,17px);line-height:1.5}
+@media(max-width:480px){.pricing-content .flagship-case .fc-heading{margin-bottom:16px}.pricing-content .flagship-case .fc-heading h2{font-size:clamp(14px,4vw,19px)}.pricing-content .flagship-case .fc-heading .fc-subtitle{font-size:11px}}
