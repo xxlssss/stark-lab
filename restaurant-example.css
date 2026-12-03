@@ -22,7 +22,6 @@
 .pricing-content .flagship-case .fc-status{display:flex;align-items:center;gap:8px;font-size:11px}
 .pricing-content .flagship-case .fc-status>span{width:7px;height:7px;border-radius:100%;background:#498ac5;flex:none}
 .pricing-content .flagship-case .fc-architecture{padding:clamp(16px,3vw,36px);margin-top:clamp(12px,2vw,24px)}
-.pricing-content .flagship-case .fc-architecture h3{margin-bottom:20px}
 .pricing-content .flagship-case .fc-flow-inputs,.pricing-content .flagship-case .fc-flow-outputs{display:grid;gap:10px;max-width:900px;margin:auto}
 .pricing-content .flagship-case .fc-flow-inputs{grid-template-columns:repeat(2,minmax(0,1fr));max-width:600px}
 .pricing-content .flagship-case .fc-flow-outputs{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -34,7 +33,6 @@
 .pricing-content .flagship-case .fc-hub strong{font-size:clamp(13px,1.6vw,22px);font-weight:600;line-height:1.4}
 .pricing-content .flagship-case .fc-hub span{font-size:11px;color:#795c49}
 .pricing-content .flagship-case .fc-flow-note{text-align:center;font-size:12px;margin:20px auto 0;max-width:780px}
-.pricing-content .flagship-case .fc-services-heading{margin:clamp(24px,3.8vw,48px) 0 18px}
 .pricing-content .flagship-case .fc-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
 .pricing-content .flagship-case .fc-group{min-width:0;padding:clamp(15px,2vw,24px)}
 .pricing-content .flagship-case .fc-blue{background:linear-gradient(145deg,rgba(200,226,255,.08),rgba(255,255,255,.015))}
@@ -63,3 +61,5 @@
 .pricing-content .flagship-case::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.62),inset 1px 0 0 rgba(255,255,255,.16),inset -1px -1px 0 rgba(121,94,72,.12)}
 .pricing-content .flagship-case :is(.fc-intro,.fc-architecture,.fc-group,.fc-gallery figure,.fc-node,.fc-hub){box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
 @media(max-width:480px){.studio-page .pricing-content .flagship-case{padding:14px}.pricing-content .flagship-case .fc-intro,.pricing-content .flagship-case .fc-architecture{padding:12px}.pricing-content .flagship-case .fc-hub{padding:14px 10px}}
+
+.pricing-content .flagship-case .fc-groups{margin-top:clamp(10px,1.4vw,18px)}
