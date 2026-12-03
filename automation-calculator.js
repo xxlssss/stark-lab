@@ -32,7 +32,9 @@
 })();
     return;
   }
-  const ids=['workers','hours','days','rate','share','real','cost','support'];
+  const ids=['workers','hours','days','rate','share','cost','support'];
+  // Respect the older control if an older cached page still has it.
+  if(root.querySelector('#roi-real'))ids.push('real');
   const get=id=>document.getElementById('roi-'+id);
   if(ids.some(id=>!get(id)||!get(id+'-value')))return;
   const fmt=n=>Math.round(n).toLocaleString('ru-RU');
@@ -46,7 +48,7 @@
     const before=totalHours*v.rate;
     const hours=totalHours*v.share/100;
     const labor=hours*v.rate;
-    const avoided=labor*v.real/100;
+    const avoided=labor*(v.real??100)/100;
     const after=before-avoided+v.support;
     const net=avoided-v.support;
     const time=hours.toLocaleString('ru-RU',{maximumFractionDigits:2})+' ч/мес.';
