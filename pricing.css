@@ -371,3 +371,30 @@
 /* Place industry solutions immediately after the compact extras grid. */
 .pricing-content .price-section.price-industry-compact{margin-top:clamp(8px,1vw,12px)}
 .pricing-content .price-industry-compact > .industry-grid{margin-top:0;gap:clamp(8px,1vw,12px)}
+
+/* Business problems: outcome-led product discovery. */
+.pricing-content .business-problems{grid-column:1/-1;min-width:0;margin:clamp(20px,3vw,42px) 0 0;scroll-margin-top:24px}
+.pricing-content .problem-intro{margin:0 0 clamp(16px,2.4vw,30px)}
+.pricing-content .problem-intro h2{margin-bottom:10px}
+.pricing-content .problem-intro p{color:#795c49}
+.pricing-content .problem-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.3vw,18px)}
+.pricing-content .problem-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:clamp(14px,1.8vw,25px);border:1px solid #fff9;border-radius:22px;background:linear-gradient(145deg,#fff9f27d,#fff9f218);gap:12px}
+.pricing-content .problem-card.problem-blue{background:linear-gradient(145deg,#c8e2ff99,#8ec5ff18)}
+.pricing-content .problem-top{display:flex;justify-content:space-between;align-items:center;color:#498ac5}
+.pricing-content .problem-top svg{width:clamp(25px,2.5vw,36px);height:clamp(25px,2.5vw,36px)}
+.pricing-content .problem-top span{font-size:11px;letter-spacing:.08em;color:#795c49}
+.pricing-content .problem-card h3{margin:0;font-size:clamp(16px,1.45vw,22px);font-weight:600;line-height:1.35;letter-spacing:-.04em;overflow-wrap:anywhere}
+.pricing-content .problem-card p{font-size:clamp(11px,.97vw,13px);line-height:1.65;color:#795c49;margin:0 0 4px}
+.pricing-content .problem-products{margin-top:auto;padding-top:13px;border-top:1px solid #795e4829;display:grid;gap:8px}
+.pricing-content .problem-label{font-size:9px;letter-spacing:.07em;color:#795c49}
+.pricing-content .problem-links{display:grid;gap:5px}
+.pricing-content .problem-product{appearance:none;display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;width:100%;padding:7px 9px;border-radius:10px;border:1px solid #ffffff85;background:#ffffff30;text-align:left;text-decoration:none;color:var(--brand-brown);font:500 clamp(10px,.88vw,12px)/1.45 var(--brand-font);cursor:pointer;overflow-wrap:anywhere;transition:background .18s ease}
+.pricing-content .problem-product svg{width:13px;height:13px;flex:none;color:#498ac5}
+.pricing-content .problem-product:hover{background:#d7eaff9c}
+.pricing-content .problem-product:focus-visible{outline:2px solid #498ac5;outline-offset:2px}
+.pricing-content .problem-ai-link{display:flex;justify-content:center;margin-top:14px}
+.pricing-content .problem-ai-link .problem-product{width:auto;padding:10px 15px;font-size:12px}
+.pricing-content [id^="extra-"],.pricing-content #industry-restaurant{scroll-margin-top:24px}
+@media(max-width:1100px){.pricing-content .problem-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.pricing-content .problem-card{padding:12px;border-radius:16px;gap:9px}.pricing-content .problem-card h3{font-size:14px}.pricing-content .problem-card p{font-size:11px}.pricing-content .problem-product{font-size:10px;padding:7px 5px}.pricing-content .problem-product svg{width:11px;height:11px}.pricing-content .problem-grid{gap:8px}}
+@media(max-width:340px){.pricing-content .problem-grid{grid-template-columns:minmax(0,1fr)}}
