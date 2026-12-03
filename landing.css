@@ -1055,3 +1055,8 @@ html:has(.studio-page),body.studio-page{height:auto;min-height:100%;overflow-x:c
 .studio-calculator .roi-capacity-results .roi-main-metric{min-height:120px}
 .studio-calculator .roi-results .roi-note{grid-column:1/-1;margin:2px 0 0}
 @media(max-width:420px){.studio-calculator .roi-mode{padding:9px 5px}.studio-calculator .roi-main-metric:first-child b{font-size:24px}}
+
+/* Russian portfolio placeholders — preserve the existing two-row gallery. */
+.work-gallery .restaurant-work.work-placeholder{display:grid;place-items:center;min-height:clamp(200px,27vw,350px);text-align:center;cursor:inherit}
+.work-gallery .work-placeholder>span{font-size:clamp(13px,1.3vw,18px);font-weight:400;letter-spacing:-.02em;color:var(--brand-brown);opacity:.65}
+@media(max-width:700px){.work-gallery .restaurant-work.work-placeholder{min-height:clamp(180px,52vw,310px)}}
