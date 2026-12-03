@@ -199,9 +199,9 @@
 @media(prefers-reduced-motion:reduce){.pricing-content .service-bento-card,.pricing-content .bento-art{transition:none}.pricing-content .service-bento-card:hover .bento-art{transform:none}}
 
 /* Dedicated additional-services CTA: external CSS respects the site's CSP. */
-.studio-page .pricing-content [aria-labelledby="extra-heading"] .extra-services-cta.mechanical-key{display:grid;width:min(100%,550px);margin:0 auto;justify-self:center;align-self:center;grid-column:1/-1;--glass-tint:linear-gradient(145deg,#c8e2ffb3,#8ec5ff65);color:var(--brand-brown)}
-.studio-page .pricing-content [aria-labelledby="extra-heading"] .extra-services-cta-row{display:flex;width:100%;justify-content:center;align-items:center;margin-top:clamp(20px,2vw,30px)}
-.studio-page .pricing-content [aria-labelledby="extra-heading"] .extra-services-cta.mechanical-key > .keytop{background:linear-gradient(145deg,#c8e2ffb3,#8ec5ff65)}
+.studio-page .pricing-content [aria-label="Дополнительные услуги"] .extra-services-cta.mechanical-key{display:grid;width:min(100%,550px);margin:0 auto;justify-self:center;align-self:center;grid-column:1/-1;--glass-tint:linear-gradient(145deg,#c8e2ffb3,#8ec5ff65);color:var(--brand-brown)}
+.studio-page .pricing-content [aria-label="Дополнительные услуги"] .extra-services-cta-row{display:flex;width:100%;justify-content:center;align-items:center;margin-top:clamp(20px,2vw,30px)}
+.studio-page .pricing-content [aria-label="Дополнительные услуги"] .extra-services-cta.mechanical-key > .keytop{background:linear-gradient(145deg,#c8e2ffb3,#8ec5ff65)}
 
 /* Restore scroll-driven appearance of the main Bento service cards. */
 @media(prefers-reduced-motion:no-preference){
@@ -350,3 +350,16 @@
 .pricing-content [aria-labelledby="services-heading"] > .service-bento-grid.service-bento-compact{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pricing-content [aria-labelledby="services-heading"] > .service-bento-grid.service-bento-compact > .service-bento-card:not(.price-card-wide){grid-column:auto}
 @media(max-width:600px){.pricing-content [aria-labelledby="services-heading"] > .service-bento-grid.service-bento-compact{grid-template-columns:minmax(0,1fr)}}
+
+/* Inline compact extras directly beneath the main development cards. */
+.pricing-content .price-section.price-extras-compact{margin-top:clamp(12px,1.5vw,22px)}
+.pricing-content .price-extras-compact .extra-services-layout{margin-top:0;gap:12px}
+.pricing-content .price-extras-compact .extra-mini-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,12px);align-items:stretch}
+.pricing-content .price-extras-compact .extra-mini-card{border-radius:16px;align-self:start}
+.pricing-content .price-extras-compact .extra-mini-card summary{min-height:clamp(108px,9vw,132px);padding:clamp(10px,1.2vw,15px);gap:6px}
+.pricing-content .price-extras-compact .extra-mini-icon{width:21px;height:21px}
+.pricing-content .price-extras-compact .extra-mini-name{font-size:clamp(10px,.98vw,13px);line-height:1.45}
+.pricing-content .price-extras-compact .extra-mini-price{font-size:clamp(10px,.9vw,12px)}
+.pricing-content .price-extras-compact .extra-mini-description{padding:0 12px 14px}
+@media(max-width:1000px){.pricing-content .price-extras-compact .extra-mini-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.pricing-content .price-extras-compact .extra-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pricing-content .price-extras-compact .extra-mini-card summary{min-height:118px}.pricing-content .price-extras-compact .extra-mini-name{font-size:11px}}
