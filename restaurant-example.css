@@ -13,7 +13,8 @@
 .pricing-content .flagship-case .fc-lead{font-size:clamp(17px,2vw,26px);font-weight:500;line-height:1.4;color:var(--brand-brown);margin-top:0}
 .pricing-content .flagship-case figure{margin:0;min-width:0}
 .pricing-content .flagship-case img{display:block;width:100%;height:auto;object-fit:contain}
-.pricing-content .flagship-case .fc-website-preview img{border-radius:14px}
+.pricing-content .flagship-case .fc-website-preview .case-notebook{width:100%;margin:0 auto}
+.pricing-content .flagship-case .fc-website-preview .notebook-display img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
 .pricing-content .flagship-case figcaption{font-size:11px;color:#795c49;line-height:1.5;margin:10px 0 0;text-align:center}
 .pricing-content .flagship-case .fc-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
 .pricing-content .flagship-case .fc-facts>div{display:grid;gap:6px;padding:12px;border-top:1px solid #795e4833}
