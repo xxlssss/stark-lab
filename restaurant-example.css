@@ -113,3 +113,7 @@
 .pricing-content .flagship-case .fc-heading h2{font-size:clamp(18px,2.4vw,32px);font-weight:600;line-height:1.35;letter-spacing:-.035em;overflow-wrap:anywhere}
 .pricing-content .flagship-case .fc-heading .fc-subtitle{margin:10px 0 0;font-size:clamp(12px,1.3vw,17px);line-height:1.5}
 @media(max-width:480px){.pricing-content .flagship-case .fc-heading{margin-bottom:16px}.pricing-content .flagship-case .fc-heading h2{font-size:clamp(14px,4vw,19px)}.pricing-content .flagship-case .fc-heading .fc-subtitle{font-size:11px}}
+
+/* Remove only the surrounding architecture panel; retain individual glass nodes. */
+.pricing-content .flagship-case .fc-architecture{padding:0;margin-top:clamp(16px,2vw,24px);border:0;border-radius:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.pricing-content .flagship-case .fc-architecture::before,.pricing-content .flagship-case .fc-architecture::after{content:none;display:none}
