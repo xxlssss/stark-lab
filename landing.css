@@ -1042,3 +1042,16 @@ html:has(.studio-page),body.studio-page{height:auto;min-height:100%;overflow-x:c
 /* Four-section Russian homepage navigation. */
 @media (min-width:701px){.studio-page .site-header nav:has(a[href="#business-problems"]){gap:clamp(12px,2.1vw,36px)}.studio-page .site-header nav:has(a[href="#business-problems"]) a{white-space:nowrap}}
 @media (max-width:700px){.studio-page .site-header nav:has(a[href="#business-problems"]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.studio-page .site-header nav:has(a[href="#business-problems"]) a{font-size:clamp(9px,2.5vw,12px);justify-items:center;text-align:center;padding-inline:1px}}
+
+/* Automation calculator: separate time capacity from actual expense reduction. */
+.studio-calculator .roi-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:min(100%,520px);margin:0 0 18px;padding:5px;border:1px solid #fff9;border-radius:16px;background:#fff9f245}
+.studio-calculator .roi-mode{appearance:none;min-width:0;min-height:44px;padding:10px 12px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--brand-brown);font:500 clamp(10px,1.05vw,13px)/1.5 var(--brand-font);cursor:pointer;text-wrap:balance}
+.studio-calculator .roi-mode[aria-pressed="true"]{border-color:#ffffffb3;background:linear-gradient(145deg,#c8e2ffb3,#8ec5ff45);color:#286b9b}
+.studio-calculator .roi-mode:focus-visible{outline:2px solid #3879b1;outline-offset:2px}
+.studio-calculator [hidden]{display:none!important}
+.studio-calculator .roi-output{min-width:0;align-self:center}
+.studio-calculator .roi-main-metric{grid-column:1/-1}
+.studio-calculator .roi-main-metric:first-child b{font-size:clamp(23px,3vw,40px);line-height:1.2}
+.studio-calculator .roi-capacity-results .roi-main-metric{min-height:120px}
+.studio-calculator .roi-results .roi-note{grid-column:1/-1;margin:2px 0 0}
+@media(max-width:420px){.studio-calculator .roi-mode{padding:9px 5px}.studio-calculator .roi-main-metric:first-child b{font-size:24px}}
