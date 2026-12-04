@@ -152,10 +152,9 @@ const captions = new Map([
   [2, ['DEVELOP']],
   [3, ['AI CORE']],
   [5, ['API', 'INTEGRATIONS']],
-  [6, ['UPGRADE', 'YOUR BUSINESS']],
-  [7, ['STARK LAB', '2.0']]
+  [6, ['UPGRADE', 'YOUR BUSINESS']]
 ]);
-const keyLegends = new Map([[2, 'DEVELOP'], [3, 'AI CORE'], [5, 'API'], [6, 'UPGRADE'], [7, '2.0']]);
+const keyLegends = new Map([[2, 'DEVELOP'], [3, 'AI CORE'], [5, 'API'], [6, 'UPGRADE'], [7, '⌘']]);
 
 // Typeset directly at the target width; never scale an existing inscription.
 function typesetCaption(lines, width) {
@@ -173,6 +172,17 @@ function typesetCaption(lines, width) {
   lines.forEach((line, i) => ctx.fillText(line, 2, size + i * leading));
   binaryInk(ctx, 0, canvas.width * 0.52, Math.max(3, size * 0.095), logoInk);
   return canvas.toDataURL();
+}
+{
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 1024;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = logoInk;
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 620px system-ui';
+  ctx.fillText('⌘', 512, 800);
+  binaryInk(ctx, 105, 540, 15, logoInk);
+  artwork.set(7, canvas.toDataURL());
 }
 for (const button of buttons) {
   button.setAttribute('aria-pressed', 'false');
@@ -197,6 +207,9 @@ function labelTexture(n, ink) {
     ctx.globalCompositeOperation = 'destination-over';
     ctx.fillStyle = brand.brown;
     ctx.fillRect(0, 0, 256, 256);
+  } else if (n === 7) {
+    ctx.font = '184px system-ui';
+    ctx.fillText('⌘', canvas.width / 2, 134);
   } else {
     const legend = keyLegends.get(n);
     const wide = [2, 3, 6].includes(n);
