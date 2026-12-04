@@ -1060,3 +1060,11 @@ html:has(.studio-page),body.studio-page{height:auto;min-height:100%;overflow-x:c
 .work-gallery .restaurant-work.work-placeholder{display:grid;place-items:center;min-height:clamp(200px,27vw,350px);text-align:center;cursor:inherit}
 .work-gallery .work-placeholder>span{font-size:clamp(13px,1.3vw,18px);font-weight:400;letter-spacing:-.02em;color:var(--brand-brown);opacity:.65}
 @media(max-width:700px){.work-gallery .restaurant-work.work-placeholder{min-height:clamp(180px,52vw,310px)}}
+
+/* Founder portrait is only displayed once the original image has loaded. */
+.studio-about .founder-portrait[hidden]{display:none}
+.studio-about .studio-founder-card:has(.founder-portrait:not([hidden])){grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-content:center;align-items:center;column-gap:clamp(20px,4vw,48px);row-gap:clamp(12px,2vw,24px)}
+.studio-about .founder-portrait:not([hidden]){grid-column:1;grid-row:1/3;align-self:center;justify-self:center;width:100%;max-width:330px;margin:0;overflow:hidden;border-radius:clamp(18px,2.4vw,30px)}
+.studio-about .founder-portrait img{display:block;width:100%;height:auto;object-fit:contain}
+.studio-about .studio-founder-card:has(.founder-portrait:not([hidden]))>div{grid-column:2}
+@media(max-width:700px){.studio-about .studio-founder-card:has(.founder-portrait:not([hidden])){grid-template-columns:minmax(0,1fr);row-gap:18px}.studio-about .founder-portrait:not([hidden]){grid-row:auto;grid-column:1;max-width:260px}.studio-about .studio-founder-card:has(.founder-portrait:not([hidden]))>div{grid-column:1}}
