@@ -1073,3 +1073,11 @@ html:has(.studio-page),body.studio-page{height:auto;min-height:100%;overflow-x:c
 .studio-about .founder-bio-space{min-height:clamp(84px,9vw,136px)}
 .studio-about .studio-founder-statement{width:min(1100px,calc(100% - 32px));box-sizing:border-box;margin:var(--studio-gap) auto 0;padding-inline:clamp(12px,3vw,40px);text-align:left}
 @media(max-width:700px){.studio-about .founder-bio-space{min-height:84px}.studio-about .studio-founder-statement{padding-inline:0}}
+
+/* Subtle discoverability cue for the interactive 3D keyboard. */
+.studio-page #scene .keyboard-explore-hint{position:absolute;z-index:2;bottom:2%;left:50%;transform:translate(-50%,5px);display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;margin:0;pointer-events:none;color:var(--brand-brown);font-size:clamp(9px,.85vw,11px);font-weight:400;letter-spacing:.18em;line-height:1.4;opacity:0;visibility:hidden;transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s}
+.studio-page #scene .keyboard-explore-hint.is-visible{opacity:.68;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+.studio-page #scene .keyboard-explore-hint svg{width:18px;height:18px;color:var(--brand-blue);flex:none}
+.studio-page #scene.keyboard-loading .keyboard-explore-hint{opacity:0;visibility:hidden}
+@media(max-width:700px){.studio-page #scene .keyboard-explore-hint{bottom:0;font-size:9px;gap:6px;letter-spacing:.14em}.studio-page #scene .keyboard-explore-hint svg{width:16px;height:16px}}
+@media(prefers-reduced-motion:reduce){.studio-page #scene .keyboard-explore-hint{transition:none}}
