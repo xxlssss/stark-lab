@@ -147,13 +147,15 @@ function binaryInk(ctx, left, right, step, ink) {
   ctx.restore();
 }
 
-const keyboardEnglish = document.documentElement.lang === 'en';
-await document.fonts.load('700 96px Unbounded', keyboardEnglish ? 'WEBSITES TELEGRAM' : 'САЙТЫ TELEGRAM');
+await document.fonts.load('700 96px Unbounded', 'DEVELOP AI CORE API UPGRADE STARK LAB 2.0');
 const captions = new Map([
-  [2, keyboardEnglish ? ['WEBSITES'] : ['САЙТЫ']],
-  [3, keyboardEnglish ? ['AI AGENTS', 'FOR BUSINESS'] : ['ИИ АГЕНТЫ', 'ДЛЯ БИЗНЕСА']],
-  [5, ['TELEGRAM', 'MINI-APP /', keyboardEnglish ? 'BOTS' : 'БОТЫ']]
+  [2, ['DEVELOP']],
+  [3, ['AI CORE']],
+  [5, ['API', 'INTEGRATIONS']],
+  [6, ['UPGRADE', 'YOUR BUSINESS']],
+  [7, ['STARK LAB', '2.0']]
 ]);
+const keyLegends = new Map([[2, 'DEVELOP'], [3, 'AI CORE'], [5, 'API'], [6, 'UPGRADE'], [7, '2.0']]);
 
 // Typeset directly at the target width; never scale an existing inscription.
 function typesetCaption(lines, width) {
@@ -171,20 +173,6 @@ function typesetCaption(lines, width) {
   lines.forEach((line, i) => ctx.fillText(line, 2, size + i * leading));
   binaryInk(ctx, 0, canvas.width * 0.52, Math.max(3, size * 0.095), logoInk);
   return canvas.toDataURL();
-}
-for (const id of [6, 7]) {
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 1024;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = logoInk;
-  if (id === 6) drawHeart(ctx, 180, 293, 640);
-  else {
-    ctx.textAlign = 'center';
-    ctx.font = 'bold 620px system-ui';
-    ctx.fillText('⌘', 512, 800);
-  }
-  binaryInk(ctx, 105, 540, 15, logoInk);
-  artwork.set(id, canvas.toDataURL());
 }
 for (const button of buttons) {
   button.setAttribute('aria-pressed', 'false');
@@ -209,34 +197,18 @@ function labelTexture(n, ink) {
     ctx.globalCompositeOperation = 'destination-over';
     ctx.fillStyle = brand.brown;
     ctx.fillRect(0, 0, 256, 256);
-  } else if (n === 2) {
-    ctx.translate(canvas.width / 2, canvas.height / 2);
-    ctx.lineWidth = 8;
-    ctx.beginPath();
-    ctx.arc(0, 0, 96, 0, 2 * Math.PI);
-    ctx.stroke();
-    ctx.lineWidth = 3;
-    for (let tick = 0; tick < 36; tick++) {
-      ctx.beginPath();
-      ctx.moveTo(0, -87);
-      ctx.lineTo(0, tick % 3 === 0 ? -71 : -79);
-      ctx.stroke();
-      ctx.rotate(Math.PI / 18);
+  } else {
+    const legend = keyLegends.get(n);
+    const wide = [2, 3, 6].includes(n);
+    let fontSize = wide ? 112 : 94;
+    ctx.font = '600 ' + fontSize + 'px Unbounded';
+    const maxWidth = canvas.width * (wide ? .88 : .84);
+    const measured = ctx.measureText(legend).width;
+    if (measured > maxWidth) {
+      fontSize *= maxWidth / measured;
+      ctx.font = '600 ' + fontSize + 'px Unbounded';
     }
-    ctx.rotate(Math.PI / 4);
-    ctx.fill(new Path2D('M0 -82 L15 0 L-15 0 Z'));
-    ctx.lineWidth = 5;
-    ctx.stroke(new Path2D('M0 82 L-15 0 L15 0 Z'));
-  } else if (n === 3 || n === 7) {
-    ctx.font = n === 3 ? '600 148px Unbounded' : '184px system-ui';
-    ctx.fillText(n === 3 ? 'AI' : '⌘', canvas.width / 2, 134);
-  } else if (n === 6) {
-    drawHeart(ctx, 256, 32, 256);
-    binaryInk(ctx, 256, 400, 13, brand.brown);
-  } else if (n === 5) {
-    ctx.translate(24, 24);
-    ctx.scale(8.7, 8.7);
-    ctx.fill(new Path2D('M21.5 3.2 18.3 20c-.2 1-1 1.2-1.8.7l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.3-.1-.5-.6-.2L5.8 13.6 1 12.1c-1-.3-1-1 .2-1.5L20 3c.9-.3 1.6.2 1.5.2Z'));
+    ctx.fillText(legend, canvas.width / 2, canvas.height / 2 + 5);
   }
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
@@ -352,18 +324,11 @@ function resize() {
   const right = (anchor.x + 1) * width / 2 + width * 0.035;
   const bottom = (1 - anchor.y) * height / 2 + height * 0.045;
   if (captions.has(visibleKey)) {
-    const telegram = visibleKey === 5;
-    const textWidth = Math.round(telegram ? Math.min(width * 0.72, height * 0.70) : width * 0.88);
+    const textWidth = Math.round(Math.min(width * 0.88, height * 1.24));
     backdrop.src = typesetCaption(captions.get(visibleKey), textWidth);
     backdrop.style.width = textWidth + 'px';
-    if (telegram) {
-      const edge = new THREE.Vector3(logoKey.x - 0.4, 0.78, logoKey.z + 0.28).project(camera);
-      backdrop.style.left = Math.max(width * 0.025, (edge.x + 1) * width / 2 - textWidth * 0.51) + 'px';
-      backdrop.style.top = Math.max(0, (1 - edge.y) * height / 2 - textWidth * 0.32) + 'px';
-    } else {
-      backdrop.style.left = (width * 0.035) + 'px';
-      backdrop.style.top = Math.max(0, bottom - height * 0.32) + 'px';
-    }
+    backdrop.style.left = (width * 0.035) + 'px';
+    backdrop.style.top = Math.max(0, bottom - height * 0.32) + 'px';
     return;
   }
   const side = Math.min(width * 0.73, height * 0.8, right / 0.77, bottom / 0.63);
