@@ -426,7 +426,7 @@
 .pricing-content .problem-tab[aria-selected="true"] .problem-tab-track{background:#65a8e7}
 .pricing-content .problem-panels{display:grid;gap:16px}
 .pricing-content .problem-panel{min-width:0;padding:clamp(20px,3.8vw,48px);border-radius:clamp(20px,3vw,32px);border:1px solid #ffffffb3;background:linear-gradient(135deg,#fff9f2ba,#fff9f241);display:grid;gap:clamp(12px,1.7vw,22px)}
-.pricing-content .problem-panel h3{margin:0;font-size:clamp(23px,3vw,38px);font-weight:500;line-height:1.2;letter-spacing:-.04em;text-wrap:balance}
+.pricing-content .problem-panel h3{color:#65A8EA;margin:0;font-size:clamp(23px,3vw,38px);font-weight:500;line-height:1.2;letter-spacing:-.04em;text-wrap:balance}
 .pricing-content .problem-panel p{margin:0;max-width:780px;font-size:clamp(12px,1.3vw,16px);line-height:1.65;color:#795c49}
 .pricing-content .problem-panel .problem-label{font-size:11px;color:#498ac5;font-weight:600;letter-spacing:.07em}
 .pricing-content .problem-panel .problem-links{display:flex;flex-wrap:wrap;gap:8px}
