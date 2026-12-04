@@ -1039,9 +1039,9 @@ html:has(.studio-page),body.studio-page{height:auto;min-height:100%;overflow-x:c
 @media (min-width:701px) and (max-width:1000px){body.studio-page:has(.home-hero:not([hidden])){--desktop-header-height:125px}}
 @media (min-width:701px) and (max-height:850px){body.studio-page:has(.home-hero:not([hidden])){--desktop-header-height:clamp(90px,16svh,125px)}}
 
-/* Four-section Russian homepage navigation. */
+/* Three-section homepage navigation. */
 @media (min-width:701px){.studio-page .site-header nav:has(a[href="#business-problems"]){gap:clamp(12px,2.1vw,36px)}.studio-page .site-header nav:has(a[href="#business-problems"]) a{white-space:nowrap}}
-@media (max-width:700px){.studio-page .site-header nav:has(a[href="#business-problems"]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.studio-page .site-header nav:has(a[href="#business-problems"]) a{font-size:clamp(9px,2.5vw,12px);justify-items:center;text-align:center;padding-inline:1px}}
+@media (max-width:700px){.studio-page .site-header nav:has(a[href="#business-problems"]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.studio-page .site-header nav:has(a[href="#business-problems"]) a{font-size:clamp(9px,2.5vw,12px);justify-items:center;text-align:center;padding-inline:1px}}
 
 /* Automation calculator: separate time capacity from actual expense reduction. */
 .studio-calculator .roi-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:min(100%,520px);margin:0 0 18px;padding:5px;border:1px solid #fff9;border-radius:16px;background:#fff9f245}
