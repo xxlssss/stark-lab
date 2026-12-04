@@ -440,3 +440,12 @@
 @media(max-width:760px){.pricing-content .problem-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.pricing-content .problem-tab{min-height:104px;border-radius:18px;gap:10px}.pricing-content .problem-panel .problem-product{padding:9px 12px;gap:8px}}
 @media(max-width:360px){.pricing-content .problem-tab{font-size:12px;padding:10px}.pricing-content .problem-panel{padding:16px}.pricing-content .problem-panel .problem-product{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.pricing-content .problem-tab,.pricing-content .problem-tab-track{transition:none}.pricing-content .problem-enhanced .problem-panel:not([hidden]){animation:none}}
+
+/* Compact glass and metal illustrations, matching the service bento artwork. */
+.pricing-content .problem-tab .problem-top{position:relative;justify-content:center;align-items:center;min-height:clamp(64px,7vw,100px)}
+.pricing-content .problem-tab .problem-top>span{position:absolute;top:0;right:0}
+.pricing-content .problem-tab .problem-top svg.problem-art{display:block;width:clamp(92px,10vw,148px);height:auto;aspect-ratio:160/104;overflow:visible;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.pricing-content .problem-tab:hover .problem-art{transform:translateY(-3px)}
+.pricing-content .problem-tab{gap:10px}
+@media(max-width:760px){.pricing-content .problem-tab .problem-top{min-height:64px}.pricing-content .problem-tab .problem-top svg.problem-art{width:clamp(94px,24vw,124px)}}
+@media(prefers-reduced-motion:reduce){.pricing-content .problem-tab .problem-top svg.problem-art{transition:none}.pricing-content .problem-tab:hover .problem-art{transform:none}}
