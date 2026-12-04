@@ -5,7 +5,8 @@
   const fill = meter.querySelector('.keyboard-loader-fill');
   let shown = 1;
   let stage = 1;
-  let ready = false;
+  let completion = null;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let frame;
   let lastTime = performance.now();
   let lastPercent = -1;
@@ -24,18 +25,21 @@
   function advance(now) {
     const elapsed = Math.min(50, Math.max(0, now - lastTime)) / 1000;
     lastTime = now;
-    const ceiling = ready ? 100 : 99;
-    // Estimated visual progress continues during network waits; real milestones
-    // gently accelerate it, but only the first rendered frame unlocks 100%.
-    const baseRate = shown < 80 ? 26 : shown < 94 ? 17 : 10;
-    const boost = Math.min(10, Math.max(0, stage - shown) * .16);
-    const rate = ready ? 65 : baseRate + boost;
-    shown = Math.min(ceiling, shown + rate * elapsed);
-    paint(shown);
-    if (ready && shown >= 100) {
-      stopProgress();
-      setTimeout(reveal, 160);
-      return;
+    if (completion) {
+      const t = Math.min(1, Math.max(0, (now - completion.start) / completion.duration));
+      shown = completion.from + (100 - completion.from) * (1 - Math.pow(1 - t, 3));
+      paint(shown);
+      if (t >= 1) {
+        stopProgress();
+        frame = requestAnimationFrame(reveal);
+        return;
+      }
+    } else {
+      // Estimated progress continues during network waits, capped at 99%.
+      const baseRate = shown < 80 ? 26 : shown < 94 ? 17 : 10;
+      const boost = Math.min(10, Math.max(0, stage - shown) * .16);
+      shown = Math.min(99, shown + (baseRate + boost) * elapsed);
+      paint(shown);
     }
     frame = requestAnimationFrame(advance);
   }
@@ -56,7 +60,19 @@
   }
 
   function finish() {
-    ready = true;
+    if (completion) return;
+    if (reducedMotion.matches) {
+      stopProgress();
+      paint(100);
+      reveal();
+      return;
+    }
+    // Complete within 250ms of the actual first frame, or sooner near 99%.
+    completion = {
+      from: shown,
+      start: performance.now(),
+      duration: Math.min(250, Math.max(70, (100 - shown) * 3))
+    };
   }
 
   scene.classList.add('keyboard-loading');
