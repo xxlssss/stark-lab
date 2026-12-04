@@ -215,7 +215,7 @@ function labelTexture(n, ink) {
   } else if ([2, 5, 6].includes(n)) {
     // Vector keycap icons, drawn in a common monochrome 24-unit coordinate system.
     ctx.save();
-    const scale = n === 5 ? 8.6 : 9.2;
+    const scale = n === 5 ? 6.8 : 9.2;
     ctx.translate(canvas.width / 2 - 12 * scale, canvas.height / 2 - 12 * scale);
     ctx.scale(scale, scale);
     ctx.lineWidth = 1.65;
