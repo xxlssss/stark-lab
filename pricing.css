@@ -412,3 +412,31 @@
 .studio-page .pricing-content .problem-action .price-cta.mechanical-key{width:min(100%,360px);margin:0;--glass-tint:linear-gradient(145deg,#c8e2ffb3,#8ec5ff65);color:var(--brand-brown)}
 .solution-detail-dialog h3{overflow-wrap:anywhere;padding-right:48px}
 .solution-detail-dialog .price-cta{margin-top:12px}
+
+/* Interactive business solution chooser. */
+.pricing-content .problem-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.3vw,16px);margin:0 0 clamp(12px,2vw,24px)}
+.pricing-content .problem-tabs[hidden],.pricing-content .problem-panel[hidden]{display:none!important}
+.pricing-content .problem-tab{appearance:none;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:14px;min-width:0;min-height:clamp(110px,11vw,148px);padding:clamp(12px,1.6vw,22px);border:1px solid #fff9;border-radius:22px;background:linear-gradient(145deg,#fff9f27d,#fff9f218);color:var(--brand-brown);font:500 clamp(13px,1.45vw,19px)/1.4 var(--brand-font);text-align:left;cursor:pointer;transition:background .22s ease,border-color .22s ease,transform .22s ease}
+.pricing-content .problem-tab[aria-selected="true"]{background:linear-gradient(145deg,#c8e2ffdb,#8ec5ff49);border-color:#90bce3a6}
+.pricing-content .problem-tab:hover{border-color:#90bce3a6}
+.pricing-content .problem-tab:focus-visible{outline:2px solid #498ac5;outline-offset:3px}
+.pricing-content .problem-tab .problem-top svg{width:clamp(25px,2.7vw,36px);height:clamp(25px,2.7vw,36px)}
+.pricing-content .problem-tab-label{display:block;min-width:0;text-wrap:balance;overflow-wrap:anywhere}
+.pricing-content .problem-tab-track{height:3px;border-radius:99px;background:#795e481c;transition:background .22s ease}
+.pricing-content .problem-tab[aria-selected="true"] .problem-tab-track{background:#65a8e7}
+.pricing-content .problem-panels{display:grid;gap:16px}
+.pricing-content .problem-panel{min-width:0;padding:clamp(20px,3.8vw,48px);border-radius:clamp(20px,3vw,32px);border:1px solid #ffffffb3;background:linear-gradient(135deg,#fff9f2ba,#fff9f241);display:grid;gap:clamp(12px,1.7vw,22px)}
+.pricing-content .problem-panel h3{margin:0;font-size:clamp(23px,3vw,38px);font-weight:500;line-height:1.2;letter-spacing:-.04em;text-wrap:balance}
+.pricing-content .problem-panel p{margin:0;max-width:780px;font-size:clamp(12px,1.3vw,16px);line-height:1.65;color:#795c49}
+.pricing-content .problem-panel .problem-label{font-size:11px;color:#498ac5;font-weight:600;letter-spacing:.07em}
+.pricing-content .problem-panel .problem-links{display:flex;flex-wrap:wrap;gap:8px}
+.pricing-content .problem-panel .problem-product{display:inline-flex;width:auto;max-width:100%;min-height:44px;padding:10px 15px;gap:12px;border-radius:999px;background:#fff9f278;border:1px solid #fff9;font-size:clamp(11px,1.1vw,14px);line-height:1.4}
+.pricing-content .problem-panel .problem-product:hover{background:#d7eaffbd}
+.pricing-content .problem-enhanced .problem-panel:not([hidden]){animation:problem-panel-in .25s ease both}
+@keyframes problem-panel-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.pricing-content .problem-chooser-footer{margin:clamp(16px,2.5vw,28px) 0 0;padding-top:clamp(16px,2.5vw,28px);border-top:1px solid #795e4829;text-align:center;display:grid;justify-items:center;gap:12px}
+.pricing-content .problem-chooser-footer p{margin:0;color:#795c49;font-size:clamp(12px,1.2vw,15px)}
+.pricing-content .problem-chooser-footer .problem-action{margin:0;width:100%}
+@media(max-width:760px){.pricing-content .problem-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.pricing-content .problem-tab{min-height:104px;border-radius:18px;gap:10px}.pricing-content .problem-panel .problem-product{padding:9px 12px;gap:8px}}
+@media(max-width:360px){.pricing-content .problem-tab{font-size:12px;padding:10px}.pricing-content .problem-panel{padding:16px}.pricing-content .problem-panel .problem-product{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.pricing-content .problem-tab,.pricing-content .problem-tab-track{transition:none}.pricing-content .problem-enhanced .problem-panel:not([hidden]){animation:none}}
