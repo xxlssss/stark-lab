@@ -406,3 +406,9 @@
 
 /* Emphasise the subscription offer eyebrow in both languages. */
 .pricing-content .subscription-hero .price-eyebrow{font-size:clamp(14px,1.5vw,19px);line-height:1.35;letter-spacing:.06em}
+
+/* Business solutions: centred action below the four-card grid. */
+.pricing-content .problem-action{margin-top:clamp(20px,3vw,36px)}
+.studio-page .pricing-content .problem-action .price-cta.mechanical-key{width:min(100%,360px);margin:0;--glass-tint:linear-gradient(145deg,#c8e2ffb3,#8ec5ff65);color:var(--brand-brown)}
+.solution-detail-dialog h3{overflow-wrap:anywhere;padding-right:48px}
+.solution-detail-dialog .price-cta{margin-top:12px}
