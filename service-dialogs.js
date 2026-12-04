@@ -1,6 +1,38 @@
 (() => {
   const section=document.querySelector('[aria-labelledby="services-heading"]');
   if(!section)return;
+  // Progressive enhancement: show one business solution group at a time.
+  const chooser=section.querySelector('.business-problems');
+  if(chooser){
+    const tablist=chooser.querySelector('.problem-tabs');
+    const tabs=Array.from(chooser.querySelectorAll('.problem-tab'));
+    const panels=Array.from(chooser.querySelectorAll('.problem-panel'));
+    if(tablist&&tabs.length===4&&panels.length===4&&tabs.every((tab,i)=>tab.getAttribute('aria-controls')===panels[i].id)){
+      function selectGroup(index,focus=false){
+        tabs.forEach((tab,i)=>{
+          tab.setAttribute('aria-selected',String(i===index));
+          tab.tabIndex=i===index?0:-1;
+          panels[i].hidden=i!==index;
+        });
+        if(focus)tabs[index].focus({preventScroll:true});
+      }
+      tabs.forEach((tab,index)=>{
+        tab.addEventListener('click',()=>selectGroup(index));
+        tab.addEventListener('keydown',event=>{
+          let next;
+          if(event.key==='ArrowRight'||event.key==='ArrowDown')next=(index+1)%tabs.length;
+          else if(event.key==='ArrowLeft'||event.key==='ArrowUp')next=(index+tabs.length-1)%tabs.length;
+          else if(event.key==='Home')next=0;
+          else if(event.key==='End')next=tabs.length-1;
+          else return;
+          event.preventDefault();selectGroup(next,true);
+        });
+      });
+      selectGroup(0);
+      tablist.hidden=false;
+      chooser.classList.add('problem-enhanced');
+    }
+  }
   const dialogs=new Map();
   function open(id,trigger){
     const dialog=document.getElementById(id);
