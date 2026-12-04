@@ -154,7 +154,6 @@ const captions = new Map([
   [5, ['API', 'INTEGRATIONS']],
   [6, ['UPGRADE', 'YOUR BUSINESS']]
 ]);
-const keyLegends = new Map([[2, 'DEVELOP'], [3, 'AI CORE'], [5, 'API'], [6, 'UPGRADE'], [7, '⌘']]);
 
 // Typeset directly at the target width; never scale an existing inscription.
 function typesetCaption(lines, width) {
@@ -210,18 +209,32 @@ function labelTexture(n, ink) {
   } else if (n === 7) {
     ctx.font = '184px system-ui';
     ctx.fillText('⌘', canvas.width / 2, 134);
-  } else {
-    const legend = keyLegends.get(n);
-    const wide = [2, 3, 6].includes(n);
-    let fontSize = wide ? 112 : 94;
-    ctx.font = '600 ' + fontSize + 'px Unbounded';
-    const maxWidth = canvas.width * (wide ? .88 : .84);
-    const measured = ctx.measureText(legend).width;
-    if (measured > maxWidth) {
-      fontSize *= maxWidth / measured;
-      ctx.font = '600 ' + fontSize + 'px Unbounded';
+  } else if (n === 3) {
+    ctx.font = '600 148px Unbounded';
+    ctx.fillText('AI', canvas.width / 2, 134);
+  } else if ([2, 5, 6].includes(n)) {
+    // Vector keycap icons, drawn in a common monochrome 24-unit coordinate system.
+    ctx.save();
+    const scale = n === 5 ? 8.6 : 9.2;
+    ctx.translate(canvas.width / 2 - 12 * scale, canvas.height / 2 - 12 * scale);
+    ctx.scale(scale, scale);
+    ctx.lineWidth = 1.65;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (n === 2) {
+      // Processor: package, silicon die and twelve pins.
+      ctx.stroke(new Path2D('M8 3v3M12 3v3M16 3v3M8 18v3M12 18v3M16 18v3M3 8h3M3 12h3M3 16h3M18 8h3M18 12h3M18 16h3'));
+      ctx.beginPath(); ctx.roundRect(6,6,12,12,2); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(9,9,6,6,1); ctx.stroke();
+    } else if (n === 5) {
+      // Rocket: outlined hull, fins, porthole and exhaust.
+      ctx.stroke(new Path2D('M12 15l-3-3a22 22 0 0 1 2-4c3-4 7-5 10-5 0 3-1 7-5 10a22 22 0 0 1-4 2ZM9 12H4l-2 5 7-2M12 15v5l-5 2 2-7M6 17l-3 3'));
+      ctx.beginPath(); ctx.arc(16,8,2,0,Math.PI*2); ctx.stroke();
+    } else {
+      // Double chevron: upgrade.
+      ctx.stroke(new Path2D('M5 11l7-7 7 7M5 20l7-7 7 7'));
     }
-    ctx.fillText(legend, canvas.width / 2, canvas.height / 2 + 5);
+    ctx.restore();
   }
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
