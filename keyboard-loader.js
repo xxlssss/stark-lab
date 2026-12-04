@@ -55,7 +55,7 @@
   frame = requestAnimationFrame(advance);
   // Start after parsing so every key control exists, independently of the intro timer.
   document.addEventListener('DOMContentLoaded', () => {
-    import('./keyboard.js?v=loading-stages-1').catch(() => {
+    import('./keyboard.js?v=stark-lab-2').catch(() => {
       stopProgress();
       reveal();
     });
