@@ -1068,3 +1068,8 @@ html:has(.studio-page),body.studio-page{height:auto;min-height:100%;overflow-x:c
 .studio-about .founder-portrait img{display:block;width:100%;height:auto;object-fit:contain}
 .studio-about .studio-founder-card:has(.founder-portrait:not([hidden]))>div{grid-column:2}
 @media(max-width:700px){.studio-about .studio-founder-card:has(.founder-portrait:not([hidden])){grid-template-columns:minmax(0,1fr);row-gap:18px}.studio-about .founder-portrait:not([hidden]){grid-row:auto;grid-column:1;max-width:260px}.studio-about .studio-founder-card:has(.founder-portrait:not([hidden]))>div{grid-column:1}}
+
+/* Reserve founder biography space and place the studio statement outside the glass card. */
+.studio-about .founder-bio-space{min-height:clamp(84px,9vw,136px)}
+.studio-about .studio-founder-statement{width:min(1100px,calc(100% - 32px));box-sizing:border-box;margin:var(--studio-gap) auto 0;padding-inline:clamp(12px,3vw,40px);text-align:left}
+@media(max-width:700px){.studio-about .founder-bio-space{min-height:84px}.studio-about .studio-founder-statement{padding-inline:0}}
