@@ -4,31 +4,44 @@
   const value = meter.querySelector('.keyboard-loader-value');
   const fill = meter.querySelector('.keyboard-loader-fill');
   let shown = 1;
-  let target = 38;
+  let stage = 1;
+  let ready = false;
   let frame;
   let lastTime = performance.now();
+  let lastPercent = -1;
 
-  function paint(percent) {
-    value.textContent = String(percent).padStart(3, '0') + '%';
-    meter.setAttribute('aria-valuenow', String(percent));
-    fill.style.transform = 'scaleX(' + percent / 100 + ')';
+  function paint(progress) {
+    const percent = Math.floor(progress);
+    if (percent !== lastPercent) {
+      value.textContent = String(percent).padStart(3, '0') + '%';
+      meter.setAttribute('aria-valuenow', String(percent));
+      lastPercent = percent;
+    }
+    // Render fractional progress so the bar moves smoothly between whole numbers.
+    fill.style.transform = 'scaleX(' + progress / 100 + ')';
   }
 
   function advance(now) {
-    const elapsed = now - lastTime;
+    const elapsed = Math.min(50, Math.max(0, now - lastTime)) / 1000;
     lastTime = now;
-    shown += (target - shown) * (1 - Math.exp(-elapsed / 520));
-    paint(Math.round(shown));
-    if (target - shown > .1) frame = requestAnimationFrame(advance);
-    else frame = undefined;
+    const ceiling = ready ? 100 : 99;
+    // Estimated visual progress continues during network waits; real milestones
+    // gently accelerate it, but only the first rendered frame unlocks 100%.
+    const baseRate = shown < 80 ? 26 : shown < 94 ? 17 : 10;
+    const boost = Math.min(10, Math.max(0, stage - shown) * .16);
+    const rate = ready ? 65 : baseRate + boost;
+    shown = Math.min(ceiling, shown + rate * elapsed);
+    paint(shown);
+    if (ready && shown >= 100) {
+      stopProgress();
+      setTimeout(reveal, 160);
+      return;
+    }
+    frame = requestAnimationFrame(advance);
   }
 
   function setTarget(event) {
-    target = event.detail;
-    if (frame === undefined) {
-      lastTime = performance.now();
-      frame = requestAnimationFrame(advance);
-    }
+    if (Number.isFinite(event.detail)) stage = Math.max(stage, Math.min(99, event.detail));
   }
 
   function reveal() {
@@ -43,13 +56,12 @@
   }
 
   function finish() {
-    stopProgress();
-    paint(100);
-    setTimeout(reveal, 160);
+    ready = true;
   }
 
   scene.classList.add('keyboard-loading');
   meter.hidden = false;
+  paint(1);
   window.addEventListener('keyboard:progress', setTarget);
   window.addEventListener('keyboard:first-frame', finish, { once: true });
   frame = requestAnimationFrame(advance);
