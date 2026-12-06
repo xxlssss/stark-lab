@@ -5,7 +5,7 @@ window.dispatchEvent(new CustomEvent('keyboard:progress', { detail: 48 }));
 const root=document.querySelector('#scene');
 // CSS tokens also drive the 3D material palette.
 const brandStyles=getComputedStyle(document.documentElement);
-const brand={brown:brandStyles.getPropertyValue('--brand-brown').trim(),cream:brandStyles.getPropertyValue('--brand-cream').trim(),blue:brandStyles.getPropertyValue('--brand-blue').trim(),surface:brandStyles.getPropertyValue('--brand-surface').trim(),line:brandStyles.getPropertyValue('--brand-line').trim()};
+const brand={brown:brandStyles.getPropertyValue('--brand-brown').trim(),cream:brandStyles.getPropertyValue('--brand-cream').trim(),blue:brandStyles.getPropertyValue('--brand-blue').trim(),secondary:brandStyles.getPropertyValue('--brand-blue-secondary').trim(),glass:brandStyles.getPropertyValue('--brand-blue-glass').trim(),highlight:brandStyles.getPropertyValue('--brand-blue-highlight').trim(),surface:brandStyles.getPropertyValue('--brand-surface').trim(),line:brandStyles.getPropertyValue('--brand-line').trim()};
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(32,1,.1,100);
 camera.position.set(6.8,8.8,10.4);camera.lookAt(0,0,0);
@@ -18,11 +18,11 @@ root.prepend(renderer.domElement);
 // A photographic studio environment supplies broad, coherent moving reflections.
 const studio=new THREE.Scene();studio.background=new THREE.Color('#9498a2');
 function softbox(w,h,x,y,z,power,color){const panel=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(power),side:THREE.DoubleSide}));panel.position.set(x,y,z);panel.lookAt(0,0,0);studio.add(panel);}
-softbox(8,6,0,2,9,1.4,'#d8dce5');softbox(8,5,-4,8,3,5,'#fff4df');softbox(3,7,6,4,1,3,'#e2eaff');softbox(7,1,0,4,-6,5,'#ffffff');softbox(1.5,5,-7,1,-2,2,'#ffbd7a');
+softbox(8,6,0,2,9,1.4,'#d8dce5');softbox(8,5,-4,8,3,5,'#fff4df');softbox(3,7,6,4,1,3,brand.highlight);softbox(7,1,0,4,-6,5,'#ffffff');softbox(1.5,5,-7,1,-2,2,'#ffbd7a');
 const pmrem=new THREE.PMREMGenerator(renderer);const environment=pmrem.fromScene(studio,.035);scene.environment=environment.texture;pmrem.dispose();
 scene.add(new THREE.HemisphereLight(0xfff5eb,0x3d4353,.85));
 const light=new THREE.DirectionalLight(0xfff3e2,2.3);light.position.set(-3,8,5);light.castShadow=true;light.shadow.mapSize.set(2048,2048);Object.assign(light.shadow.camera,{left:-5,right:5,top:5,bottom:-5,near:.5,far:20});light.shadow.bias=-.0002;light.shadow.normalBias=.025;light.shadow.radius=3;scene.add(light);
-const fill=new THREE.DirectionalLight(0xdde7ff,1.25);fill.position.set(5,3,-3);scene.add(fill);
+const fill=new THREE.DirectionalLight(brand.highlight,1.25);fill.position.set(5,3,-3);scene.add(fill);
 const board=new THREE.Group();scene.add(board);
 const metal=new THREE.MeshPhysicalMaterial({color:'#c3b5a7',metalness:.87,roughness:.26,clearcoat:.45,envMapIntensity:1.15});
 const edge=new THREE.MeshPhysicalMaterial({color:'#d1d3d7',metalness:1,roughness:.16,clearcoat:.5});
@@ -74,8 +74,8 @@ for(const [x,w] of [[180,130],[780,80],[1470,190]]){
 const chromePanorama=new THREE.CanvasTexture(chromeCanvas);chromePanorama.mapping=THREE.EquirectangularReflectionMapping;chromePanorama.colorSpace=THREE.SRGBColorSpace;
 const chromePmrem=new THREE.PMREMGenerator(renderer);const chromeEnvironment=chromePmrem.fromEquirectangular(chromePanorama);chromePmrem.dispose();chromePanorama.dispose();
 const chrome=new THREE.MeshPhysicalMaterial({color:'#ffffff',metalness:1,roughness:.035,clearcoat:0,envMap:chromeEnvironment.texture,envMapIntensity:1.05});
-const orange=new THREE.MeshPhysicalMaterial({color:brand.blue,metalness:.07,roughness:.23,clearcoat:.8,clearcoatRoughness:.13,iridescence:0,iridescenceIOR:1.25,iridescenceThicknessRange:[120,210]});
-const amber=new THREE.MeshPhysicalMaterial({color:brand.blue,metalness:0,roughness:.12,transmission:.72,thickness:.5,ior:1.46,clearcoat:1,attenuationColor:new THREE.Color(brand.blue),attenuationDistance:1.2,envMapIntensity:1.2});
+const orange=new THREE.MeshPhysicalMaterial({color:brand.secondary,metalness:.07,roughness:.23,clearcoat:.8,clearcoatRoughness:.13,iridescence:0,iridescenceIOR:1.25,iridescenceThicknessRange:[120,210]});
+const amber=new THREE.MeshPhysicalMaterial({color:brand.glass,metalness:0,roughness:.12,transmission:.72,thickness:.5,ior:1.46,clearcoat:1,attenuationColor:new THREE.Color(brand.glass),attenuationDistance:1.2,envMapIntensity:1.2});
 const serviceTop=ivory.clone();serviceTop.color.set(brand.surface);
 const botCream=ivory.clone();botCream.color.set(brand.surface);
 const step=1.18,unit=1.06;
@@ -97,7 +97,7 @@ Object.assign(backdrop.style, {
 });
 root.prepend(backdrop);
 // Accent used by the remaining binary caption artwork.
-const logoInk = '#8EC5FF';
+const logoInk = brand.blue;
 const artwork = new Map([[1, logoUrl]]);
 const buttons = [...root.querySelectorAll('[data-key]')];
 let visibleKey = null;
@@ -296,7 +296,7 @@ window.dispatchEvent(new CustomEvent('keyboard:progress', { detail: 85 }));
 await logoReady;
 for(const config of layout){
  box(config.w+.055,.055,unit+.055,.14,inset,config.x,.058,config.z);
- const stemMat=new THREE.MeshPhysicalMaterial({color:config.n===7?brand.blue:brand.line,roughness:.32,metalness:.15});
+ const stemMat=new THREE.MeshPhysicalMaterial({color:config.n===7?brand.glass:brand.line,roughness:.32,metalness:.15});
  box(.38,.25,.38,.04,stemMat,config.x,.19,config.z);
  const group=new THREE.Group();group.position.set(config.x,.16,config.z);board.add(group);
  const capGeo=capGeometry(config.w,unit);
