@@ -83,7 +83,7 @@
   frame = requestAnimationFrame(advance);
   // Start after parsing so every key control exists, independently of the intro timer.
   document.addEventListener('DOMContentLoaded', () => {
-    import('./keyboard.js?v=brand-palette-v3').catch(() => {
+    import('./keyboard.js?v=soft-logo-v3').catch(() => {
       stopProgress();
       reveal();
     });
