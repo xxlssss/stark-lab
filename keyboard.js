@@ -84,7 +84,10 @@ window.dispatchEvent(new CustomEvent('keyboard:progress', { detail: 70 }));
 await document.fonts.load('600 64px Unbounded');
 
 const keys=[];
-const logoUrl = new URL('./assets/stark-logo.png?v=sl-binary', import.meta.url).href;
+const logoUrl = new URL('./assets/stark-lab-v3.svg', import.meta.url).href;
+const logoImage = new Image();
+logoImage.src = logoUrl;
+const logoReady = logoImage.decode().then(() => true, () => false);
 const backdrop = new Image();
 backdrop.alt = '';
 backdrop.setAttribute('aria-hidden', 'true');
@@ -93,7 +96,7 @@ Object.assign(backdrop.style, {
   opacity: '0', maxWidth: 'none', height: 'auto'
 });
 root.prepend(backdrop);
-// Sole visible RGB value in assets/stark-logo.png; the binary fade changes alpha only.
+// Accent used by the remaining binary caption artwork.
 const logoInk = '#8EC5FF';
 const artwork = new Map([[1, logoUrl]]);
 const buttons = [...root.querySelectorAll('[data-key]')];
@@ -240,16 +243,20 @@ function labelTexture(n, ink) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   if (n === 1) {
-    // Print the studio mark synchronously onto the cap's own texture.
-    ctx.save();
-    ctx.setTransform(1.15, 0, -0.228, 1.055, 71, 75);
-    ctx.fillStyle = '#ffffff';
-    ctx.fill(new Path2D('M 30 6 L 91 6 Q 94 6 94 9 L 94 20 Q 94 23 91 23 L 30 23 Q 20 23 20 33 Q 20 42 30 42 L 48 42 Q 74 42 74 67 Q 74 93 47 93 L 8 93 Q 5 93 5 90 L 5 79 Q 5 76 8 76 L 47 76 Q 57 76 57 67 Q 57 59 47 59 L 30 59 Q 3 59 3 33 Q 3 6 30 6 Z M 81 29 L 92 29 Q 95 29 95 32 L 95 68 Q 95 76 103 76 L 129 76 Q 132 76 132 79 L 132 90 Q 132 93 129 93 L 102 93 Q 78 93 78 69 L 78 32 Q 78 29 81 29 Z'));
-    ctx.restore();
-    binaryInk(ctx, 54, 130, 4, '#ffffff');
-    ctx.globalCompositeOperation = 'destination-over';
+    // Use the original vector monogram (without the wordmark) on the square key.
     ctx.fillStyle = brand.brown;
-    ctx.fillRect(0, 0, 256, 256);
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    if (logoImage.naturalWidth && logoImage.naturalHeight) {
+      const cropHeight = logoImage.naturalHeight * 330 / 410;
+      const drawWidth = 230;
+      const drawHeight = drawWidth * cropHeight / logoImage.naturalWidth;
+      ctx.drawImage(logoImage, 0, 0, logoImage.naturalWidth, cropHeight,
+        (256 - drawWidth) / 2, (256 - drawHeight) / 2, drawWidth, drawHeight);
+    } else {
+      ctx.fillStyle = '#50B5F8';
+      ctx.font = '600 90px Unbounded';
+      ctx.fillText('SL', 128, 128);
+    }
   } else if (n === 7) {
     ctx.font = '184px system-ui';
     ctx.fillText('⌘', canvas.width / 2, 134);
@@ -286,6 +293,7 @@ function labelTexture(n, ink) {
   return texture;
 }
 window.dispatchEvent(new CustomEvent('keyboard:progress', { detail: 85 }));
+await logoReady;
 for(const config of layout){
  box(config.w+.055,.055,unit+.055,.14,inset,config.x,.058,config.z);
  const stemMat=new THREE.MeshPhysicalMaterial({color:config.n===7?brand.blue:brand.line,roughness:.32,metalness:.15});
@@ -409,7 +417,7 @@ function resize() {
   const side = Math.min(width * 0.73, height * 0.8, right / 0.77, bottom / 0.63);
   backdrop.style.width = side + 'px';
   backdrop.style.left = (right - side * 0.87) + 'px';
-  backdrop.style.top = (bottom - side * 0.81) + 'px';
+  backdrop.style.top = (bottom - side * 0.52) + 'px';
 }
 window.dispatchEvent(new CustomEvent('keyboard:progress', { detail: 96 }));
 new ResizeObserver(resize).observe(root);resize();
