@@ -29,7 +29,7 @@
 
 :root{
  --brand-font:'Unbounded',sans-serif;
- --brand-brown:#3B2418;--brand-cream:#F2E8DA;--brand-blue:#8EC5FF;
+ --brand-brown:#3B2418;--brand-cream:#F2E8DA;--brand-blue:#079FF2;--brand-blue-secondary:#50B5F8;--brand-blue-glass:#98CFF8;--brand-blue-highlight:#C4E3FA;
  --brand-page-bg:#D5BFA6;
  --brand-surface:#FFF9F2;--brand-line:#D8CBBE;--brand-muted:#A98D7B;
  --brand-accent:var(--brand-blue);--brand-shadow:rgba(59,36,24,.16);
@@ -45,7 +45,7 @@
 @media(min-width:701px){#scene{width:58%}.hero{left:3.5vw;width:39vw}}
 @media(max-width:700px){#scene{height:58vh;min-height:360px}}
 
-[hidden]{display:none!important}.contact-panel{padding-top:45px}.contact-panel h1{outline:none}.telegram-link{display:inline-flex;align-items:center;gap:14px;padding:20px 24px;margin-top:34px;border-radius:18px;background:var(--brand-blue);color:var(--brand-brown);font-family:var(--brand-font);font-size:clamp(13px,1.25vw,19px);text-decoration:none;font-weight:500}.telegram-link svg{width:28px;height:28px;fill:currentColor;flex:none}.telegram-link:focus-visible{outline:3px solid var(--brand-brown);outline-offset:5px}.telegram-link:hover{background:#a6d2ff}
+[hidden]{display:none!important}.contact-panel{padding-top:45px}.contact-panel h1{outline:none}.telegram-link{display:inline-flex;align-items:center;gap:14px;padding:20px 24px;margin-top:34px;border-radius:18px;background:var(--brand-blue-glass);color:var(--brand-brown);font-family:var(--brand-font);font-size:clamp(13px,1.25vw,19px);text-decoration:none;font-weight:500}.telegram-link svg{width:28px;height:28px;fill:currentColor;flex:none}.telegram-link:focus-visible{outline:3px solid var(--brand-brown);outline-offset:5px}.telegram-link:hover{background:#98CFF8}
 
 
 
@@ -61,7 +61,7 @@
 
 .home-hero h1 .possibilities{color:var(--brand-blue);text-shadow:none}.home-services{background:transparent;color:var(--brand-brown);padding-left:0;padding-right:0}.home-services li::before{color:var(--brand-blue)}.keyboard-hint{text-transform:lowercase}
 
-.contact-panel .telegram-link:hover{background:#a6d2ff}.home-hero h1 .possibilities,.home-services li::before{text-shadow:0 1px 1px var(--brand-shadow)}
+.contact-panel .telegram-link:hover{background:#98CFF8}.home-hero h1 .possibilities,.home-services li::before{text-shadow:0 1px 1px var(--brand-shadow)}
 
 
 /* Premium Cream & Blue: shared surfaces for every existing route. */
@@ -81,7 +81,7 @@
 .home-hero .hero-description{margin:20px 0 0;max-width:38em}
 .home-services{margin-top:18px;padding-top:10px;padding-bottom:12px}
 .telegram-link{border:1px solid transparent;box-shadow:0 8px 22px rgba(59,36,24,.07);transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease}
-.contact-panel .telegram-link{background:var(--brand-blue);color:var(--brand-brown)}
+.contact-panel .telegram-link{background:var(--brand-blue-glass);color:var(--brand-brown)}
 
 @media(hover:hover){.telegram-link:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(59,36,24,.12)}}
 .telegram-link:active{transform:translateY(0)}
