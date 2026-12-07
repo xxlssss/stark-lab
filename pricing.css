@@ -258,7 +258,7 @@
 .pricing-content .subscription-finale{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
 .pricing-content .subscription-finale .subscription-subheading{margin:0}
 .pricing-content .subscription-finale>p{font-size:14px;line-height:1.6}
-.studio-page .pricing-content .subscription-finale .subscription-final-cta.mechanical-key{display:grid;width:min(100%,550px);margin:14px auto 0;--glass-tint:linear-gradient(145deg,#C4E3FAb3,#98CFF865);color:var(--brand-brown)}
+.studio-page .pricing-content :is(.subscription-finale,.problem-chooser-footer) .subscription-final-cta.mechanical-key{display:grid;width:min(100%,550px);margin:14px auto 0;--glass-tint:linear-gradient(145deg,#C4E3FAb3,#98CFF865);color:var(--brand-brown)}
 .pricing-content .subscription-final-cta>.keytop{background:linear-gradient(145deg,#C4E3FAb3,#98CFF865)}
 @media(max-width:1000px){.pricing-content .subscription-hero{gap:20px}.pricing-content .subscription-offer .price-subscriptions{grid-template-columns:repeat(3,minmax(0,1fr))}.pricing-content .subscription-plan{padding:18px 14px}.pricing-content .subscription-plan .price-amount{font-size:clamp(22px,3vw,30px)}}
 @media(max-width:760px){.pricing-content .subscription-hero{grid-template-columns:minmax(0,1fr)}.pricing-content .subscription-art{max-width:550px;margin:auto}.pricing-content .subscription-offer .price-subscriptions{grid-template-columns:minmax(0,1fr)}.pricing-content .subscription-plan .subscription-plan-tag{min-height:0}.pricing-content .subscription-plan{padding:24px 20px}.pricing-content .subscription-plan .price-amount{font-size:32px}}
