@@ -987,8 +987,8 @@ html:has(.studio-page),body.studio-page{height:auto;min-height:100%;overflow-x:c
 }
 #scene.keyboard-loading > canvas { opacity: 0; }
 
-/* Studio automation value calculator */
-.studio-page .studio-calculator{grid-column:1/-1;box-sizing:border-box;width:min(1100px,calc(100% - 32px));margin:clamp(35px,5vw,72px) auto 0;color:var(--brand-brown);text-align:left;scroll-margin-top:24px}
+/* Studio automation value calculator — positioned above the fixed paper background, including when outside .studio-about. */
+.studio-page .studio-calculator{position:relative;grid-column:1/-1;min-width:0;box-sizing:border-box;width:min(1100px,calc(100% - 32px));margin:clamp(16px,3vw,40px) auto 0;color:var(--brand-brown);text-align:left;scroll-margin-top:24px}
 .studio-calculator .roi-tag{font-size:clamp(10px,1vw,12px);letter-spacing:.08em;font-weight:600;color:#795c49}
 .studio-calculator h3{margin:14px 0 18px;font-size:clamp(24px,3.8vw,48px);font-weight:600;line-height:1.2;letter-spacing:-.045em;color:var(--brand-brown);overflow-wrap:anywhere}
 .studio-calculator h3 span{color:#079FF2}
