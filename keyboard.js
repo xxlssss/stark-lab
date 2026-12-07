@@ -243,20 +243,25 @@ function labelTexture(n, ink) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   if (n === 1) {
-    // Use the original vector monogram (without the wordmark) on the square key.
+    // Mask just the SL symbol; the wordmark starts below 80% of the source.
+    if (logoImage.naturalWidth && logoImage.naturalHeight) {
+      const cropTop = logoImage.naturalHeight * 0.035;
+      const cropHeight = logoImage.naturalHeight * 0.765;
+      const drawWidth = 136;
+      const drawHeight = drawWidth * cropHeight / logoImage.naturalWidth;
+      ctx.drawImage(logoImage, 0, cropTop, logoImage.naturalWidth, cropHeight,
+        (canvas.width - drawWidth) / 2, (canvas.height - drawHeight) / 2, drawWidth, drawHeight);
+      ctx.globalCompositeOperation = 'source-in';
+      ctx.fillStyle = brand.cream;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    } else {
+      ctx.fillStyle = brand.cream;
+      ctx.font = '600 78px Unbounded';
+      ctx.fillText('SL', 128, 128, 136);
+    }
+    ctx.globalCompositeOperation = 'destination-over';
     ctx.fillStyle = brand.brown;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    if (logoImage.naturalWidth && logoImage.naturalHeight) {
-      const cropHeight = logoImage.naturalHeight * 330 / 410;
-      const drawWidth = 230;
-      const drawHeight = drawWidth * cropHeight / logoImage.naturalWidth;
-      ctx.drawImage(logoImage, 0, 0, logoImage.naturalWidth, cropHeight,
-        (256 - drawWidth) / 2, (256 - drawHeight) / 2, drawWidth, drawHeight);
-    } else {
-      ctx.fillStyle = '#50B5F8';
-      ctx.font = '600 90px Unbounded';
-      ctx.fillText('SL', 128, 128);
-    }
   } else if (n === 7) {
     ctx.font = '184px system-ui';
     ctx.fillText('⌘', canvas.width / 2, 134);
@@ -300,16 +305,23 @@ for(const config of layout){
  box(.38,.25,.38,.04,stemMat,config.x,.19,config.z);
  const group=new THREE.Group();group.position.set(config.x,.16,config.z);board.add(group);
  const capGeo=capGeometry(config.w,unit);
- // Preserve all vertices; assign cream to the dish and chrome to the skirt/shoulder.
- if(config.n===3){const rimIndices=5*4*13*6;capGeo.clearGroups();capGeo.addGroup(0,rimIndices,0);capGeo.addGroup(rimIndices,capGeo.index.count-rimIndices,1);}
- if (config.n === 1) {
-   const logoMaterial = config.mat.clone();
-   logoMaterial.color.set(0xffffff);
-   logoMaterial.map = labelTexture(1);
-   logoMaterial.map.flipY = false;
-   config.mat = logoMaterial;
+ let capMaterials = config.mat;
+ if (config.n === 1 || config.n === 3) {
+   // The fifth ring is the lip. Only the faces inside it carry the top finish.
+   const lipIndexCount = 5 * 4 * 13 * 6;
+   capGeo.addGroup(0, lipIndexCount, 0);
+   capGeo.addGroup(lipIndexCount, capGeo.index.count - lipIndexCount, 1);
+   if (config.n === 1) {
+     const printedTop = config.mat.clone();
+     printedTop.color.set(0xffffff);
+     printedTop.map = labelTexture(1);
+     printedTop.map.flipY = false;
+     capMaterials = [config.mat, printedTop];
+   } else {
+     capMaterials = [chrome, serviceTop];
+   }
  }
- const cap=new THREE.Mesh(capGeo,config.n===3?[chrome,serviceTop]:config.mat);cap.castShadow=true;cap.receiveShadow=true;group.add(cap);
+ const cap=new THREE.Mesh(capGeo,capMaterials);cap.castShadow=true;cap.receiveShadow=true;group.add(cap);
  if (config.n !== 1) {
   const label=new THREE.Mesh(new THREE.PlaneGeometry((config.n===6||config.n===3||config.n===2)?1.75:config.n===5?.76:.62,(config.n===6||config.n===3||config.n===2)?.58:config.n===5?.76:.62),new THREE.MeshBasicMaterial({map:labelTexture(config.n,config.ink),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,toneMapped:false}));label.rotation.x=-Math.PI/2;label.position.y=.662;group.add(label);
  }

@@ -83,7 +83,7 @@
   frame = requestAnimationFrame(advance);
   // Start after parsing so every key control exists, independently of the intro timer.
   document.addEventListener('DOMContentLoaded', () => {
-    import('./keyboard.js?v=restored-keyboard-1').catch(() => {
+    import('./keyboard.js?v=ivory-key-symbol-1').catch(() => {
       stopProgress();
       reveal();
     });
