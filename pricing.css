@@ -488,3 +488,19 @@
 .pricing-content .business-problems-cinematic .problem-panel .problem-production-product{color:var(--brand-blue-text)}
 @media(max-width:760px){.pricing-content .business-problems-cinematic .problem-tab{min-height:clamp(132px,33vw,180px);border-radius:18px;padding:12px;font-size:clamp(12px,3.35vw,15px);background-position:62% center}.pricing-content .business-problems-cinematic .problem-top{inset:10px 12px auto auto}.pricing-content .business-problems-cinematic .problem-panel .problem-links{grid-template-columns:minmax(0,1fr)}.pricing-content .business-problems-cinematic .problem-panel{border-radius:20px}}
 @media(prefers-reduced-motion:reduce){.pricing-content .business-problems-cinematic .problem-tab{transition:none}}
+
+/* Unified glass service tiles within the business-needs panels. Original additional-services catalogue is retained. */
+.pricing-content .business-problems-cinematic .problem-panel .problem-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,12px);align-items:start}
+.pricing-content .business-problems-cinematic .problem-links .extra-mini-card{border-radius:16px;min-width:0;width:100%;margin:0;color:var(--brand-brown);text-align:left}
+.pricing-content .business-problems-cinematic .problem-links .problem-solution-card{appearance:none;display:block;font:inherit;cursor:pointer;padding:0}
+.pricing-content .business-problems-cinematic .problem-links :is(.extra-mini-card summary,.problem-solution-summary){display:flex;flex-direction:column;gap:6px;min-height:clamp(122px,10vw,148px);padding:clamp(10px,1.2vw,15px);box-sizing:border-box;border-radius:inherit}
+.pricing-content .business-problems-cinematic .problem-links .extra-mini-icon{width:21px;height:21px}
+.pricing-content .business-problems-cinematic .problem-links .extra-mini-name{font-size:clamp(10px,1vw,13px);line-height:1.45;overflow-wrap:anywhere}
+.pricing-content .business-problems-cinematic .problem-links .extra-mini-price{font-size:clamp(10px,.95vw,12px);line-height:1.4;margin-top:auto}
+.pricing-content .business-problems-cinematic .problem-links .extra-mini-description{padding:0 12px 14px}
+.pricing-content .business-problems-cinematic .problem-links .extra-mini-card .extra-mini-description p{margin-block:0;color:inherit}
+.pricing-content .business-problems-cinematic .problem-links .problem-solution-card:focus-visible{outline:2px solid var(--brand-blue-text);outline-offset:3px}
+@media(hover:hover){.pricing-content .business-problems-cinematic .problem-links .extra-mini-card:hover{background:linear-gradient(145deg,#C4E3FA65,#98CFF81a)}}
+@media(max-width:1000px){.pricing-content .business-problems-cinematic .problem-panel .problem-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.pricing-content .business-problems-cinematic .problem-panel .problem-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pricing-content .business-problems-cinematic .problem-links :is(.extra-mini-card summary,.problem-solution-summary){min-height:132px;padding:10px}.pricing-content .business-problems-cinematic .problem-links .extra-mini-name{font-size:11px}}
+@media(max-width:340px){.pricing-content .business-problems-cinematic .problem-panel .problem-links{grid-template-columns:minmax(0,1fr)}.pricing-content .business-problems-cinematic .problem-links :is(.extra-mini-card summary,.problem-solution-summary){min-height:104px}}
