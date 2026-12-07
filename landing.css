@@ -1054,9 +1054,17 @@ html:has(.studio-page),body.studio-page{height:auto;min-height:100%;overflow-x:c
   .studio-page .site-header nav a{padding-block:8px}
   .studio-page .site-header .header-socials{flex:none;margin-left:0}
 }
+/* Balanced mobile navigation: three destinations on the first row, two centred below. */
 @media(max-width:700px){
-  .studio-page .site-header nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(10px,3vw,22px)}
-  .studio-page .site-header nav a{font-size:clamp(10px,2.6vw,13px);padding-inline:1px;white-space:nowrap}
+  .studio-page .site-header nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px 6px;width:100%;max-width:480px;justify-self:center;align-items:stretch}
+  .studio-page .site-header nav a{grid-column:span 2;display:grid;place-items:center;min-height:44px;min-width:0;padding:4px 2px;font-size:clamp(10px,2.7vw,13px);line-height:1.35;white-space:normal;text-align:center;text-wrap:balance}
+  .studio-page .site-header nav a:nth-child(4){grid-column:2/span 2}
+  .studio-page .site-header nav a:nth-child(5){grid-column:4/span 2}
+  .studio-page .site-header nav a:nth-child(n+4){min-height:40px}
+}
+@media(max-width:360px){
+  .studio-page .site-header nav{gap:2px 4px}
+  .studio-page .site-header nav a{font-size:10px}
 }
 
 /* Automation calculator: separate time capacity from actual expense reduction. */
