@@ -464,3 +464,27 @@
   .pricing-content .service-bento-card[data-service-dialog="service-detail-bot"],
   .pricing-content #industry-restaurant.price-card{background:var(--brand-blue-highlight)}
 }
+
+/* Cinematic business needs: compact image-backed tabs and a light solution panel. */
+.pricing-content .business-problems-cinematic .problem-tabs{gap:clamp(8px,1.3vw,16px);margin-bottom:clamp(10px,1.6vw,20px)}
+.pricing-content .business-problems-cinematic .problem-tab{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(148px,15vw,205px);gap:8px;justify-content:flex-end;padding:clamp(12px,1.5vw,20px);border:1px solid #98CFF84d;border-radius:22px;background-color:#101925;background-image:linear-gradient(180deg,#07101912 0%,#07101938 40%,#070c13e8 80%,#070c13 100%),var(--problem-art);background-position:center;background-size:cover;color:#F2E8DA;font-size:clamp(13px,1.3vw,18px);font-weight:600;line-height:1.35;transition:border-color .22s,box-shadow .22s,transform .22s}
+.pricing-content .business-problems-cinematic .problem-tab:nth-child(1){--problem-art:url('/assets/problem-clients.svg')}
+.pricing-content .business-problems-cinematic .problem-tab:nth-child(2){--problem-art:url('/assets/problem-costs.svg')}
+.pricing-content .business-problems-cinematic .problem-tab:nth-child(3){--problem-art:url('/assets/problem-control.svg')}
+.pricing-content .business-problems-cinematic .problem-tab:nth-child(4){--problem-art:url('/assets/problem-scale.svg')}
+.pricing-content .business-problems-cinematic .problem-tab[aria-selected="true"]{border-color:#079FF2;box-shadow:0 0 0 1px #079FF2,inset 0 0 24px #079FF220}
+.pricing-content .business-problems-cinematic .problem-tab:hover{border-color:#98CFF8}
+.pricing-content .business-problems-cinematic .problem-top{position:absolute;inset:12px 14px auto auto;min-height:0;display:block}
+.pricing-content .business-problems-cinematic .problem-top>span{position:static;color:#C4E3FA;font-size:11px;font-weight:600;letter-spacing:.08em;text-shadow:0 1px 5px #000}
+.pricing-content .business-problems-cinematic .problem-tab-label{position:relative;text-wrap:pretty;overflow-wrap:normal;min-height:2.7em;display:flex;align-items:flex-end}
+.pricing-content .business-problems-cinematic .problem-tab-track{height:2px;flex:none;background:#C4E3FA35}
+.pricing-content .business-problems-cinematic .problem-tab[aria-selected="true"] .problem-tab-track{background:#079FF2;box-shadow:0 0 9px #079FF299}
+.pricing-content .business-problems-cinematic .problem-panel{padding:clamp(17px,3vw,32px);gap:clamp(10px,1.3vw,16px);border-radius:24px}
+.pricing-content .business-problems-cinematic .problem-panel h3{font-size:clamp(21px,2.7vw,34px);line-height:1.25;color:var(--brand-blue-text);max-width:850px;text-wrap:pretty}
+.pricing-content .business-problems-cinematic .problem-panel p{font-size:clamp(12px,1.15vw,15px)}
+.pricing-content .business-problems-cinematic .problem-panel .problem-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+.pricing-content .business-problems-cinematic .problem-panel .problem-product{display:flex;width:100%;min-height:44px;max-width:none;padding:9px 2px;gap:12px;background:none;border:0;border-bottom:1px solid #795e4829;border-radius:0;font-size:clamp(11px,1.05vw,14px);line-height:1.4;justify-content:space-between}
+.pricing-content .business-problems-cinematic .problem-panel .problem-product:hover{background:#C4E3FA45;color:var(--brand-blue-text)}
+.pricing-content .business-problems-cinematic .problem-panel .problem-production-product{color:var(--brand-blue-text)}
+@media(max-width:760px){.pricing-content .business-problems-cinematic .problem-tab{min-height:clamp(132px,33vw,180px);border-radius:18px;padding:12px;font-size:clamp(12px,3.35vw,15px);background-position:62% center}.pricing-content .business-problems-cinematic .problem-top{inset:10px 12px auto auto}.pricing-content .business-problems-cinematic .problem-panel .problem-links{grid-template-columns:minmax(0,1fr)}.pricing-content .business-problems-cinematic .problem-panel{border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.pricing-content .business-problems-cinematic .problem-tab{transition:none}}
