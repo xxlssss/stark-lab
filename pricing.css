@@ -524,3 +524,10 @@
 .pricing-content #subscription-plans{scroll-margin-top:100px}
 @media(max-width:480px){.subscription-preview-dialog .subscription-preview-plan{padding:12px}.subscription-preview-dialog .subscription-preview-plan-top{font-size:13px}.subscription-preview-dialog .subscription-preview-plan-top strong{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.subscription-preview-dialog .subscription-preview-plan{transition:none}}
+
+/* Featured cards section rhythm after catalog reorder. */
+.studio-page .pricing-content .business-problems + [aria-labelledby="services-heading"]{margin-top:clamp(28px,4vw,48px)}
+.studio-page .pricing-content [aria-labelledby="services-heading"] > .service-bento-grid.service-bento-compact{margin-top:0;gap:clamp(12px,1.5vw,22px)}
+.studio-page .pricing-content [aria-labelledby="services-heading"] + .price-industry-compact{margin-top:clamp(12px,1.5vw,22px)}
+.studio-page .pricing-content .price-industry-compact > .industry-grid{gap:clamp(12px,1.5vw,22px)}
+.studio-page .pricing-content .price-industry-compact + .flagship-case{margin-top:clamp(28px,4vw,48px)}
