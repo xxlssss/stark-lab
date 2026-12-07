@@ -84,7 +84,7 @@
 .pricing-content .flagship-case .fc-site-action{display:flex;justify-content:center;margin:clamp(16px,2.4vw,28px) 0 0}
 .studio-page .flagship-case .fc-site-link.mechanical-key{width:max-content;max-width:100%;height:52px;font:500 clamp(12px,1.1vw,15px)/1.4 var(--brand-font);--glass-tint:rgba(152,207,248,.17);color:var(--brand-brown)}
 .pricing-content .flagship-case .fc-site-link .keytop{display:flex;align-items:center;justify-content:center;gap:12px;padding:0 20px;white-space:nowrap}
-.pricing-content .flagship-case .fc-site-link:focus-visible{outline:2px solid #079FF2;outline-offset:3px}
+.pricing-content .flagship-case .fc-site-link:focus-visible{outline:2px solid var(--brand-blue-text);outline-offset:3px}
 
 /* Mobile case cards: keep typography inside the glass edges. */
 @media(max-width:700px){

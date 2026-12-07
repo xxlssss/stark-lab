@@ -8,7 +8,7 @@
 .lead-card .lead-wide{grid-column:1/-1}
 .lead-card :is(input:not([type=checkbox]),select,textarea){box-sizing:border-box;width:100%;min-width:0;max-width:100%;border:1px solid rgba(59,36,24,.16);border-radius:16px;padding:13px 15px;min-height:48px;background:transparent;box-shadow:none;font:inherit;font-size:14px;color:var(--brand-brown);outline:none}
 .lead-card :is(input,textarea)::placeholder{color:#826c5e}
-.lead-card :is(input,select,textarea,button,a):focus-visible{outline:2px solid #079FF2;outline-offset:3px}
+.lead-card :is(input,select,textarea,button,a):focus-visible{outline:2px solid var(--brand-blue-text);outline-offset:3px}
 .lead-card textarea{resize:vertical;min-height:112px}
 .lead-card select{appearance:auto}
 .lead-card .lead-consent{display:flex;align-items:flex-start;gap:10px;font-size:11px;line-height:1.7;font-weight:400}
@@ -59,7 +59,7 @@
   padding:8px 0;min-height:38px;
 }
 .lead-card :is(label.lead-field,.lead-contact-field)>textarea{min-height:112px}
-.lead-card :is(label.lead-field,.lead-contact-field):focus-within{outline:1px solid rgba(7,159,242,.7);outline-offset:2px}
+.lead-card :is(label.lead-field,.lead-contact-field):focus-within{outline:1px solid var(--brand-blue-text);outline-offset:2px}
 .lead-card :is(label.lead-field,.lead-contact-field)>:is(input,select,textarea):focus-visible{outline:none}
 @media(max-width:700px){
   .lead-card :is(label.lead-field,.lead-contact-field){padding:13px 14px 9px;border-radius:16px}

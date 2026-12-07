@@ -27,7 +27,7 @@
 .pricing-content .price-features li{font-size:11px;line-height:1.7;padding-left:18px;position:relative;overflow-wrap:anywhere}
 .pricing-content .price-features li::before{content:"✓";position:absolute;left:0;font-weight:600}
 .pricing-content .price-card .price-duration{font-size:10px;color:#795c49;margin-top:auto}
-.studio-page .pricing-content .price-cta.mechanical-key{display:inline-grid;width:100%;height:auto;min-height:54px;margin-top:auto;color:#079FF2;font:500 12px/1.5 var(--brand-font)}
+.studio-page .pricing-content .price-cta.mechanical-key{display:inline-grid;width:100%;height:auto;min-height:54px;margin-top:auto;color:var(--brand-blue-text);font:500 12px/1.5 var(--brand-font)}
 .pricing-content .price-cta .keytop{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 10px;text-align:center}
 .pricing-content .price-cta .keytop svg{width:1.25em;height:1.25em;flex:none;fill:currentColor}
 .pricing-content .price-note{font-size:11px;color:#795c49;margin-top:24px;line-height:1.8}
@@ -73,9 +73,9 @@
 .pricing-content .industry-tile.price-card{display:block;padding:0;min-width:0}
 .pricing-content .industry-tile>summary{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:210px;padding:clamp(20px,2.5vw,32px);cursor:pointer;list-style:none}
 .pricing-content .industry-tile>summary::-webkit-details-marker{display:none}
-.pricing-content .industry-tile>summary:focus-visible{outline:2px solid #079FF2;outline-offset:-5px;border-radius:24px}
+.pricing-content .industry-tile>summary:focus-visible{outline:2px solid var(--brand-blue-text);outline-offset:-5px;border-radius:24px}
 .pricing-content .industry-tile>summary h3{font-size:clamp(16px,1.65vw,22px);line-height:1.4;text-wrap:balance}
-.pricing-content .industry-tile>summary .industry-open{display:flex;align-items:center;gap:8px;margin-top:auto;font-size:11px;color:#079FF2}
+.pricing-content .industry-tile>summary .industry-open{display:flex;align-items:center;gap:8px;margin-top:auto;font-size:11px;color:var(--brand-blue-text)}
 .pricing-content .industry-open::after{content:"+";font-size:20px;line-height:1}
 .pricing-content .industry-tile[open] .industry-open::after{content:"−"}
 .pricing-content .industry-tile[open]>summary{min-height:0}
@@ -137,7 +137,7 @@
 .pricing-content .extra-mini-card summary{display:flex;flex-direction:column;gap:9px;min-height:clamp(134px,12vw,176px);box-sizing:border-box;padding:clamp(13px,1.5vw,21px);cursor:pointer;list-style:none;border-radius:inherit}
 .pricing-content .extra-mini-card summary::-webkit-details-marker{display:none}
 .pricing-content .extra-mini-card summary::marker{content:""}
-.pricing-content .extra-mini-card summary:focus-visible{outline:2px solid #079FF2;outline-offset:2px}
+.pricing-content .extra-mini-card summary:focus-visible{outline:2px solid var(--brand-blue-text);outline-offset:2px}
 .pricing-content .extra-mini-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .pricing-content .extra-mini-icon{width:26px;height:26px;flex:none;color:var(--brand-brown)}
 .pricing-content .extra-mini-toggle{width:14px;height:14px;position:relative;flex:none;color:#896650}
@@ -167,7 +167,7 @@
 .pricing-content .service-bento-card .price-amount{font-size:clamp(19px,2vw,28px);white-space:normal;overflow-wrap:anywhere}
 .pricing-content .bento-more{font:500 12px/1.4 var(--brand-font);display:flex;align-items:center;justify-content:center;gap:7px;border:0;background:transparent;color:var(--brand-brown);cursor:pointer;padding:0;text-align:left;flex-shrink:0}
 .pricing-content .bento-more-mark{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:21px;font-weight:400;background:#ffffff70;border:1px solid #ffffffb0}
-.pricing-content .bento-more:focus-visible,.service-dialog-close:focus-visible{outline:2px solid #079FF2;outline-offset:3px}
+.pricing-content .bento-more:focus-visible,.service-dialog-close:focus-visible{outline:2px solid var(--brand-blue-text);outline-offset:3px}
 .pricing-content .service-bento-card.price-card-wide{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr auto;column-gap:clamp(16px,4vw,64px);align-items:center;min-height:280px}
 .pricing-content .service-bento-card.price-card-wide h3{grid-column:1;grid-row:1;min-height:0;font-size:clamp(26px,3.4vw,46px)}
 .pricing-content .service-bento-card.price-card-wide .bento-tagline{grid-column:1;grid-row:2;min-height:0}
@@ -253,7 +253,7 @@
 .pricing-content .subscription-faq summary::-webkit-details-marker{display:none}
 .pricing-content .subscription-faq summary::after{content:"+";font:400 24px/1 system-ui;flex:none;color:#795c49}
 .pricing-content .subscription-faq details[open] summary::after{content:"−"}
-.pricing-content .subscription-faq summary:focus-visible{outline:2px solid #079FF2;outline-offset:-3px;border-radius:17px}
+.pricing-content .subscription-faq summary:focus-visible{outline:2px solid var(--brand-blue-text);outline-offset:-3px;border-radius:17px}
 .pricing-content .subscription-faq details p{padding:0 20px 20px;margin:0;font-size:13px;line-height:1.75;color:#795c49}
 .pricing-content .subscription-finale{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
 .pricing-content .subscription-finale .subscription-subheading{margin:0}
@@ -294,23 +294,23 @@
 @media(max-width:360px){.pricing-content .subscription-benefits{grid-template-columns:minmax(0,1fr)}}
 
 /* Highlight the recommended subscription plan without changing card alignment. */
-.pricing-content .subscription-plan .subscription-plan-label{min-height:16px;font-size:10px;font-weight:500;line-height:1.5;letter-spacing:.035em;color:#079FF2;margin:0}
+.pricing-content .subscription-plan .subscription-plan-label{min-height:16px;font-size:10px;font-weight:500;line-height:1.5;letter-spacing:.035em;color:var(--brand-blue-text);margin:0}
 .pricing-content .subscription-plan .subscription-plan-label[aria-hidden="true"]{visibility:hidden}
 @media(max-width:760px){.pricing-content .subscription-plan .subscription-plan-label[aria-hidden="true"]{display:none}}
 
-.pricing-content .subscription-hero .price-eyebrow{color:var(--brand-blue);font-weight:700}
+.pricing-content .subscription-hero .price-eyebrow{color:var(--brand-blue-text);font-weight:700}
 
 /* Public starting prices for the other-industry solutions. */
 .pricing-content .industry-solution .industry-solution-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-bottom:8px}
 .pricing-content .industry-solution .industry-solution-heading h4{margin:0;flex:1 1 155px;min-width:0}
-.pricing-content .industry-solution .industry-solution-price{color:var(--brand-blue,#079FF2);font-size:13px;font-weight:600;line-height:1.5;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pricing-content .industry-solution .industry-solution-price{color:var(--brand-blue-text);font-size:13px;font-weight:600;line-height:1.5;white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* Compact nested industry accordions; prices stay inside each opened card. */
 .pricing-content .industry-group.industry-fold{display:block;border:1px solid #ffffff80;border-radius:20px;background:linear-gradient(145deg,#ffffff38,#ffffff0d);padding:0;margin:0;min-width:0}
 .pricing-content .industry-fold>summary{display:flex;align-items:center;gap:12px;padding:16px;cursor:pointer;list-style:none;border-radius:20px}
 .pricing-content .industry-fold>summary::-webkit-details-marker{display:none}
 .pricing-content .industry-fold>summary::marker{content:""}
-.pricing-content .industry-fold>summary:focus-visible{outline:2px solid #079FF2;outline-offset:-3px}
+.pricing-content .industry-fold>summary:focus-visible{outline:2px solid var(--brand-blue-text);outline-offset:-3px}
 .pricing-content .industry-fold>summary h4{flex:1;min-width:0}
 .pricing-content .industry-fold>summary .industry-fold-toggle{display:flex;align-items:center;gap:7px;color:var(--brand-brown);font-size:11px;white-space:nowrap;flex:none}
 .pricing-content .industry-fold-toggle::after{content:"+";font-size:20px;line-height:1}
@@ -325,7 +325,7 @@
 .pricing-content .subscription-comparison-row{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:8px;min-width:0;padding:9px 0;border-bottom:1px solid #795e4824}
 .pricing-content .subscription-comparison dt{font-size:12px;line-height:1.45;overflow-wrap:anywhere;font-weight:400}
 .pricing-content .subscription-comparison dd{margin:0;font-size:12px;line-height:1.45;text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.pricing-content .subscription-comparison .included{color:#286b9b;font-size:17px}
+.pricing-content .subscription-comparison .included{color:var(--brand-blue-text);font-size:17px}
 .pricing-content .subscription-comparison .excluded{color:inherit;opacity:.5;font-size:16px;font-weight:400}
 @media(min-width:761px) and (max-width:1000px){.pricing-content .subscription-plan .subscription-comparison{grid-auto-rows:minmax(60px,auto)}.pricing-content .subscription-comparison-row{gap:5px}.pricing-content .subscription-comparison dt,.pricing-content .subscription-comparison dd{font-size:11px}.pricing-content .subscription-comparison dd.detail{white-space:normal;max-width:85px;overflow-wrap:anywhere}}
 @media(max-width:760px){.pricing-content .subscription-plan .subscription-comparison{grid-auto-rows:minmax(42px,auto)}.pricing-content .subscription-comparison dt,.pricing-content .subscription-comparison dd{font-size:13px}}
@@ -344,7 +344,7 @@
 .pricing-content .restaurant-industry>summary h3{font-family:inherit;font-size:clamp(14px,1.45vw,20px);font-weight:500;line-height:1.4;letter-spacing:normal}
 .pricing-content .restaurant-industry .price-table td:first-child{font-family:inherit;font-size:11px;font-weight:400;line-height:1.8}
 .pricing-content .restaurant-industry .price-table td:first-child strong{font-family:inherit;font-size:12px;font-weight:500;line-height:1.5}
-.pricing-content .restaurant-industry .price-table td:last-child{font-family:inherit;color:var(--brand-blue,#079FF2);font-size:13px;font-weight:600;line-height:1.5;font-variant-numeric:tabular-nums}
+.pricing-content .restaurant-industry .price-table td:last-child{font-family:inherit;color:var(--brand-blue-text);font-size:13px;font-weight:600;line-height:1.5;font-variant-numeric:tabular-nums}
 
 /* Compact service catalog: two equal middle cards between full-width sections. */
 .pricing-content [aria-labelledby="services-heading"] > .service-bento-grid.service-bento-compact{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -380,7 +380,7 @@
 .pricing-content .problem-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.3vw,18px)}
 .pricing-content .problem-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:clamp(14px,1.8vw,25px);border:1px solid #fff9;border-radius:22px;background:linear-gradient(145deg,#fff9f27d,#fff9f218);gap:12px}
 .pricing-content .problem-card.problem-blue{background:linear-gradient(145deg,#C4E3FA99,#98CFF818)}
-.pricing-content .problem-top{display:flex;justify-content:space-between;align-items:center;color:#079FF2}
+.pricing-content .problem-top{display:flex;justify-content:space-between;align-items:center;color:var(--brand-blue-text)}
 .pricing-content .problem-top svg{width:clamp(25px,2.5vw,36px);height:clamp(25px,2.5vw,36px)}
 .pricing-content .problem-top span{font-size:11px;letter-spacing:.08em;color:#795c49}
 .pricing-content .problem-card h3{margin:0;font-size:clamp(16px,1.45vw,22px);font-weight:600;line-height:1.35;letter-spacing:-.04em;overflow-wrap:anywhere}
@@ -391,7 +391,7 @@
 .pricing-content .problem-product{appearance:none;display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;width:100%;padding:7px 9px;border-radius:10px;border:1px solid #ffffff85;background:#ffffff30;text-align:left;text-decoration:none;color:var(--brand-brown);font:500 clamp(10px,.88vw,12px)/1.45 var(--brand-font);cursor:pointer;overflow-wrap:anywhere;transition:background .18s ease}
 .pricing-content .problem-product svg{width:13px;height:13px;flex:none;color:#079FF2}
 .pricing-content .problem-product:hover{background:#C4E3FA9c}
-.pricing-content .problem-product:focus-visible{outline:2px solid #079FF2;outline-offset:2px}
+.pricing-content .problem-product:focus-visible{outline:2px solid var(--brand-blue-text);outline-offset:2px}
 .pricing-content .problem-ai-link{display:flex;justify-content:center;margin-top:14px}
 .pricing-content .problem-ai-link .problem-product{width:auto;padding:10px 15px;font-size:12px}
 .pricing-content [id^="extra-"],.pricing-content #industry-restaurant{scroll-margin-top:24px}
@@ -419,7 +419,7 @@
 .pricing-content .problem-tab{appearance:none;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:14px;min-width:0;min-height:clamp(110px,11vw,148px);padding:clamp(12px,1.6vw,22px);border:1px solid #fff9;border-radius:22px;background:linear-gradient(145deg,#fff9f27d,#fff9f218);color:var(--brand-brown);font:500 clamp(13px,1.45vw,19px)/1.4 var(--brand-font);text-align:left;cursor:pointer;transition:background .22s ease,border-color .22s ease,transform .22s ease}
 .pricing-content .problem-tab[aria-selected="true"]{background:linear-gradient(145deg,#C4E3FAdb,#98CFF849);border-color:#98CFF8a6}
 .pricing-content .problem-tab:hover{border-color:#98CFF8a6}
-.pricing-content .problem-tab:focus-visible{outline:2px solid #079FF2;outline-offset:3px}
+.pricing-content .problem-tab:focus-visible{outline:2px solid var(--brand-blue-text);outline-offset:3px}
 .pricing-content .problem-tab .problem-top svg{width:clamp(25px,2.7vw,36px);height:clamp(25px,2.7vw,36px)}
 .pricing-content .problem-tab-label{display:block;min-width:0;text-wrap:balance;overflow-wrap:anywhere}
 .pricing-content .problem-tab-track{height:3px;border-radius:99px;background:#795e481c;transition:background .22s ease}
@@ -428,7 +428,7 @@
 .pricing-content .problem-panel{min-width:0;padding:clamp(20px,3.8vw,48px);border-radius:clamp(20px,3vw,32px);border:1px solid #ffffffb3;background:linear-gradient(135deg,#fff9f2ba,#fff9f241);display:grid;gap:clamp(12px,1.7vw,22px)}
 .pricing-content .problem-panel h3{color:#079FF2;margin:0;font-size:clamp(23px,3vw,38px);font-weight:500;line-height:1.2;letter-spacing:-.04em;text-wrap:balance}
 .pricing-content .problem-panel p{margin:0;max-width:780px;font-size:clamp(12px,1.3vw,16px);line-height:1.65;color:#795c49}
-.pricing-content .problem-panel .problem-label{font-size:11px;color:#079FF2;font-weight:600;letter-spacing:.07em}
+.pricing-content .problem-panel .problem-label{font-size:11px;color:var(--brand-blue-text);font-weight:600;letter-spacing:.07em}
 .pricing-content .problem-panel .problem-links{display:flex;flex-wrap:wrap;gap:8px}
 .pricing-content .problem-panel .problem-product{display:inline-flex;width:auto;max-width:100%;min-height:44px;padding:10px 15px;gap:12px;border-radius:999px;background:#fff9f278;border:1px solid #fff9;font-size:clamp(11px,1.1vw,14px);line-height:1.4}
 .pricing-content .problem-panel .problem-product:hover{background:#C4E3FAbd}
