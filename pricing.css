@@ -531,3 +531,6 @@
 .studio-page .pricing-content [aria-labelledby="services-heading"] + .price-industry-compact{margin-top:clamp(12px,1.5vw,22px)}
 .studio-page .pricing-content .price-industry-compact > .industry-grid{gap:clamp(12px,1.5vw,22px)}
 .studio-page .pricing-content .price-industry-compact + .flagship-case{margin-top:clamp(28px,4vw,48px)}
+
+/* Keep the catalogue CTA below the four featured cards. */
+.studio-page .pricing-content .price-industry-compact > .problem-chooser-footer{margin-top:clamp(28px,4vw,48px);padding-top:clamp(16px,2.5vw,28px)}
