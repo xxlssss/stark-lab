@@ -104,8 +104,11 @@ let visibleKey = null;
 const exploreHint = root.querySelector('.keyboard-explore-hint');
 const introCurtain = document.getElementById('intro-curtain');
 let explored = false;
-const demoSequence = [3, 7, 2]; // AI, Command, processor
-const demoInterval = 1000;
+const demoSequence = [
+  { key: 3, delay: 1000 }, // AI
+  { key: 7, delay: 1000 }, // Command
+  { key: 2, delay: 500 }   // Processor
+];
 const demoHold = 180;
 let demoIndex = 0;
 let nextDemoAt = null;
@@ -140,13 +143,13 @@ function updateExploreHint(now) {
     demoKey = null;
   }
   if (demoIndex >= demoSequence.length) return;
-  if (nextDemoAt === null) nextDemoAt = now + demoInterval;
+  if (nextDemoAt === null) nextDemoAt = now + demoSequence[demoIndex].delay;
   if (now < nextDemoAt) return;
-  const keyNumber = demoSequence[demoIndex++];
+  const keyNumber = demoSequence[demoIndex++].key;
   demoKey = keys.find(key => key.n === keyNumber);
   demoKey.demoDown = true;
   releaseDemoAt = now + demoHold;
-  nextDemoAt = now + demoInterval;
+  nextDemoAt = demoIndex < demoSequence.length ? now + demoSequence[demoIndex].delay : null;
 }
 
 
