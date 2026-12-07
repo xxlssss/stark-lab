@@ -449,3 +449,15 @@
 .pricing-content .problem-tab{gap:10px}
 @media(max-width:760px){.pricing-content .problem-tab .problem-top{min-height:64px}.pricing-content .problem-tab .problem-top svg.problem-art{width:clamp(94px,24vw,124px)}}
 @media(prefers-reduced-motion:reduce){.pricing-content .problem-tab .problem-top svg.problem-art{transition:none}.pricing-content .problem-tab:hover .problem-art{transform:none}}
+
+/* Brand-blue glass accents: the two primary services and restaurant industry. */
+.pricing-content .service-bento-card[data-service-dialog="service-detail-landing"],
+.pricing-content .service-bento-card[data-service-dialog="service-detail-bot"],
+.pricing-content #industry-restaurant.price-card{
+  background:linear-gradient(145deg,#C4E3FAe6,#98CFF88c);
+}
+@media(prefers-reduced-transparency:reduce){
+  .pricing-content .service-bento-card[data-service-dialog="service-detail-landing"],
+  .pricing-content .service-bento-card[data-service-dialog="service-detail-bot"],
+  .pricing-content #industry-restaurant.price-card{background:var(--brand-blue-highlight)}
+}
