@@ -1,5 +1,5 @@
 (() => {
-  const section=document.querySelector('[aria-labelledby="services-heading"]');
+  const section=document.getElementById('pricing');
   if(!section)return;
   // Progressive enhancement: show one business solution group at a time.
   const chooser=section.querySelector('.business-problems');

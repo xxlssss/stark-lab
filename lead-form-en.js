@@ -47,6 +47,17 @@
     if(busy||!token||!endpoint||!form.reportValidity())return;
     const d=Object.fromEntries(new FormData(form));
     if(d.website)return;
+    // The intake API accepts a consultation category and a free-text brief.
+    if(d.service==='AI project'){
+      d.service='Other / consultation';
+      d.details=['AI project',d.details.trim()].filter(Boolean).join('\n\n');
+      const excess=d.details.length-form.elements.details.maxLength;
+      if(excess>0){
+        status.textContent='Please shorten your description by '+excess+' characters to include the project topic.';
+        form.elements.details.focus();
+        return;
+      }
+    }
     const data={name:d.name.trim(),service:serviceMap[d.service]||'',details:d.details.trim(),method:d.method,contact:d.contact.trim(),website:d.website,consent:form.elements.consent.checked,consent_version:'2026-11-29.4',language:'en',token};
     busy=true;sync();status.textContent='Sending your enquiry…';
     try{

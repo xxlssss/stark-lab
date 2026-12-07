@@ -368,7 +368,7 @@
 .studio-page .section-content + .pricing-content::before{content:"";display:block;width:min(100%,1100px);margin:0 auto clamp(20px,3vw,42px);border-top:1px solid rgba(83,57,39,.19)}
 .studio-page .section-content + .pricing-content{padding-top:0}
 
-/* Place industry solutions immediately after the compact extras grid. */
+/* Keep the industry solutions together with the service catalog. */
 .pricing-content .price-section.price-industry-compact{margin-top:clamp(8px,1vw,12px)}
 .pricing-content .price-industry-compact > .industry-grid{margin-top:0;gap:clamp(8px,1vw,12px)}
 
@@ -402,7 +402,10 @@
 /* Remove stacked spacing above business problems after hiding the catalog heading. */
 .pricing-content .price-section[aria-labelledby="services-heading"]{margin-top:clamp(16px,2vw,24px)}
 .pricing-content [aria-labelledby="services-heading"] > .service-bento-grid{margin-top:0}
-.pricing-content [aria-labelledby="services-heading"] .business-problems{margin-top:0}
+.pricing-content > .business-problems{margin:0 0 clamp(32px,5vw,72px)}
+.pricing-content > .business-problems h2{font-size:clamp(25px,3.5vw,48px);font-weight:500;letter-spacing:-.05em;line-height:1.2}
+.studio-page .studio-process{padding-bottom:0}
+.studio-process .price-section{margin-top:clamp(24px,4vw,48px)}
 
 /* Emphasise the subscription offer eyebrow in both languages. */
 .pricing-content .subscription-hero .price-eyebrow{font-size:clamp(14px,1.5vw,19px);line-height:1.35;letter-spacing:.06em}

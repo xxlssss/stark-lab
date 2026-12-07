@@ -2,7 +2,7 @@
   const root = document.querySelector('.pricing-content');
   if (!root) return;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const items = Array.from(root.querySelectorAll('.price-card, .price-section h2, .price-special h1, .price-steps li'));
+  const items = Array.from(document.querySelectorAll('.pricing-content :is(.price-card, .price-section h2, .price-special h1, .price-steps li)'));
   let pending = false;
   const clamp = value => Math.max(0, Math.min(1, value));
   function drawPricingMotion() {

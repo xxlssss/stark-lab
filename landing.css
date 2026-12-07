@@ -988,7 +988,7 @@ html:has(.studio-page),body.studio-page{height:auto;min-height:100%;overflow-x:c
 #scene.keyboard-loading > canvas { opacity: 0; }
 
 /* Studio automation value calculator */
-.studio-about .studio-calculator{box-sizing:border-box;width:min(1100px,calc(100% - 32px));margin:clamp(35px,5vw,72px) auto 0;color:var(--brand-brown);text-align:left;scroll-margin-top:24px}
+.studio-page .studio-calculator{grid-column:1/-1;box-sizing:border-box;width:min(1100px,calc(100% - 32px));margin:clamp(35px,5vw,72px) auto 0;color:var(--brand-brown);text-align:left;scroll-margin-top:24px}
 .studio-calculator .roi-tag{font-size:clamp(10px,1vw,12px);letter-spacing:.08em;font-weight:600;color:#795c49}
 .studio-calculator h3{margin:14px 0 18px;font-size:clamp(24px,3.8vw,48px);font-weight:600;line-height:1.2;letter-spacing:-.045em;color:var(--brand-brown);overflow-wrap:anywhere}
 .studio-calculator h3 span{color:#079FF2}
@@ -1039,9 +1039,25 @@ html:has(.studio-page),body.studio-page{height:auto;min-height:100%;overflow-x:c
 @media (min-width:701px) and (max-width:1000px){body.studio-page:has(.home-hero:not([hidden])){--desktop-header-height:125px}}
 @media (min-width:701px) and (max-height:850px){body.studio-page:has(.home-hero:not([hidden])){--desktop-header-height:clamp(90px,16svh,125px)}}
 
-/* Three-section homepage navigation. */
-@media (min-width:701px){.studio-page .site-header nav:has(a[href="#business-problems"]){gap:clamp(12px,2.1vw,36px)}.studio-page .site-header nav:has(a[href="#business-problems"]) a{white-space:nowrap}}
-@media (max-width:700px){.studio-page .site-header nav:has(a[href="#business-problems"]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.studio-page .site-header nav:has(a[href="#business-problems"]) a{font-size:clamp(9px,2.5vw,12px);justify-items:center;text-align:center;padding-inline:1px}}
+/* Keep all five homepage destinations accessible across viewport sizes. */
+.studio-page .hero-project-actions{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px clamp(14px,2vw,26px)}
+.studio-page .home-hero .hero-project-actions .hero-project-cta{margin-right:0}
+.hero-works-link{display:inline-flex;align-items:center;min-height:44px;color:var(--brand-blue-text);font-size:clamp(12px,1.1vw,15px);text-underline-offset:.25em}
+@media(min-width:701px){
+  .studio-page .site-header nav{position:static;transform:none;gap:clamp(8px,1.6vw,28px);margin-inline:auto}
+  .studio-page .site-header nav a{white-space:nowrap}
+  .studio-page .site-header .brand{margin-right:0}
+}
+@media(min-width:701px) and (max-width:1000px){
+  .studio-page .site-header{column-gap:clamp(8px,1.4vw,16px)}
+  .studio-page .site-header nav{min-width:0;flex-wrap:wrap;justify-content:center;gap:0 12px}
+  .studio-page .site-header nav a{padding-block:8px}
+  .studio-page .site-header .header-socials{flex:none;margin-left:0}
+}
+@media(max-width:700px){
+  .studio-page .site-header nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(10px,3vw,22px)}
+  .studio-page .site-header nav a{font-size:clamp(10px,2.6vw,13px);padding-inline:1px;white-space:nowrap}
+}
 
 /* Automation calculator: separate time capacity from actual expense reduction. */
 .studio-calculator .roi-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:min(100%,520px);margin:0 0 18px;padding:5px;border:1px solid #fff9;border-radius:16px;background:#fff9f245}

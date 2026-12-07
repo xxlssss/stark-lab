@@ -220,7 +220,7 @@
       if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
-    if (location.hash === '#works' || location.hash === '#studio' || location.hash === '#contacts' || location.hash === '#pricing' || location.hash === '#subscription-heading' || location.hash === '#business-problems') {
+    if (location.hash === '#works' || location.hash === '#studio' || location.hash === '#contacts' || location.hash === '#pricing' || location.hash === '#subscription-heading' || location.hash === '#business-problems' || location.hash === '#ai-production') {
       const section = document.getElementById(location.hash.slice(1));
       requestAnimationFrame(() => section.scrollIntoView({
         behavior: reduced.matches ? 'instant' : 'smooth', block: 'start'

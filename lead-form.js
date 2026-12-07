@@ -45,6 +45,17 @@
     if(busy||!token||!endpoint||!form.reportValidity())return;
     const d=Object.fromEntries(new FormData(form));
     if(d.website)return;
+    // The intake API accepts a consultation category and a free-text brief.
+    if(d.service==='ИИ-проект'){
+      d.service='Другое / нужна консультация';
+      d.details=['ИИ-проект',d.details.trim()].filter(Boolean).join('\n\n');
+      const excess=d.details.length-form.elements.details.maxLength;
+      if(excess>0){
+        status.textContent='Сократите описание на '+excess+' симв., чтобы поместилась тема проекта.';
+        form.elements.details.focus();
+        return;
+      }
+    }
     const data={name:d.name.trim(),service:d.service,details:d.details.trim(),method:d.method,contact:d.contact.trim(),website:d.website,consent:form.elements.consent.checked,consent_version:'2026-11-29.4',token};
     busy=true;sync();status.textContent='Отправляем заявку…';
     try{
