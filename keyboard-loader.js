@@ -83,7 +83,7 @@
   frame = requestAnimationFrame(advance);
   // Start after parsing so every key control exists, independently of the intro timer.
   document.addEventListener('DOMContentLoaded', () => {
-    import('./keyboard.js?v=glass-d7ecfa').catch(() => {
+    import('./keyboard.js?v=binary-cutouts-v4').catch(() => {
       stopProgress();
       reveal();
     });
