@@ -9,7 +9,7 @@ Every portfolio card, including future additions, uses the same scroll-linked as
 
 ## Official logo — approved 7 December 2026
 
-The only current identity is the flat #079FF2 SL monogram and custom STARK LAB wordmark, with true transparent binary cutouts on S. The digits decrease in size and opacity of the cutout from left to right. Preserve the exact geometry and transparency; do not restore the former white digits or gradient-filled letter. Canonical full vector: assets/stark-lab-v3.svg (approved V6 blob d1d35cae23cb3fb69afb9e36940d12b5e5b59e4a). Monogram-only favicon: assets/stark-lab-v3-icon.svg. Social PNG: assets/stark-logo.png; Apple Touch Icon: assets/stark-touch-icon.png. Website background #D5BFA6. Apply consistently across all languages, legal pages, splash screen, and 3D keyboard.
+The only current identity is the flat #079FF2 SL monogram and custom STARK LAB wordmark, with true transparent binary cutouts on S. The digits decrease in size and opacity of the cutout from left to right. Preserve the exact geometry and transparency; do not restore the former white digits or gradient-filled letter. Canonical full vector: assets/stark-lab-v3.svg (approved V6 blob d1d35cae23cb3fb69afb9e36940d12b5e5b59e4a). Monogram-only favicon: assets/stark-lab-v3-icon.svg. Browser-safe transparent raster (header, splash, legal pages, keyboard): assets/stark-lab-v6-site.png (780 × 492). Social PNG: assets/stark-logo.png (512 × 512, V6); Apple Touch Icon: assets/stark-touch-icon.png (180 × 180, V6 monogram). Website background #D5BFA6. Apply consistently across all languages, legal pages, splash screen, and 3D keyboard.
 
 ## Portfolio device mockups
 
