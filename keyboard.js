@@ -84,7 +84,7 @@ window.dispatchEvent(new CustomEvent('keyboard:progress', { detail: 70 }));
 await document.fonts.load('600 64px Unbounded');
 
 const keys=[];
-const logoUrl = new URL('./assets/stark-lab-v3.svg?v=binary-cutouts-v6', import.meta.url).href;
+const logoUrl = new URL('./assets/stark-lab-v6-site.png?v=v6-raster-1', import.meta.url).href;
 const logoImage = new Image();
 logoImage.src = logoUrl;
 const logoReady = logoImage.decode().then(() => true, () => false);
