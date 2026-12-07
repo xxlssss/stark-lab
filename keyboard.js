@@ -79,7 +79,7 @@ const amber=new THREE.MeshPhysicalMaterial({color:brand.glass,metalness:0,roughn
 const serviceTop=ivory.clone();serviceTop.color.set(brand.surface);
 const botCream=ivory.clone();botCream.color.set(brand.surface);
 const step=1.18,unit=1.06;
-const layout=[{n:1,x:-step,z:-step,w:unit,mat:black,ink:'#ffffff'},{n:2,x:step/2,z:-step,w:unit+step,mat:ivory},{n:3,x:-step/2,z:0,w:unit+step,mat:chrome},{n:5,x:step,z:0,w:unit,mat:botCream,ink:brand.brown},{n:6,x:-step/2,z:step,w:unit+step,mat:orange,ink:brand.brown},{n:7,x:step,z:step,w:unit,mat:amber}];
+const layout=[{n:1,x:-step,z:-step,w:unit,mat:ivory,ink:brand.blue},{n:2,x:step/2,z:-step,w:unit+step,mat:ivory},{n:3,x:-step/2,z:0,w:unit+step,mat:chrome},{n:5,x:step,z:0,w:unit,mat:botCream,ink:brand.brown},{n:6,x:-step/2,z:step,w:unit+step,mat:orange,ink:brand.brown},{n:7,x:step,z:step,w:unit,mat:amber}];
 window.dispatchEvent(new CustomEvent('keyboard:progress', { detail: 70 }));
 await document.fonts.load('600 64px Unbounded');
 
@@ -236,26 +236,26 @@ for (const button of buttons) {
 }
 function labelTexture(n, ink) {
   const canvas = document.createElement('canvas');
-  canvas.width = [2,3,6].includes(n) ? 768 : 256;
-  canvas.height = 256;
+  canvas.width = n === 1 ? 512 : [2,3,6].includes(n) ? 768 : 256;
+  canvas.height = n === 1 ? 512 : 256;
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = ctx.strokeStyle = ink || brand.brown;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   if (n === 1) {
-    // Use the original vector monogram (without the wordmark) on the square key.
-    ctx.fillStyle = brand.brown;
+    // White texture base preserves the adjacent ivory key's material color.
+    ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     if (logoImage.naturalWidth && logoImage.naturalHeight) {
       const cropHeight = logoImage.naturalHeight * 330 / 410;
-      const drawWidth = 230;
+      const drawWidth = canvas.width * .72;
       const drawHeight = drawWidth * cropHeight / logoImage.naturalWidth;
       ctx.drawImage(logoImage, 0, 0, logoImage.naturalWidth, cropHeight,
-        (256 - drawWidth) / 2, (256 - drawHeight) / 2, drawWidth, drawHeight);
+        (canvas.width - drawWidth) / 2, (canvas.height - drawHeight) / 2, drawWidth, drawHeight);
     } else {
-      ctx.fillStyle = '#50B5F8';
-      ctx.font = '600 90px Unbounded';
-      ctx.fillText('SL', 128, 128);
+      ctx.fillStyle = logoInk;
+      ctx.font = '600 180px Unbounded';
+      ctx.fillText('SL', canvas.width / 2, canvas.height / 2);
     }
   } else if (n === 7) {
     ctx.font = '184px system-ui';
@@ -302,14 +302,30 @@ for(const config of layout){
  const capGeo=capGeometry(config.w,unit);
  // Preserve all vertices; assign cream to the dish and chrome to the skirt/shoulder.
  if(config.n===3){const rimIndices=5*4*13*6;capGeo.clearGroups();capGeo.addGroup(0,rimIndices,0);capGeo.addGroup(rimIndices,capGeo.index.count-rimIndices,1);}
+ let capMaterial = config.n === 3 ? [chrome,serviceTop] : config.mat;
  if (config.n === 1) {
-   const logoMaterial = config.mat.clone();
-   logoMaterial.color.set(0xffffff);
+   // Only the upper dish receives the logo texture; all sidewalls stay ivory.
+   const verticesPerRing = 4 * 13;
+   const topRing = 5;
+   const topStart = topRing * verticesPerRing * 6;
+   const positions = capGeo.getAttribute('position');
+   const uv = capGeo.getAttribute('uv');
+   const topWidth = config.w - .40;
+   const topDepth = unit - .40;
+   for (let i = topRing * verticesPerRing; i < positions.count; i++) {
+     uv.setXY(i, positions.getX(i) / topWidth + .5, positions.getZ(i) / topDepth + .5);
+   }
+   uv.needsUpdate = true;
+   capGeo.clearGroups();
+   capGeo.addGroup(0, topStart, 0);
+   capGeo.addGroup(topStart, capGeo.index.count - topStart, 1);
+   const logoMaterial = ivory.clone();
    logoMaterial.map = labelTexture(1);
    logoMaterial.map.flipY = false;
-   config.mat = logoMaterial;
+   logoMaterial.map.needsUpdate = true;
+   capMaterial = [ivory, logoMaterial];
  }
- const cap=new THREE.Mesh(capGeo,config.n===3?[chrome,serviceTop]:config.mat);cap.castShadow=true;cap.receiveShadow=true;group.add(cap);
+ const cap=new THREE.Mesh(capGeo,capMaterial);cap.castShadow=true;cap.receiveShadow=true;group.add(cap);
  if (config.n !== 1) {
   const label=new THREE.Mesh(new THREE.PlaneGeometry((config.n===6||config.n===3||config.n===2)?1.75:config.n===5?.76:.62,(config.n===6||config.n===3||config.n===2)?.58:config.n===5?.76:.62),new THREE.MeshBasicMaterial({map:labelTexture(config.n,config.ink),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,toneMapped:false}));label.rotation.x=-Math.PI/2;label.position.y=.662;group.add(label);
  }
