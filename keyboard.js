@@ -104,8 +104,12 @@ let visibleKey = null;
 const exploreHint = root.querySelector('.keyboard-explore-hint');
 const introCurtain = document.getElementById('intro-curtain');
 let explored = false;
-let demoPlayed = false;
-let demoElapsed = 0;
+const demoSequence = [3, 7, 2]; // AI, Command, processor
+const demoInterval = 1000;
+const demoHold = 180;
+let demoIndex = 0;
+let nextDemoAt = null;
+let releaseDemoAt = 0;
 let demoKey = null;
 
 function dismissExploreHint() {
@@ -115,33 +119,34 @@ function dismissExploreHint() {
   exploreHint?.classList.remove('is-visible');
 }
 
-function updateExploreHint(dt) {
-  if (explored || !exploreHint) return;
+function updateExploreHint(now) {
+  if (explored) return;
   if (root.classList.contains('keyboard-loading') || (introCurtain && !introCurtain.hidden)) {
     if (demoKey) demoKey.demoDown = false;
     demoKey = null;
-    demoElapsed = 0;
-    exploreHint.classList.remove('is-visible');
+    nextDemoAt = null;
+    exploreHint?.classList.remove('is-visible');
     return;
   }
-  exploreHint.classList.add('is-visible');
+  exploreHint?.classList.add('is-visible');
   if (reduced.matches) {
     if (demoKey) demoKey.demoDown = false;
     demoKey = null;
-    demoPlayed = true;
+    demoIndex = demoSequence.length;
     return;
   }
-  if (demoPlayed && !demoKey) return;
-  demoElapsed += dt;
-  if (!demoPlayed && demoElapsed >= 1) {
-    demoPlayed = true;
-    demoKey = keys.find(key => key.n === 3);
-    if (demoKey) demoKey.demoDown = true;
-    demoElapsed = 0;
-  } else if (demoKey && demoElapsed >= .18) {
+  if (demoKey && now >= releaseDemoAt) {
     demoKey.demoDown = false;
     demoKey = null;
   }
+  if (demoIndex >= demoSequence.length) return;
+  if (nextDemoAt === null) nextDemoAt = now + demoInterval;
+  if (now < nextDemoAt) return;
+  const keyNumber = demoSequence[demoIndex++];
+  demoKey = keys.find(key => key.n === keyNumber);
+  demoKey.demoDown = true;
+  releaseDemoAt = now + demoHold;
+  nextDemoAt = now + demoInterval;
 }
 
 
@@ -354,7 +359,7 @@ window.addEventListener('keydown', event => {
 window.addEventListener('keyup',e=>setDown(keys.find(k=>String(k.n)===e.key),false));
 for(const button of document.querySelectorAll('[data-key]')){const key=keys.find(k=>k.n===Number(button.dataset.key));button.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();setDown(key,true);}});button.addEventListener('keyup',()=>setDown(key,false));button.addEventListener('blur',()=>setDown(key,false));}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let last=0;
-function animate(t){const dt=Math.min((t-last)/1000||.016,.032);last=t;updateExploreHint(dt);for(const key of keys){const target=(key.down||key.demoDown)?-.22:0;const sub=dt/4;for(let i=0;i<4;i++){key.velocity+=((target-key.position)*(key.down?1850:1000)-key.velocity*(key.down?64:37))*sub;key.position+=key.velocity*sub;}key.group.position.y=.16+key.position;key.group.rotation.x=reduced.matches?0:key.position*key.z*.045;key.group.rotation.z=reduced.matches?0:-key.position*key.x*.045;}const ease=1-Math.exp(-dt*7);board.rotation.y+=((reduced.matches?0:tiltY)-board.rotation.y)*ease;for(let i=0;i<4;i++){const h=dt/4;recoilV+=(-recoil*180-recoilV*12)*h;recoil+=recoilV*h;rockXV+=(-rockX*150-rockXV*16)*h;rockX+=rockXV*h;rockZV+=(-rockZ*150-rockZV*16)*h;rockZ+=rockZV*h;}board.position.y=reduced.matches?0:recoil;board.rotation.x=reduced.matches?0:THREE.MathUtils.clamp(tiltX+rockX,-.24,.24);board.rotation.z=reduced.matches?0:THREE.MathUtils.clamp(rockZ,-.24,.24);renderer.render(scene,camera);
+function animate(t){const dt=Math.min((t-last)/1000||.016,.032);last=t;updateExploreHint(t);for(const key of keys){const target=(key.down||key.demoDown)?-.22:0;const sub=dt/4;for(let i=0;i<4;i++){key.velocity+=((target-key.position)*(key.down?1850:1000)-key.velocity*(key.down?64:37))*sub;key.position+=key.velocity*sub;}key.group.position.y=.16+key.position;key.group.rotation.x=reduced.matches?0:key.position*key.z*.045;key.group.rotation.z=reduced.matches?0:-key.position*key.x*.045;}const ease=1-Math.exp(-dt*7);board.rotation.y+=((reduced.matches?0:tiltY)-board.rotation.y)*ease;for(let i=0;i<4;i++){const h=dt/4;recoilV+=(-recoil*180-recoilV*12)*h;recoil+=recoilV*h;rockXV+=(-rockX*150-rockXV*16)*h;rockX+=rockXV*h;rockZV+=(-rockZ*150-rockZV*16)*h;rockZ+=rockZV*h;}board.position.y=reduced.matches?0:recoil;board.rotation.x=reduced.matches?0:THREE.MathUtils.clamp(tiltX+rockX,-.24,.24);board.rotation.z=reduced.matches?0:THREE.MathUtils.clamp(rockZ,-.24,.24);renderer.render(scene,camera);
  if (firstFrame) {
    firstFrame = false;
    window.dispatchEvent(new Event('keyboard:first-frame'));
@@ -372,7 +377,7 @@ function syncAnimation() {
     releaseAll();
     if (demoKey) demoKey.demoDown = false;
     demoKey = null;
-    demoElapsed = 0;
+    nextDemoAt = null;
   }
   renderer.setAnimationLoop(animating ? animate : null);
 }
