@@ -42,6 +42,7 @@
       dialog.querySelector('.service-dialog-close')?.addEventListener('click',()=>dialog.close());
       dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
       dialog.querySelectorAll('a[data-project-service]').forEach(link=>link.addEventListener('click',()=>dialog.close()));
+      dialog.querySelectorAll('a[data-subscription-compare]').forEach(link=>link.addEventListener('click',()=>{state.trigger=null;dialog.close();}));
       dialog.addEventListener('close',()=>state.trigger?.focus({preventScroll:true}));
     }
     if(!dialog.open){dialogs.get(id).trigger=trigger;dialog.showModal();dialog.scrollTop=0;dialog.querySelector('.service-dialog-close')?.focus({preventScroll:true});}
