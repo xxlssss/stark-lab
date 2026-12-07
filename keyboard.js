@@ -170,36 +170,48 @@ function activateBackdrop(id) {
   }
 }
 
-// A stepped outline keeps the heart crisp even on the small keycap.
-function drawHeart(ctx, x, y, width) {
-  const rows = ['01100110','11111111','11111111','01111110','00111100','00011000'];
-  const step = width / 8;
-  rows.forEach((row, j) => [...row].forEach((pixel, i) => {
-    if (pixel === '1') ctx.fillRect(x + i * step, y + j * step, step, step);
-  }));
-}
-
-function binaryInk(ctx, left, right, step, ink) {
-  const layer = document.createElement('canvas');
-  layer.width = ctx.canvas.width;
-  layer.height = ctx.canvas.height;
-  const paint = layer.getContext('2d');
-  const fade = paint.createLinearGradient(left, 0, right, 0);
-  fade.addColorStop(0, ink + '00');
-  fade.addColorStop(1, ink);
-  paint.fillStyle = fade;
-  paint.fillRect(0, 0, layer.width, layer.height);
-  paint.fillStyle = ink;
-  paint.font = 'bold ' + step + 'px monospace';
-  for (let y = 0, row = 0; y < layer.height + step; y += step, row++) {
-    for (let x = left, col = 0; x < right; x += step * 0.72, col++) {
-      paint.fillText((row * 7 + col * 3 + row * col) % 5 < 2 ? '1' : '0', x, y);
+// Use the logo's two outlined digits as transparent cutouts.
+const binaryDigits = [
+  new Path2D('M 3.2,0 C 1,0 .35,1.3 .35,3.8 S 1,7.6 3.2,7.6 6.05,6.2 6.05,3.8 5.4,0 3.2,0 Z M 3.2,1.1 C 4.4,1.1 4.9,1.9 4.9,3.8 S 4.4,6.5 3.2,6.5 1.5,5.7 1.5,3.8 2,1.1 3.2,1.1 Z'),
+  new Path2D('M 1.1,1.4 L 3.1,0 H 4 V 6.5 H 5.8 V 7.6 H .7 V 6.5 H 2.8 V 1.5 L 1.1,2.4 Z')
+];
+function cutBinaryDigits(ctx, left, right, pitch) {
+  ctx.save();
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.lineWidth = 0.45;
+  ctx.lineJoin = 'round';
+  for (let row = 0, y = 0; y < ctx.canvas.height; row++, y += pitch) {
+    for (let col = 0, x = left; x < right; col++, x += pitch * 0.77) {
+      const t = (x - left) / (right - left);
+      const fade = 1 - t * t * (3 - 2 * t);
+      const scale = pitch / 9 * (0.45 + 0.55 * fade);
+      const digit = binaryDigits[(row * 7 + col * 3 + row * col) % 5 < 2 ? 1 : 0];
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      ctx.globalAlpha = fade;
+      ctx.fill(digit, 'evenodd');
+      ctx.stroke(digit);
+      ctx.restore();
     }
   }
-  ctx.save();
-  ctx.globalCompositeOperation = 'source-in';
-  ctx.drawImage(layer, 0, 0);
   ctx.restore();
+}
+
+// Align visible ink rather than the transparent padding around each design.
+function trimTop(canvas) {
+  const ctx = canvas.getContext('2d');
+  const {width, height} = canvas;
+  const pixels = ctx.getImageData(0, 0, width, height).data;
+  let alpha = 3;
+  while (alpha < pixels.length && !pixels[alpha]) alpha += 4;
+  const top = Math.floor(alpha / (4 * width));
+  if (top === 0 || top >= height) return canvas.toDataURL();
+  const cropped = document.createElement('canvas');
+  cropped.width = width;
+  cropped.height = height - top;
+  cropped.getContext('2d').drawImage(canvas, 0, -top);
+  return cropped.toDataURL();
 }
 
 await document.fonts.load('700 96px Unbounded', 'DEVELOP AI CORE API UPGRADE STARK LAB 2.0');
@@ -224,8 +236,8 @@ function typesetCaption(lines, width) {
   ctx.font = '700 ' + size + 'px Unbounded';
   ctx.fillStyle = logoInk;
   lines.forEach((line, i) => ctx.fillText(line, 2, size + i * leading));
-  binaryInk(ctx, 0, canvas.width * 0.52, Math.max(3, size * 0.095), logoInk);
-  return canvas.toDataURL();
+  cutBinaryDigits(ctx, 2, canvas.width * 0.56, size * 0.13);
+  return trimTop(canvas);
 }
 {
   const canvas = document.createElement('canvas');
@@ -235,8 +247,11 @@ function typesetCaption(lines, width) {
   ctx.textAlign = 'center';
   ctx.font = 'bold 620px system-ui';
   ctx.fillText('⌘', 512, 800);
-  binaryInk(ctx, 105, 540, 15, logoInk);
-  artwork.set(7, canvas.toDataURL());
+  const bounds = ctx.measureText('⌘');
+  const left = 512 - bounds.actualBoundingBoxLeft;
+  const inkWidth = bounds.actualBoundingBoxLeft + bounds.actualBoundingBoxRight;
+  cutBinaryDigits(ctx, left, left + inkWidth * 0.56, inkWidth * 0.033);
+  artwork.set(7, trimTop(canvas));
 }
 for (const button of buttons) {
   button.setAttribute('aria-pressed', 'false');
@@ -306,7 +321,13 @@ function labelTexture(n, ink) {
   return texture;
 }
 window.dispatchEvent(new CustomEvent('keyboard:progress', { detail: 85 }));
-await logoReady;
+if (await logoReady) {
+  const canvas = document.createElement('canvas');
+  canvas.width = logoImage.naturalWidth;
+  canvas.height = logoImage.naturalHeight;
+  canvas.getContext('2d').drawImage(logoImage, 0, 0);
+  artwork.set(1, trimTop(canvas));
+}
 for(const config of layout){
  box(config.w+.055,.055,unit+.055,.14,inset,config.x,.058,config.z);
  const stemMat=new THREE.MeshPhysicalMaterial({color:config.n===7?brand.glass:brand.line,roughness:.32,metalness:.15});
@@ -426,18 +447,17 @@ function resize() {
   const anchor = new THREE.Vector3(logoKey.x, 0.64, logoKey.z).project(camera);
   const right = (anchor.x + 1) * width / 2 + width * 0.035;
   const bottom = (1 - anchor.y) * height / 2 + height * 0.045;
+  const side = Math.min(width * 0.73, height * 0.8, right / 0.77, bottom / 0.63);
+  backdrop.style.top = Math.max(0, bottom - side * 0.52) + 'px';
   if (captions.has(visibleKey)) {
     const textWidth = Math.round(Math.min(width * 0.88, height * 1.24));
     backdrop.src = typesetCaption(captions.get(visibleKey), textWidth);
     backdrop.style.width = textWidth + 'px';
     backdrop.style.left = (width * 0.035) + 'px';
-    backdrop.style.top = Math.max(0, bottom - height * 0.32) + 'px';
     return;
   }
-  const side = Math.min(width * 0.73, height * 0.8, right / 0.77, bottom / 0.63);
   backdrop.style.width = side + 'px';
   backdrop.style.left = (right - side * 0.87) + 'px';
-  backdrop.style.top = (bottom - side * 0.52) + 'px';
 }
 window.dispatchEvent(new CustomEvent('keyboard:progress', { detail: 96 }));
 new ResizeObserver(resize).observe(root);resize();
