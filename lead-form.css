@@ -82,3 +82,11 @@
 .lead-card .lead-submit::before{content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;pointer-events:none;background:linear-gradient(140deg,#ffffffa6,#ffffff26 38%,#795e4838 76%,#ffffff80);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;backdrop-filter:blur(4px);backdrop-filter:url("#glass-ripple")}
 @supports not ((mask-composite:exclude) or (-webkit-mask-composite:xor)){.lead-card .lead-submit{border:1px solid rgba(59,36,24,.16)}.lead-card .lead-submit::before{display:none}}
 @media(prefers-reduced-transparency:reduce){.lead-card .lead-submit{background:#C4E3FA}.lead-card .lead-submit::before{backdrop-filter:none}}
+
+/* Local date and clock — compact footer signature. */
+.studio-page .visitor-clock{box-sizing:border-box;position:relative;grid-column:1/-1;width:100%;margin:clamp(20px,3vw,34px) auto 4px;padding:0 16px;text-align:center;color:#795c49}
+.studio-page .visitor-clock time{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 9px;font:400 clamp(9px,.85vw,11px)/1.7 var(--brand-font,'Unbounded',sans-serif);letter-spacing:.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.studio-page .visitor-clock time[hidden]{display:none}
+.studio-page .visitor-clock .clock-divider{opacity:.42}
+.studio-page .visitor-clock .clock-time{color:var(--brand-blue-text,#004B75);min-width:9ch;text-align:center}
+@media(max-width:360px){.studio-page .visitor-clock time{gap:4px 5px;letter-spacing:0}}
