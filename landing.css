@@ -905,7 +905,7 @@ html:has(.studio-page),body.studio-page{height:auto;min-height:100%;overflow-x:c
   margin:var(--studio-gap) auto 0; padding:0; gap:clamp(16px,2.5vw,32px);
   grid-template-columns:minmax(0,2fr) minmax(0,3fr);
 }
-.studio-about .studio-founder-card { padding:clamp(22px,4vw,48px); align-items:center; }
+.studio-about .studio-founder-card { padding:clamp(22px,4vw,48px); align-items:center; grid-template-columns:minmax(0,1fr); }
 .studio-about .studio-founder-card h3 strong { color:var(--brand-brown); overflow-wrap:anywhere; }
 .studio-about .studio-team-count { padding:0; align-self:start; }
 
@@ -1088,15 +1088,15 @@ html:has(.studio-page),body.studio-page{height:auto;min-height:100%;overflow-x:c
 /* Founder portrait is only displayed once the original image has loaded. */
 .studio-about .founder-portrait[hidden]{display:none}
 .studio-about .studio-founder-card:has(.founder-portrait:not([hidden])){grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-content:center;align-items:center;column-gap:clamp(20px,4vw,48px);row-gap:clamp(12px,2vw,24px)}
-.studio-about .founder-portrait:not([hidden]){grid-column:1;grid-row:1/3;align-self:center;justify-self:center;width:100%;max-width:330px;margin:0;overflow:hidden;border-radius:clamp(18px,2.4vw,30px)}
+.studio-about .founder-portrait:not([hidden]){grid-column:1;grid-row:1;align-self:center;justify-self:center;width:100%;max-width:330px;margin:0;overflow:hidden;border-radius:clamp(18px,2.4vw,30px)}
 .studio-about .founder-portrait img{display:block;width:100%;height:auto;object-fit:contain}
 .studio-about .studio-founder-card:has(.founder-portrait:not([hidden]))>div{grid-column:2}
 @media(max-width:700px){.studio-about .studio-founder-card:has(.founder-portrait:not([hidden])){grid-template-columns:minmax(0,1fr);row-gap:18px}.studio-about .founder-portrait:not([hidden]){grid-row:auto;grid-column:1;max-width:260px}.studio-about .studio-founder-card:has(.founder-portrait:not([hidden]))>div{grid-column:1}}
 
-/* Reserve founder biography space and place the studio statement outside the glass card. */
-.studio-about .founder-bio-space{min-height:clamp(84px,9vw,136px)}
+/* Keep the founder card compact and the studio statement outside the glass card. */
+.studio-about .founder-bio-space{display:none!important}
 .studio-about .studio-founder-statement{width:min(1100px,calc(100% - 32px));box-sizing:border-box;margin:var(--studio-gap) auto 0;padding-inline:clamp(12px,3vw,40px);text-align:left}
-@media(max-width:700px){.studio-about .founder-bio-space{min-height:84px}.studio-about .studio-founder-statement{padding-inline:0}}
+@media(max-width:700px){.studio-about .studio-founder-statement{padding-inline:0}}
 
 /* Subtle discoverability cue for the interactive 3D keyboard. */
 .studio-page #scene .keyboard-explore-hint{position:absolute;z-index:2;bottom:2%;left:50%;transform:translate(-50%,5px);display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;margin:0;pointer-events:none;color:var(--brand-brown);font-size:clamp(9px,.85vw,11px);font-weight:400;letter-spacing:.18em;line-height:1.4;opacity:0;visibility:hidden;transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s}
