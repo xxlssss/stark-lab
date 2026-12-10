@@ -29,3 +29,9 @@
 
 /* Editorial headline inside the AI production card. */
 .ai-production .ai-production-manifesto{color:#F2E8DA;font-size:clamp(25px,4.2vw,48px);font-weight:600;line-height:1.2;letter-spacing:-.055em;margin:0 0 18px;text-wrap:balance}
+
+/* Model preview: keep the illustration until the local video plays. */
+.ai-production-art.ai-model-preview{position:relative}
+.ai-model-preview .ai-model-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.ai-model-preview.is-playing .ai-model-video{opacity:1}
+@media(prefers-reduced-motion:reduce){.ai-model-preview .ai-model-video{display:none;transition:none}}
