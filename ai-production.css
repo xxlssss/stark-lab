@@ -23,3 +23,6 @@
 .ai-production-cta span{font-size:18px;line-height:1}
 @media(max-width:760px){.studio-page .ai-production{border-radius:22px}.ai-production-grid{grid-template-columns:minmax(0,1fr);gap:12px}.ai-production-bottom{align-items:stretch;flex-direction:column;gap:16px}.ai-production-cta{width:100%}.ai-production-kicker{margin-bottom:18px}}
 @media(prefers-reduced-motion:reduce){.ai-production-art svg,.ai-production-cta{transition:none}.ai-production-card:hover .ai-production-art svg,.ai-production-cta:hover{transform:none}}
+
+/* External section heading follows the shared portfolio heading style. */
+.studio-page .ai-production-title + .ai-production{margin-top:clamp(16px,3vw,32px);scroll-margin-top:clamp(90px,12vw,160px)}
