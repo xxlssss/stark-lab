@@ -26,3 +26,6 @@
 
 /* External section heading follows the shared portfolio heading style. */
 .studio-page .ai-production-title + .ai-production{margin-top:clamp(16px,3vw,32px);scroll-margin-top:clamp(90px,12vw,160px)}
+
+/* Editorial headline inside the AI production card. */
+.ai-production .ai-production-manifesto{color:#F2E8DA;font-size:clamp(25px,4.2vw,48px);font-weight:600;line-height:1.2;letter-spacing:-.055em;margin:0 0 18px;text-wrap:balance}
