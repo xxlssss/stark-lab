@@ -43,3 +43,16 @@
 
 /* Square artwork: preserve the original product proportions. */
 .ai-production-art .ai-ad-image{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center;background:#071019}
+
+/* Actual per-card media loading; no timed progress or reveal delay. */
+.ai-production-art[data-media-loading]>svg{display:none}
+.ai-production-art[data-media-loading]:not(.media-ready) .ai-model-credit{visibility:hidden}
+.ai-production-art[data-media-loading] .ai-ad-image{visibility:hidden}
+.ai-production-art[data-media-loading].media-ready .ai-ad-image{visibility:visible}
+.ai-production-art[data-media-loading] .ai-model-video{display:block;opacity:0;transition:none}
+.ai-production-art[data-media-loading].media-ready .ai-model-video{display:block;opacity:1;transition:none}
+.ai-media-loader{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#101925;color:#98CFF8;font-family:var(--brand-font)}
+.ai-media-loader[hidden]{display:none}
+.ai-media-value{font-size:clamp(20px,3vw,32px);font-weight:500;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.ai-media-track{width:62%;height:2px;background:#98CFF830;overflow:hidden}
+.ai-media-fill{display:block;width:100%;height:100%;background:#079FF2;transform:scaleX(0);transform-origin:left center}
