@@ -5,12 +5,20 @@
     if (!video) return;
     video.muted = true;
     let loaded = false;
+    let usedFallback = false;
     const start = () => {
       if (!loaded) { video.src = video.dataset.src; loaded = true; }
       video.play().catch(() => box.classList.remove('is-playing'));
     };
     video.addEventListener('playing', () => box.classList.add('is-playing'));
-    video.addEventListener('error', () => box.classList.remove('is-playing'));
+    video.addEventListener('error', () => {
+      box.classList.remove('is-playing');
+      if (!usedFallback && video.dataset.fallback) {
+        usedFallback = true;
+        video.src = video.dataset.fallback;
+        video.play().catch(() => box.classList.remove('is-playing'));
+      }
+    });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(entries => {
         entries.forEach(entry => {
