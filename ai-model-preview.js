@@ -14,7 +14,7 @@
     const response = await fetch(url);
     if (!response.ok) throw new Error('HTTP '+response.status);
     const total = Number(response.headers.get('Content-Length'));
-    if (!response.body) return response.blob();
+    if (!response.body) { paint(99); return response.blob(); }
     const reader = response.body.getReader(), chunks = [];
     let received = 0;
     for (;;) {
@@ -22,7 +22,7 @@
       if (done) break;
       chunks.push(value); received += value.byteLength;
       if (total > 0) paint(Math.min(99, Math.floor(received / total * 100)));
-      else paint(null);
+      else paint(99);
     }
     return new Blob(chunks,{type:response.headers.get('Content-Type') || (url.endsWith('.mov')?'video/quicktime':url.endsWith('.mp4')?'video/mp4':'image/png')});
   }
