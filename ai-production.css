@@ -42,4 +42,4 @@
 .ai-model-credit small{color:#98CFF8;font-size:clamp(7px,.8vw,9px);font-weight:600;line-height:1.35;letter-spacing:.13em}
 
 /* Square media tiles; preserve the full advertising artwork. */
-.ai-production-art .ai-ad-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#071019}
+.ai-production-art .ai-ad-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:#071019}
