@@ -7,7 +7,7 @@
 .ai-production-heading>p{color:#C4D0DC;font-size:clamp(12px,1.3vw,15px);line-height:1.8;max-width:650px;margin:0}
 .ai-production-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ai-production-card{min-width:0;overflow:hidden;border:1px solid #98CFF830;border-radius:19px;background:linear-gradient(140deg,#C4E3FA0d,#98CFF805);box-shadow:inset 0 1px 0 #C4E3FA15}
-.ai-production-art{overflow:hidden;background:#101925;aspect-ratio:20/9;border-bottom:1px solid #98CFF82a}
+.ai-production-art{overflow:hidden;background:#101925;aspect-ratio:1/1;position:relative;border-bottom:1px solid #98CFF82a}
 .ai-production-art svg{display:block;width:100%;height:100%;transition:transform .65s ease}
 .ai-production-card:hover .ai-production-art svg{transform:scale(1.035)}
 .ai-production-copy{padding:clamp(14px,2vw,20px)}
@@ -40,3 +40,6 @@
 .ai-model-preview .ai-model-credit{position:absolute;z-index:2;inset:auto 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:24px 12px 10px;background:linear-gradient(0deg,#0c1017e8 0%,#0c101799 48%,transparent 100%);pointer-events:none;color:#F2E8DA;font-family:var(--brand-font);text-align:left}
 .ai-model-credit strong{font-size:clamp(11px,1.3vw,16px);font-weight:600;line-height:1.15;letter-spacing:.065em}
 .ai-model-credit small{color:#98CFF8;font-size:clamp(7px,.8vw,9px);font-weight:600;line-height:1.35;letter-spacing:.13em}
+
+/* Square media tiles; preserve the full advertising artwork. */
+.ai-production-art .ai-ad-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#071019}
