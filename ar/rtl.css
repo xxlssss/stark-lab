@@ -1,0 +1,24 @@
+/* Arabic localization — preserve branded Latin artwork and LTR interaction geometry. */
+html[lang=ar]{direction:rtl;--brand-font:'Unbounded','Geeza Pro','Noto Sans Arabic','Tahoma','Arial',sans-serif}
+html[lang=ar] body{font-family:var(--brand-font);letter-spacing:normal}
+html[lang=ar] :is(h1,h2,h3,h4,p,li,button,a,label,small,dt,dd,figcaption){letter-spacing:normal}
+html[lang=ar] :is(h1,h2,h3,h4,p,li,label,dt,dd,figcaption){line-height:1.55}
+html[lang=ar] :is(.pricing-content,.solution-dialog,.concierge-dialog,.studio-profile,.studio-founder-statement,.ai-production,.lead-card,.case-section,.legal-page){text-align:start}
+html[lang=ar] :is(.pricing-content .price-table th,.pricing-content .price-table td,.pricing-content .bento-more,.pricing-content .problem-product,.pricing-content .problem-tab,.pricing-content .problem-links .extra-mini-card,.studio-roles caption,.studio-roles td,.studio-roles th,.site-header nav :is(a,span)){text-align:start}
+html[lang=ar] :is(.pricing-content .problem-tab,.pricing-content .problem-product,.pricing-content .extra-mini-card){min-width:0;overflow-wrap:anywhere}
+html[lang=ar] .site-header nav{direction:rtl}
+html[lang=ar] .stark-language-glass,html[lang=ar] #scene,html[lang=ar] .work-strip,html[lang=ar] .work-arrows,html[lang=ar] .ai-model-credit,html[lang=ar] .ai-media-loader,html[lang=ar] .keyboard-loader,html[lang=ar] .intro-progress,html[lang=ar] .visitor-clock,html[lang=ar] input[type=tel],html[lang=ar] input[type=email],html[lang=ar] input[data-contact-field=username]{direction:ltr}
+html[lang=ar] .ai-model-credit{text-align:left}
+html[lang=ar] .keyboard-loader-label{direction:rtl}
+html[lang=ar] .lead-card :is(input,textarea,select){text-align:start}
+html[lang=ar] .lead-card :is(input[type=tel],input[type=email],input[data-contact-field=username]){text-align:left}
+html[lang=ar] .lead-card select{padding-inline-start:12px;padding-inline-end:30px}
+html[lang=ar] .price-amount{font-size:clamp(23px,3vw,37px);white-space:normal}
+html[lang=ar] :is(.price-amount,.price-highlight strong,.extra-mini-price,.subscription-value){unicode-bidi:isolate}
+html[lang=ar] .price-table td{overflow-wrap:anywhere}
+html[lang=ar] .privacy-banner{direction:rtl;text-align:right}
+html[lang=ar] .legal-footer{flex-wrap:wrap}
+html[lang=ar] .legal-page :is(p,li){text-align:start}
+html[lang=ar] .hero-statement-glass h1{line-height:1.48}
+html[lang=ar] .ai-production-art .ai-media-value,html[lang=ar] .ai-model-credit{letter-spacing:.065em}
+@media(max-width:700px){html[lang=ar] .site-header .stark-language-glass>a,html[lang=ar] .site-header .stark-language-glass>span{min-width:25px;padding-inline:4px}html[lang=ar] .site-header nav :is(a,span){justify-items:start;text-align:start}html[lang=ar] .price-amount{font-size:clamp(23px,6vw,32px)}}
