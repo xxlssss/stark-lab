@@ -80,7 +80,13 @@ html:has(.legal-page){scroll-behavior:smooth}
 .privacy-banner p{margin:0 0 5px;font-size:12px;line-height:1.4;text-transform:none}.privacy-banner p a{font-size:inherit;line-height:inherit;text-transform:none;text-decoration:underline}
 .privacy-banner .privacy-actions{margin:0;gap:8px;align-items:center;justify-content:space-between}.privacy-banner .privacy-actions button[data-accept]{flex:0 0 108px;min-height:32px;font-size:12px;text-transform:none}.privacy-banner .privacy-actions button[data-reject]{min-height:32px;padding:3px;font-size:12px;text-transform:none}.privacy-banner .privacy-actions button[data-accept]>.keytop{padding:3px 6px}
 
-/* STARK LAB — footer email */
-.studio-page .legal-footer .footer-email{flex:0 0 100%;display:flex;align-items:center;justify-content:center;gap:7px;direction:ltr;color:var(--brand-blue-text,#004B75);font:500 clamp(11px,1.1vw,13px)/1.5 var(--brand-font,'Unbounded',sans-serif);letter-spacing:.015em;text-decoration:none}
-.studio-page .legal-footer .footer-email svg{width:15px;height:15px;flex:none}
-.studio-page .legal-footer .footer-email:hover{text-decoration:underline;text-underline-offset:4px}
+/* STARK LAB — contact email glass card */
+.studio-page .contact-email-card{grid-column:1/-1;display:flex;justify-content:center;align-items:center;width:100%;margin:16px auto 0;padding:0 16px;box-sizing:border-box}
+.studio-page .contact-email-card .footer-email{display:inline-flex;position:relative;isolation:isolate;align-items:center;justify-content:center;gap:10px;direction:ltr;max-width:100%;min-height:48px;padding:12px 23px;border:1px solid #ffffff70;border-radius:16px;background:linear-gradient(145deg,#ffffff38,#d7ecfa58 75%);box-shadow:0 4px 16px #004b750b,inset 0 1px 0 #ffffff66;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--brand-blue-text,#004B75);font:500 clamp(11px,1.1vw,13px)/1.5 var(--brand-font,'Unbounded',sans-serif);letter-spacing:.015em;text-decoration:none;transition:background .2s ease,box-shadow .2s ease}
+.studio-page .contact-email-card .footer-email::before{content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;pointer-events:none;background:linear-gradient(140deg,#ffffffa6,#ffffff26 38%,#795e4838 76%,#ffffff80);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;backdrop-filter:blur(4px);backdrop-filter:url("#glass-ripple")}
+.studio-page .contact-email-card .footer-email svg{width:17px;height:17px;flex:none;color:var(--brand-blue,#079FF2)}
+.studio-page .contact-email-card .footer-email:hover{background:linear-gradient(145deg,#ffffff60,#d7ecfa90);box-shadow:0 5px 18px #004b7514}
+.studio-page .contact-email-card .footer-email:focus-visible{outline:2px solid var(--brand-blue-text,#004B75);outline-offset:4px}
+@media(max-width:700px){.studio-page .contact-email-card{margin-top:12px}.studio-page .contact-email-card .footer-email{padding:10px 18px}}
+@media(prefers-reduced-transparency:reduce){.studio-page .contact-email-card .footer-email{background:var(--brand-surface,#FFF9F2);-webkit-backdrop-filter:none;backdrop-filter:none}.studio-page .contact-email-card .footer-email::before{backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){.studio-page .contact-email-card .footer-email{transition:none}}
