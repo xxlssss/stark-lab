@@ -79,3 +79,8 @@ html:has(.legal-page){scroll-behavior:smooth}
 .privacy-banner{box-sizing:border-box;width:min(320px,calc(100% - 20px));padding:10px 12px;border-radius:14px;font-size:12px;line-height:1.4;text-transform:none}
 .privacy-banner p{margin:0 0 5px;font-size:12px;line-height:1.4;text-transform:none}.privacy-banner p a{font-size:inherit;line-height:inherit;text-transform:none;text-decoration:underline}
 .privacy-banner .privacy-actions{margin:0;gap:8px;align-items:center;justify-content:space-between}.privacy-banner .privacy-actions button[data-accept]{flex:0 0 108px;min-height:32px;font-size:12px;text-transform:none}.privacy-banner .privacy-actions button[data-reject]{min-height:32px;padding:3px;font-size:12px;text-transform:none}.privacy-banner .privacy-actions button[data-accept]>.keytop{padding:3px 6px}
+
+/* STARK LAB — footer email */
+.studio-page .legal-footer .footer-email{flex:0 0 100%;display:flex;align-items:center;justify-content:center;gap:7px;direction:ltr;color:var(--brand-blue-text,#004B75);font:500 clamp(11px,1.1vw,13px)/1.5 var(--brand-font,'Unbounded',sans-serif);letter-spacing:.015em;text-decoration:none}
+.studio-page .legal-footer .footer-email svg{width:15px;height:15px;flex:none}
+.studio-page .legal-footer .footer-email:hover{text-decoration:underline;text-underline-offset:4px}
