@@ -86,3 +86,10 @@ html:has(.legal-page){scroll-behavior:smooth}
 .studio-page .contact-email-card .footer-email > .keytop{display:flex;align-items:center;justify-content:center;padding:0 20px;cursor:text;-webkit-user-select:text;user-select:text}
 @media(max-width:700px){.studio-page .contact-email-card{margin-top:12px}.studio-page .contact-email-card .footer-email > .keytop{padding:0 15px}}
 .studio-page .contact-email-card .footer-email:active > .keytop{transform:none;box-shadow:0 1px 2px #3b241810}
+
+/* STARK LAB — compact bottom row: centered clock, right-aligned return key */
+.studio-page .footer-clock-row{grid-column:1/-1;display:grid;grid-template-columns:minmax(52px,1fr) minmax(0,auto) minmax(52px,1fr);align-items:center;width:100%;margin:clamp(12px,1.8vw,22px) 0 0;padding:0 clamp(16px,4vw,60px);direction:ltr}
+.studio-page .footer-clock-row .visitor-clock{grid-column:2;grid-row:1;width:auto;min-width:0;margin:0;padding:0;justify-self:center}
+.studio-page .footer-clock-row .back-to-top.mechanical-key{grid-column:3;grid-row:1;justify-self:end;align-self:center;margin:0}
+.studio-page .footer-clock-row + script + .legal-footer{margin:0;padding:12px 20px 16px}
+@media(max-width:700px){.studio-page .footer-clock-row{padding:0 12px}.studio-page .footer-clock-row + script + .legal-footer{padding:9px 16px 14px}}
