@@ -58,7 +58,7 @@
         return;
       }
     }
-    const data={name:d.name.trim(),service:serviceMap[d.service]||'',details:('[AR] '+d.details.trim()).slice(0,1800),method:d.method,contact:d.contact.trim(),website:d.website,consent:form.elements.consent.checked,consent_version:'2026-11-29.4',language:'ar',token};
+    const data={name:d.name.trim(),service:serviceMap[d.service]||'',details:'[AR] '+d.details.trim(),method:d.method,contact:d.contact.trim(),website:d.website,consent:form.elements.consent.checked,consent_version:'2026-11-29.4',language:'ar',token};
     busy=true;sync();status.textContent='جارٍ إرسال طلبك…';
     try{
       const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',cache:'no-store',body:JSON.stringify(data),signal:AbortSignal.timeout(24000)});
