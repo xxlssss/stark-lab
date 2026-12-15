@@ -1,13 +1,13 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#d5bfa6"><meta name="robots" content="noindex"><title>STARK LAB · Цифровая лаборатория</title>
-<script src="https://telegram.org/js/telegram-web-app.js" async></script>
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
 <style>
 @font-face{font-family:U;src:url(assets/fonts/Yq6F-LOTXCb04q32xlpat-6uR42XTqtG6__2040.ttf);font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--ink:#351f14;--blue:#008deb;--safe:max(env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px));--pad:clamp(14px,5vw,25px)}
+:root{--ink:#351f14;--blue:#008deb;--safe:calc(max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px)) + var(--tg-content-safe-area-inset-bottom,0px));--top:calc(max(env(safe-area-inset-top,0px),var(--tg-safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px));--pad:clamp(14px,5vw,25px)}
 body{margin:0;color:var(--ink);background:#d5bfa6;font:16px/1.45 system-ui,sans-serif}
 body:before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 86% 30%,#fff5e3aa,transparent 58%),linear-gradient(135deg,#d5bfa6,#e9d5bf 50%,#c9ad90);z-index:-3}
 .wave{width:100%;height:100%;position:fixed;inset:0;pointer-events:none;z-index:-1}
-main,form{max-width:530px;margin:auto;padding:calc(18px + var(--tg-content-safe-area-inset-top,0px) + var(--tg-safe-area-inset-top,0px)) var(--pad) calc(115px + var(--safe))}
+main,form{max-width:530px;margin:auto;padding:calc(18px + var(--top)) var(--pad) calc(115px + var(--safe))}
 h1,h2,h3,b,button,.btn,strong{font-family:U,system-ui,sans-serif;letter-spacing:-.04em}
 h1{font-size:clamp(23px,6.6vw,34px);line-height:1.17;margin:12px 0 24px}h2{font-size:19px;line-height:1.25;margin:22px 0 13px}h3{margin:0 0 10px}p{margin:9px 0 16px}
 button,.btn{cursor:pointer;background:none;border:0;text-decoration:none;color:inherit;padding:0;font-size:14px;touch-action:manipulation}
@@ -18,7 +18,7 @@ article{padding:18px;margin-bottom:16px}
 .primary,.lead-submit{color:white;background:linear-gradient(155deg,#14afff,#007bdf);box-shadow:inset 1px 2px 3px #fffa,0 5px 13px #057dc137}
 .hero{height:clamp(170px,33dvh,310px);display:grid;place-items:center;overflow:hidden;border-radius:38px}
 .hero img{height:100%;width:100%;object-fit:contain;position:absolute;transform:scale(1.34);mask-image:linear-gradient(transparent 8%,black 18% 82%,transparent 92%)}.hero{background:#d5bfa6}
-.home{display:flex;flex-direction:column;justify-content:center;min-height:calc(100dvh - 142px - var(--safe))}
+.home{display:flex;flex-direction:column;justify-content:center;min-height:calc(var(--tg-viewport-stable-height,100dvh) - 142px - var(--safe) - var(--top))}
 .home h1{font-size:clamp(21px,5.75vw,30px);margin:clamp(20px,4vh,40px) 4px 14px;line-height:1.22}.home span{display:block;color:var(--blue);margin-top:8px}
 nav{position:fixed;z-index:5;bottom:calc(10px + var(--safe));left:50%;transform:translateX(-50%);width:min(97%,520px);display:flex;padding:5px;border-radius:40px;background:#fff4e6b8;backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px)}
 nav button{flex:1;display:grid;justify-items:center;align-content:center;gap:4px;height:60px;border-radius:34px;font:600 clamp(10px,2.85vw,13px) system-ui;letter-spacing:-.03em}
@@ -34,6 +34,7 @@ nav svg{width:24px;height:24px}nav [aria-current=true]{background:#fffc;color:#0
 form{padding-top:0}form label,.lead-contact-field{display:block;margin:13px 0;font-weight:600}input:not([type=checkbox]),textarea,select{width:100%;padding:14px;border:1px solid #fff;border-radius:16px;background:#fff9;color:inherit;font:16px system-ui;margin-top:5px}
 .lead-trap,[hidden],.lead-tint-surface,.lead-intro{display:none!important}.lead-submit svg{width:20px;fill:white}.lead-submit:disabled{opacity:.55}.lead-consent-block{font-size:13px}.lead-contact-modes button{padding:8px;font-size:12px}.lead-contact-modes [aria-pressed=true]{color:#005a95}.lead-status{font-weight:bold}
 @media(min-width:640px){.wave{width:600px;left:calc(50% - 300px)}}
+@media(orientation:landscape){main,form{padding-inline:max(var(--pad),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px),var(--tg-safe-area-inset-left,0px),var(--tg-safe-area-inset-right,0px))}}
 </style></head><body>
 <svg class="wave" viewBox="0 0 410 800" preserveAspectRatio="none" aria-hidden="true"><defs>
 <linearGradient id="glass" x2="0.4" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".35" stop-color="#fff" stop-opacity=".04"/><stop offset=".7" stop-color="#88ceff" stop-opacity=".19"/><stop offset="1" stop-color="#fff" stop-opacity=".78"/></linearGradient>
@@ -95,5 +96,12 @@ const back=window.Telegram?.WebApp?.BackButton;if(back)p?back.show():back.hide()
 document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;
 if(el.dataset.go){let p=+el.dataset.go;if(page>=10&&(p===5||p===2)&&!groups[page-10].slice(2).some(i=>chosen.has(i)))chosen.add(groups[page-10][2]);if(p===5)previous=page;render(p)}
 if(el.dataset.id){let i=+el.dataset.id;if(chosen.has(i))chosen.delete(i);else chosen.add(i);if(page===2)render(2);else el.setAttribute('aria-pressed',String(chosen.has(i)));}});
-render(0);window.addEventListener('load',()=>{let tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();if(tg.isVersionAtLeast('6.1'))tg.BackButton.onClick(()=>render(page===5?previous:page>=10?1:0))}});
+render(0);window.addEventListener('DOMContentLoaded',()=>{const tg=window.Telegram?.WebApp;if(tg){
+tg.ready();
+if(tg.isVersionAtLeast('6.9'))tg.setHeaderColor('#d5bfa6');
+if(tg.isVersionAtLeast('8.0')&&typeof tg.requestFullscreen==='function'){
+  tg.onEvent('fullscreenFailed',()=>{if(!tg.isFullscreen)tg.expand()});
+  try{if(!tg.isFullscreen)tg.requestFullscreen()}catch{tg.expand()}
+}else tg.expand();
+if(tg.isVersionAtLeast('6.1'))tg.BackButton.onClick(()=>render(page===5?previous:page>=10?1:0))}});
 </script></body></html>
