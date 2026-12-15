@@ -1,0 +1,99 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#d5bfa6"><meta name="robots" content="noindex"><title>STARK LAB · Цифровая лаборатория</title>
+<script src="https://telegram.org/js/telegram-web-app.js" async></script>
+<style>
+@font-face{font-family:U;src:url(assets/fonts/Yq6F-LOTXCb04q32xlpat-6uR42XTqtG6__2040.ttf);font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#351f14;--blue:#008deb;--safe:max(env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px));--pad:clamp(14px,5vw,25px)}
+body{margin:0;color:var(--ink);background:#d5bfa6;font:16px/1.45 system-ui,sans-serif}
+body:before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 86% 30%,#fff5e3aa,transparent 58%),linear-gradient(135deg,#d5bfa6,#e9d5bf 50%,#c9ad90);z-index:-3}
+.wave{width:100%;height:100%;position:fixed;inset:0;pointer-events:none;z-index:-1}
+main,form{max-width:530px;margin:auto;padding:calc(18px + var(--tg-content-safe-area-inset-top,0px) + var(--tg-safe-area-inset-top,0px)) var(--pad) calc(115px + var(--safe))}
+h1,h2,h3,b,button,.btn,strong{font-family:U,system-ui,sans-serif;letter-spacing:-.04em}
+h1{font-size:clamp(23px,6.6vw,34px);line-height:1.17;margin:12px 0 24px}h2{font-size:19px;line-height:1.25;margin:22px 0 13px}h3{margin:0 0 10px}p{margin:9px 0 16px}
+button,.btn{cursor:pointer;background:none;border:0;text-decoration:none;color:inherit;padding:0;font-size:14px;touch-action:manipulation}
+button:active,.btn:active{transform:scale(.975)}
+.glass,article,nav,.tile,.line{background:linear-gradient(145deg,#fffdfa66,#fff5e92b 52%,#fff9ec55);border:1px solid #fffdf5d9;box-shadow:inset 1px 2px 3px #fff9,inset -2px -3px 4px #fff6,0 9px 16px -10px #68452788;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:26px}
+article{padding:18px;margin-bottom:16px}
+.btn,.lead-submit{display:flex;align-items:center;justify-content:center;min-height:54px;width:100%;border-radius:36px;margin-top:12px;gap:12px}
+.primary,.lead-submit{color:white;background:linear-gradient(155deg,#14afff,#007bdf);box-shadow:inset 1px 2px 3px #fffa,0 5px 13px #057dc137}
+.hero{height:clamp(170px,33dvh,310px);display:grid;place-items:center;overflow:hidden;border-radius:38px}
+.hero img{height:100%;width:100%;object-fit:contain;position:absolute;transform:scale(1.34);mask-image:linear-gradient(transparent 8%,black 18% 82%,transparent 92%)}.hero{background:#d5bfa6}
+.home{display:flex;flex-direction:column;justify-content:center;min-height:calc(100dvh - 142px - var(--safe))}
+.home h1{font-size:clamp(21px,5.75vw,30px);margin:clamp(20px,4vh,40px) 4px 14px;line-height:1.22}.home span{display:block;color:var(--blue);margin-top:8px}
+nav{position:fixed;z-index:5;bottom:calc(10px + var(--safe));left:50%;transform:translateX(-50%);width:min(97%,520px);display:flex;padding:5px;border-radius:40px;background:#fff4e6b8;backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px)}
+nav button{flex:1;display:grid;justify-items:center;align-content:center;gap:4px;height:60px;border-radius:34px;font:600 clamp(10px,2.85vw,13px) system-ui;letter-spacing:-.03em}
+nav svg{width:24px;height:24px}nav [aria-current=true]{background:#fffc;color:#007aca;box-shadow:0 2px 10px #76481f22}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.tile{display:grid;justify-items:center;align-content:center;gap:8px;height:clamp(124px,22dvh,195px);font-size:clamp(11px,3vw,15px)}
+.tile svg{width:62%;max-height:110px;filter:drop-shadow(0 10px 6px #71461e35)}
+.line{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:16px;margin:10px 0;font:16px/1.55 system-ui;letter-spacing:0;border-radius:20px}
+.line b{font-size:14px;display:block}.line i{margin-left:auto;border:1px solid #957c6d;border-radius:100%;width:25px;height:25px;flex-shrink:0;text-align:center;font-style:normal}.line[aria-pressed=true] i{background:var(--blue);border-color:transparent;color:white}.line[aria-pressed=true] i:after{content:'✓'}
+.sum{margin-top:20px;border-top:1px solid #79553544;padding:15px 0}.sum strong{display:block;font-size:clamp(24px,7vw,34px)}
+.photo{display:block;width:100%;border-radius:20px;max-height:390px;object-fit:cover;object-position:50% 27%;margin-bottom:16px}
+.tag{color:#0064aa;font-size:13px;font-weight:700;letter-spacing:.03em}a{color:#005a95}
+form{padding-top:0}form label,.lead-contact-field{display:block;margin:13px 0;font-weight:600}input:not([type=checkbox]),textarea,select{width:100%;padding:14px;border:1px solid #fff;border-radius:16px;background:#fff9;color:inherit;font:16px system-ui;margin-top:5px}
+.lead-trap,[hidden],.lead-tint-surface,.lead-intro{display:none!important}.lead-submit svg{width:20px;fill:white}.lead-submit:disabled{opacity:.55}.lead-consent-block{font-size:13px}.lead-contact-modes button{padding:8px;font-size:12px}.lead-contact-modes [aria-pressed=true]{color:#005a95}.lead-status{font-weight:bold}
+@media(min-width:640px){.wave{width:600px;left:calc(50% - 300px)}}
+</style></head><body>
+<svg class="wave" viewBox="0 0 410 800" preserveAspectRatio="none" aria-hidden="true"><defs>
+<linearGradient id="glass" x2="0.4" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".35" stop-color="#fff" stop-opacity=".04"/><stop offset=".7" stop-color="#88ceff" stop-opacity=".19"/><stop offset="1" stop-color="#fff" stop-opacity=".78"/></linearGradient>
+<linearGradient id="blue" x2=".6" y2="1"><stop stop-color="white"/><stop offset=".28" stop-color="#71d8ff"/><stop offset=".66" stop-color="#009eff"/><stop offset="1" stop-color="#0053ad"/></linearGradient>
+<path id="curve" d="M-50 290C160 481 240 3 470 80 C225 -50 180 498 -50 256Z" fill="url(#glass)" stroke="#fffc"/></defs><use href="#curve"/><use href="#curve" transform="translate(410 805) rotate(180)"/></svg>
+<main></main><nav aria-label="Разделы"></nav>
+<form hidden id="project-enquiry" class="lead-card ym-hide-content ym-disable-keys" data-endpoint="https://stark-lab-admin.pomestye-santa-park.workers.dev/api/lead" method="post" aria-label="Форма заявки на проект">
+
+<svg class="lead-tint-surface" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><defs><linearGradient id="lead-tint-gradient" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C4E3FA" stop-opacity="0.39607843"/><stop offset="1" stop-color="#98CFF8" stop-opacity="0.05098039"/></linearGradient></defs><path fill="url(#lead-tint-gradient)" fill-rule="evenodd"/></svg>
+<p class="lead-intro">оставьте заявку</p>
+<div class="lead-grid">
+<label class="lead-field">Ваше имя *<input name="name" autocomplete="name" placeholder="Как к вам обращаться?" maxlength="100" required></label>
+
+<label class="lead-field">Какая услуга вас интересует? *<select name="service" required><option value="">Выберите услугу</option><option>Сайт по подписке</option><option>Лендинг</option><option>Корпоративный сайт</option><option>Telegram-бот</option><option>Telegram Mini App</option><option>ИИ-агенты для бизнеса</option><option>Интернет-магазин</option><option>Индивидуальная автоматизация</option><option>Решения для ресторанов</option><option>Дополнительные услуги</option><option>ИИ-проект</option><option>Другое / нужна консультация</option></select></label>
+
+<label class="lead-field lead-wide">Расскажите о вашем проекте<textarea name="details" rows="4" maxlength="1800" placeholder="Ваши задачи, пожелания и идеи..."></textarea></label>
+<label class="lead-field">Как с вами удобно связаться? *<select name="method" required><option value="Телефон">По телефону</option><option>Telegram</option><option>WhatsApp</option><option>Email</option></select></label>
+<div class="lead-contact-field"><span id="lead-contact-label">Контактные данные *</span>
+<div class="lead-contact-modes" id="lead-contact-modes" role="group" aria-label="Контакт в Telegram"><button type="button" data-contact-mode="phone" aria-pressed="true">Номер телефона</button><button type="button" data-contact-mode="username" aria-pressed="false">@username</button></div>
+<input type="tel" name="contact" data-contact-field="phone" inputmode="tel" autocomplete="tel" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="lead-contact-label" placeholder="+7 (___) ___-__-__" required maxlength="40">
+<input type="text" name="contact" data-contact-field="username" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="lead-contact-label" placeholder="@username" maxlength="160" hidden disabled>
+<input type="email" name="contact" data-contact-field="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="lead-contact-label" placeholder="name@example.com" maxlength="160" hidden disabled></div>
+<div class="lead-trap" aria-hidden="true"><label>Не заполнять<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="lead-wide lead-consent-block"><label class="lead-consent"><input type="checkbox" name="consent" required><span>Я даю <a href="consent.html#project-consent" target="_blank" rel="noopener noreferrer">согласие на обработку персональных данных</a> для рассмотрения моей заявки.</span></label><p class="lead-policy"><a href="privacy.html" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a></p></div>
+<div id="lead-challenge" class="lead-wide"></div><button class="lead-submit lead-wide" type="submit" disabled>отправить заявку <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.2 18.3 20c-.2 1-1 1.2-1.8.7l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.3-.1-.5-.6-.2L5.8 13.6 1 12.1c-1-.3-1-1 .2-1.5L20 3c.9-.3 1.6.2 1.5.2Z"/></svg></button>
+<p class="lead-status lead-wide" role="status" aria-live="polite"></p>
+</div></form>
+<script>
+const main=document.querySelector('main'),nav=document.querySelector('nav'),form=document.querySelector('form');
+const pages=['Главная','Решения','Расчёт','Проекты','О нас'];
+const icons=['M3 10L12 3 21 10V21H15V14H9V21H3Z','M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z','M5 2H19V22H5ZM8 7H16M9 12H10M14 12H15M9 17H10M14 17H15','M2 5H10L12 8H22V20H2Z','M12 3a4 4 0 1 1 0 8a4 4 0 1 1 0-8M4 21a8 7 0 1 1 16 0Z'];
+nav.innerHTML=pages.map((t,i)=>'<button data-go="'+i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[i]+'"/></svg>'+t+'</button>').join('');
+const art=['M16 19H84V68H16ZM5 75H95L84 83H16Z','M5 46L93 10 76 90 48 69 34 83 32 59 78 25 40 63 35 78 32 59Z','M50 3Q54 46 97 50Q54 54 50 97Q46 54 3 50Q46 46 50 3Z','M10 69Q12 32 46 28V21H40V15H60V21H54V28Q88 32 90 69ZM4 75H96L88 82H12Z','M40 7H60L63 19L73 23L84 18L94 36L83 47V55L94 65L82 83L70 78L61 82L58 94H41L37 82L29 78L17 83L6 65L17 55V45L6 35L17 18L29 23L38 19ZM50 33A17 17 0 1 0 50 67A17 17 0 1 0 50 33','M14 32H86L92 89H8ZM32 40V24A18 18 0 0 1 68 24V40H62V24A12 12 0 0 0 38 24V40Z'];
+const offers=[
+['Имиджевый сайт',80000,'Корпоративный сайт'],['Сайт по подписке',14900,'Сайт по подписке',1],['Telegram Mini App',65000,'Telegram Mini App'],['ИИ-продакшн',0,'ИИ-проект'],['QR-меню',50000,'Решения для ресторанов'],['Бронирование',50000,'Решения для ресторанов'],['Интеграция iiko / r_keeper',50000,'Решения для ресторанов'],['CRM',20000,'Индивидуальная автоматизация'],['Интернет-магазин',120000,'Интернет-магазин'],['Онлайн-оплата',20000,'Дополнительные услуги'],['Поддержка',5900,'Дополнительные услуги',1]];
+const groups=[['Сайты','Расскажем о бренде и его услугах, покажем работы и подключим форму заявки.',0,1],['Mini Apps','Клиент выбирает услугу, оформляет заказ и получает подтверждение прямо в Telegram.',2],['ИИ-продакшн','Создаём виртуальных моделей, персонажей и видеоролики для брендов.',3],['Рестораны','От первого знакомства с меню до брони столика и передачи заказа в кассовую систему.',4,5,6],['Автоматизация','Собираем обращения в CRM и помогаем команде отслеживать каждый заказ.',7],['Магазины','Каталог с фильтрами, корзина, оформление заказа и приём оплаты.',8]];
+const btn=(t,p,a='primary')=>'<button class="btn '+a+'" data-go="'+p+'">'+t+'</button>';
+const money=n=>n.toLocaleString('ru-RU')+' ₽';
+const price=i=>i===3?'По запросу':(i===1||i===9?'':'от ')+money(offers[i][1])+(offers[i][3]?' / мес.':'');
+const chosen=new Set();let page=0,previous=0;
+function total(){let a=0,b=0;for(let i of chosen){if(offers[i][3])b+=offers[i][1];else a+=offers[i][1]}
+return [a?(Array.from(chosen).some(i=>![1,3,9,10].includes(i))?'от ':'')+money(a):'',b?(chosen.has(10)?'от ':'')+money(b)+' / мес.':'',chosen.has(3)?'ИИ-продакшн по запросу':''].filter(Boolean).join(' + ')}
+function row(i){return '<button class="line" data-id="'+i+'" aria-pressed="'+chosen.has(i)+'"><span><b>'+offers[i][0]+'</b>'+price(i)+'</span><i></i></button>'}
+const project=(img,t,d,u)=>'<article><img class="photo" src="assets/'+img+'" alt="'+t+'"><b>'+t+'</b><p>'+d+'</p><a class="btn glass" href="/#'+u+'" target="_blank" rel="noopener">Подробнее на сайте ↗</a></article>';
+function render(p){
+page=p;form.hidden=p!==5;
+Array.from(nav.children).forEach((el,i)=>el.setAttribute('aria-current',i===(p>=10?1:p)?'true':'false'));
+let html='';
+if(p===0)html='<div class="home"><div class="hero glass"><img src="assets/stark-logo.png" alt="STARK LAB"></div><h1>Не просто создаём сайты.<span>Создаём технологии, которые работают на ваш бизнес.</span></h1>'+btn('Смотреть решения　→',1)+btn('Обсудить проект',5,'glass')+'</div>';
+if(p===1)html='<h1>Решения</h1><div class="grid">'+groups.map(([t],i)=>'<button class="tile" data-go="'+(10+i)+'"><svg viewBox="0 0 100 100"><path d="'+art[i]+'" stroke="#f4fcff" stroke-width="1.6" stroke-linejoin="round" fill="url(#blue)" fill-rule="evenodd"/></svg>'+t+'</button>').join('')+'</div>';
+if(p>=10){let [t,d,...ids]=groups[p-10];html='<button data-go="1">‹ Все решения</button><h1>'+t+'</h1><p>'+d+'</p>'+ids.map(row).join('')+btn('К расчёту',2)+btn('Обсудить проект',5,'glass')}
+if(p===2)html='<h1>Расчёт проекта</h1>'+Array.from(chosen).map(row).join('')+'<div class="sum"><b>Итого</b><strong>'+(total()||'Выберите услуги')+'</strong>'+btn('Оставить заявку',5)+'</div><h2>'+(chosen.size?'Дополнительно':'Услуги')+'</h2>'+[9,7,10,0,1,2,3,4,5,6,8].filter(i=>!chosen.has(i)).map(row).join('');
+if(p===3)html='<h1>Проекты</h1>'+project('pomestye-four-seasons.jpg','Поместье-Парк','Сайт ресторана в Серебряном Бору, бронирование столиков и пропуска через Telegram.','works')+project('stark-energy-main.png','STARK ENERGY','Концепт лаборатории. Разработали образ банки и показали продукт в движении.','ai-production')+btn('Обсудить проект',5);
+if(p===4)html='<h1>О лаборатории</h1><article><img class="photo" src="assets/IMG_4506.webp" alt="Сергей Старк"><div class="tag">Основатель STARK LAB</div><h2 style="margin-top:4px">Сергей Старк</h2>Мы помогаем бизнесу принимать заявки, работать с заказами и общаться с клиентами. Связываем сайты, Telegram и CRM в одну систему.</article><h2>Команда</h2><article>Над проектами работают менеджер, копирайтер, дизайнер, разработчик, ИИ-разработчик, аналитик и тестировщик. Повторяющиеся задачи автоматизируем с помощью ИИ.</article><h2>Как мы работаем</h2><article>Сначала разбираемся в вашей задаче. Согласуем решение, сроки и стоимость. Показываем прототип, запускаем проект и проверяем, как он работает.</article>'+btn('Обсудить проект',5)+'<a class="btn glass" href="mailto:hello@starklab.art">hello@starklab.art</a>';
+if(p===5){html='<button data-go="'+previous+'">‹ Назад</button><h1>Обсудить проект</h1><a href="https://t.me/xxlssss">Написать в Telegram ↗</a>';let ids=Array.from(chosen);form.elements.service.value=ids.length?offers[ids[0]][2]:'Другое / нужна консультация';let d=form.elements.details;let brief=ids.length?'Расчёт · '+ids.map(i=>offers[i][0]).join(', ')+' — '+total():'Заявка из Telegram Mini App';d.value=brief+'\n'+d.value.replace(/^(Расчёт · .*|Заявка из Telegram Mini App)\n?/,'');if(!document.querySelector('script[src="lead-form.js"]')){let s=document.createElement('script');s.src='lead-form.js';s.onload=()=>{let t=document.createElement('script');t.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=initStarkLeadTurnstile&render=explicit';document.head.append(t)};document.head.append(s)}}
+main.innerHTML=html;main.style.paddingBottom=p===5?'16px':'';window.scrollTo(0,0);
+const back=window.Telegram?.WebApp?.BackButton;if(back)p?back.show():back.hide();
+}
+document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;
+if(el.dataset.go){let p=+el.dataset.go;if(page>=10&&(p===5||p===2)&&!groups[page-10].slice(2).some(i=>chosen.has(i)))chosen.add(groups[page-10][2]);if(p===5)previous=page;render(p)}
+if(el.dataset.id){let i=+el.dataset.id;if(chosen.has(i))chosen.delete(i);else chosen.add(i);if(page===2)render(2);else el.setAttribute('aria-pressed',String(chosen.has(i)));}});
+render(0);window.addEventListener('load',()=>{let tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();if(tg.isVersionAtLeast('6.1'))tg.BackButton.onClick(()=>render(page===5?previous:page>=10?1:0))}});
+</script></body></html>
