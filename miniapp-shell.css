@@ -1,0 +1,8 @@
+
+ .studio-page #home.site-header nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:none}
+ .studio-page #home.site-header nav a{min-height:34px;padding:8px 11px;background:#fff3;border:1px solid #fff8;border-radius:22px;box-shadow:inset 1px 1px 2px #fff5}
+ @media(max-width:700px){.studio-page #scene{touch-action:pan-y}.studio-page #home.site-header{height:auto}}
+ html{scroll-padding-top:12px} body{overscroll-behavior-y:contain}
+ .app-estimate{display:block;width:100%;margin:16px auto 0;padding:16px;border-radius:24px;border:1px solid #fffc;background:#fff8;color:#352112;font:600 13px Unbounded,system-ui;cursor:pointer}
+ @media(max-width:700px){dialog.service-detail-dialog[open]{box-sizing:border-box!important;width:100%!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;inset:0!important;margin:0!important;border-radius:0!important;overflow-y:auto!important;overscroll-behavior:contain;padding-bottom:38px!important}dialog[open]{animation:enter .22s ease-out}@keyframes enter{from{transform:translateY(18px);opacity:.35}}}
+ @media(prefers-reduced-motion:reduce){dialog[open]{animation:none!important}}
