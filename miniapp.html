@@ -34,54 +34,219 @@ small{display:block;font-size:13px;margin-bottom:8px}
 #submit:not(:disabled){box-shadow:inset 0 1px 3px #fffa}
 @keyframes open{from{transform:translateY(12px);opacity:.5}}
 @media(max-height:520px){#stage{bottom:calc(61px + var(--safe))}nav button{height:36px}nav button svg{height:16px}#calc>*{padding:5px 14px}h1{display:none}#submit{padding:8px}}
-</style></head>
+:root{--ink:#301d12;--cream:#fff2df;--sky:#0088d9;--rim:1px solid #fffdf6e8}
+body{background:radial-gradient(ellipse at 9% 21%,#fff5e3,transparent 58%),linear-gradient(145deg,#ecd3b6,#f3e1cb 55%,#dab892);height:100dvh}
+#stage{max-width:590px;margin:auto;overflow:hidden}
+#stage>section{height:100%;overflow:auto;overscroll-behavior:contain;padding:12px var(--pad) 24px;scrollbar-width:none;overflow-wrap:anywhere}
+#stage>#calc{padding:0;overflow:hidden;background:transparent}
+#stage>section:not([hidden]){animation:appear .24s ease}
+@keyframes appear{from{opacity:.35;transform:translateX(10px)}}
+nav{background:#fffaefad;box-shadow:0 6px 20px #59300c21,inset 0 1px 5px white}
+nav button:nth-child(3) svg{width:34px;height:34px;padding:7px;background:linear-gradient(#1dcaff,#0084ee);border-radius:50%;color:white;box-shadow:inset 0 1px 3px white,0 4px 10px #007bd542}
+nav button:nth-child(3){gap:0}
+h1,h2,h3,h4,.action,.quick button,.title{font-family:U,system-ui;letter-spacing:-.05em;line-height:1.2;font-weight:400}
+h1{font-size:clamp(23px,6.6vw,32px);display:block}h2{font-size:20px;margin:19px 0 10px}h3,h4{font-size:16px;margin:12px 0}
+p,ul,ol{margin:9px 0 14px}ul{padding-left:20px}li{margin:6px 0}
+a{color:#00629d}img,video{max-width:100%;height:auto;border-radius:16px}figure{margin:12px 0}figcaption,.eyebrow{font-size:13px;font-weight:600;color:#754e33}
+.glass,.quick button,.stack,.entry,.info,.service,.fc-group,.ai-offer-tier,.subscription-plan,.case-section,.case-screens,.studio-role-card,.price-steps li{background:linear-gradient(145deg,#fffdfa86,#fff7ed38 80%,#fff9ec77);border:var(--rim);border-radius:23px;box-shadow:0 7px 16px -9px #70442461,inset 0 1px 3px #fff9}
+.action,#submit,.lead-submit{display:flex;align-items:center;justify-content:center;text-decoration:none;width:100%;color:white;min-height:50px;border-radius:40px;padding:12px 16px;background:linear-gradient(160deg,#12bbff,#007aea);box-shadow:inset 0 1px 3px white,0 6px 14px #0076bf33;font:14px U,system-ui;letter-spacing:-.04em}
+#homeview{position:relative;isolation:isolate}
+#homeview:before{content:'';position:absolute;z-index:-1;top:15%;left:-20%;width:135%;height:145px;border-radius:52%;border:1px solid #fff9;transform:rotate(-16deg);box-shadow:inset 0 11px 22px #fff9,0 -8px 18px #fffc;pointer-events:none}
+#homeview{overflow-x:hidden!important}
+.brandmark{width:81px;display:block;margin:auto auto 9px;border-radius:0}
+#greet{max-width:100%;margin-bottom:0;font-size:clamp(24px,6.8vw,33px)}
+#pad{height:clamp(150px,23dvh,234px);display:grid;place-items:center;perspective:680px}
+.board{width:min(78%,36dvh,337px);aspect-ratio:1.57;transform:translateY(-5%) rotateX(42deg) rotateZ(-14deg);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:4%;padding:2.5%;background:linear-gradient(145deg,#fff,#928875 50%,#ded6ca);border:2px solid #fff9;border-radius:15%;box-shadow:0 3px #a69482,0 6px #efe9df,0 10px #9f8c7d,0 12px #63d1ff,0 15px 11px #0099dc66,0 23px 20px #532e1344}
+.board button{font:clamp(19px,5vw,25px) U,system-ui;background:linear-gradient(150deg,#fff,#ffe8c9);box-shadow:inset 1px 2px 3px white,0 6px #dbbda1,0 10px 6px #4e352c9c;transform:translateY(-13%);border-radius:24%;transition:transform .12s}
+.board button:nth-child(odd){background:linear-gradient(140deg,#57e0ff,#0099f5 51%,#006ccd);color:white;box-shadow:inset 1px 2px 3px white,0 6px #00599c,0 10px 6px #31291780}
+.board button:active{transform:translateY(-4%);opacity:1}.board svg{width:48%;vertical-align:middle}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick button{padding:11px 3px;font-size:13px}.quick svg,.symbol{display:block;width:45px;height:40px;margin:auto auto 5px;filter:drop-shadow(0 4px 4px #62483238)}
+.feature,.portrait{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;color:white;text-align:left;width:100%;overflow:hidden;border-radius:24px;padding:17px;background:#584124;isolation:isolate;box-shadow:0 8px 18px #5436232b}
+.feature{height:clamp(118px,18dvh,196px)}.feature:before,.portrait:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 25%,#170b03cc)}
+.feature img,.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.feature img{width:200%;height:200%;max-width:none;object-position:top left;object-fit:fill}
+.feature .title,.portrait .title{font-size:22px;text-shadow:0 1px 7px #0005}.feature i{position:absolute;right:13px;bottom:15px;font:22px system-ui;padding:4px 9px;border-radius:100%;border:var(--rim);background:#fff3}
+.portrait{aspect-ratio:1.1;margin-bottom:16px}.portrait img{object-position:center 25%}
+.stack{padding:0 14px;margin:12px 0 16px}.stack>details+details{border-top:1px solid #774c3026}
+summary{list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'›';float:right;font:20px/15px system-ui;color:#685344}details[open]>summary:after{transform:rotate(90deg)}
+summary svg{width:22px;height:22px;vertical-align:middle;margin-right:10px;color:var(--sky)}
+.fc-group,.info,.ai-offer-tier,.case-section,.case-screens,.price-steps li,.studio-role-card,.subscription-plan{padding:14px;margin:10px 0}
+#caseview .feature{height:188px}.fc-facts,.fc-flow-inputs,.fc-flow-outputs{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fc-facts strong,.team-number{display:block;font:27px U;color:#0079c4}.fc-facts span{font-size:13px}.fc-group-head{display:flex;gap:10px;align-items:center}.fc-index,.studio-role-number,.price-steps strong{color:#0073bc;font:14px U}
+.fc-hub,.fc-node{text-align:center;border-radius:14px;padding:9px;background:#fffb;font-size:13px}.fc-hub{background:#006cb5;color:white;margin:10px auto}.fc-hub span,.fc-hub strong,.studio-role-detail{display:block}
+.fc-device-showcase,.case-screens{display:grid;gap:10px;justify-items:center}.fc-device-showcase img,.case-screens img,.fc-santa img{display:block;margin:auto;max-height:300px;object-fit:contain}
+.case-open,.fc-site-link,.back{display:inline-block;text-decoration:none;color:#0067aa;font-weight:650;padding:12px 0}
+.price-steps{list-style:none;padding:0}.studio-team-count h3,.studio-roles-label,.lead-intro,.lead-trap,.lead-tint-surface{display:none}
+.service{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:15px;margin-top:12px}
+.service:after{content:'›';margin-left:auto;font-size:23px}.service svg{width:28px;height:28px;flex-shrink:0;color:#0078c9}.service span{font-size:13px;color:#614635}.service b{color:var(--ink);font-size:14px;margin-bottom:3px}
+#product .action{margin:14px 0}.price-amount{font:17px U;color:#00629d;margin:9px 0}
+form label{display:block}form input:not([type=checkbox]),form textarea,form select{display:block;width:100%;padding:11px;font:16px system-ui;border-radius:12px;background:#fff9;border:1px solid white;margin-top:6px;color:inherit}
+form input[type=checkbox]{vertical-align:middle;margin:0 10px 0 0}.lead-contact-modes button{padding:6px;font-size:13px}.lead-contact-modes [aria-pressed=true]{color:#00629d}.lead-submit svg{width:19px;fill:white;margin-left:10px}.lead-submit:disabled{opacity:.55}
+@media(max-height:700px){.board{width:min(75%,220px)}.brandmark{width:59px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#caseview .feature{cursor:default}.info dd{margin:0 0 12px}.info dt{font-weight:bold}.info img{max-width:100%}.lead-contact-modes{margin:8px 0}#stage .feature img{object-fit:cover}#stage .feature:before{background:linear-gradient(transparent 25%,#170b03ee 88%)}
+#stage #homeview:before{width:93%;left:2%;transform:rotate(-9deg)}
+#stage .feature{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+#stage .feature img{height:200%;width:200%;object-fit:fill}
+#caseview .feature{cursor:default}
+#product .info .price-amount{display:inline-block}
+form label:has(select){background:#fff5;border-color:#fff9}
+#notice,#retry{position:fixed;z-index:10;top:45%;left:10%;background:white;padding:15px;border-radius:20px}</style></head>
 <body><div id="stage">
-<iframe id="site" src="/" title="STARK LAB" allow="autoplay; fullscreen; clipboard-write"></iframe>
+<section id="homeview">
+<img class="brandmark" src="/assets/stark-lab-v6-site.png" alt="STARK LAB">
+<h1 id="greet">Добрый день!</h1>
+<div id="pad"><div class="board">
+<button data-go="4" aria-label="О лаборатории"><i style="letter-spacing:-.08em">SL</i></button>
+<button data-task="2" aria-label="ИИ-продакшн">✧</button>
+<button data-task="0" aria-label="Разработка сайтов">&lt;/&gt;</button>
+<button data-go="3" aria-label="Проекты">▷</button>
+<button data-task="4" aria-label="Автоматизация">{ }</button>
+<button data-go="1" aria-label="Все решения">◈</button></div></div>
+<button class="action" data-go="2">Рассчитать проект　→</button>
+<h2>Быстрый доступ</h2>
+<div class="quick">
+<button data-task="0"><svg viewBox="0 0 64 54"><defs><linearGradient id="ocean" x2=".35" y2="1"><stop stop-color="#bff6ff"/><stop offset=".45" stop-color="#009aff"/><stop offset="1" stop-color="#06409d"/></linearGradient></defs><g transform="rotate(-8 32 25)"><rect x="7" y="5" width="50" height="36" rx="4" fill="url(#ocean)" stroke="#252d37" stroke-width="2"/><path d="M9 35Q32 37 56 10Q44 35 9 35" fill="#ffffff85"/><path d="M7 41H57L64 47Q64 50 60 50H4Q0 50 0 47Z" fill="#adb9c6" stroke="#fff"/></g></svg>Сайты</button>
+<button data-task="1"><svg viewBox="0 0 60 55"><path fill="url(#ocean)" stroke="white" d="M2 23L57 2 47 53 24 36 17 45 14 29Z"/><path d="M14 29L48 10 21 33 17 45Z" fill="#d2f3ff"/></svg>Telegram</button>
+<button data-task="2"><svg viewBox="0 0 60 55"><path fill="url(#ocean)" stroke="white" d="M30 0Q35 23 58 27Q35 31 30 55Q25 31 2 27Q25 23 30 0Z"/><path d="M30 2V27H4L30 28V53L31 28H56L31 26Z" fill="white"/></svg>ИИ</button></div>
+<h2>Проекты</h2>
+<button class="feature" data-go="3"><img src="/assets/pomestye-four-seasons.jpg" alt=""><span class="title">Поместье-Парк</span><span>Москва · Серебряный Бор</span><i>›</i></button>
+</section>
+<section hidden id="solutions"><h1>Решения</h1><input type="search" id="lookup" placeholder="Поиск по основным услугам" aria-label="Поиск по услугам"><div id="tasks"></div></section>
+<section hidden id="caseview"><h1>Проекты</h1><div id="caseContent"></div></section>
+<section hidden id="about"><h1>О лаборатории</h1><div class="portrait"><img src="/assets/IMG_4506.webp" alt="Сергей Старк"><span class="title">Сергей Старк</span>Основатель STARK LAB</div>
+<div class="stack"><details><summary>Команда</summary><div id="team"></div></details><details><summary>Как мы работаем</summary><div id="steps"></div></details><details><summary>Контакты</summary><p><a href="mailto:hello@starklab.art">hello@starklab.art</a></p><p><a href="https://t.me/xxlssss">Написать в Telegram ›</a></p><p><a href="/privacy.html" target="_blank">Конфиденциальность</a> · <a href="/consent.html" target="_blank">Согласие</a></p></details></div>
+<button data-go="6" class="action">Обсудить проект　›</button></section>
+<section hidden id="product"></section>
+<section hidden id="enquiry"><button class="back" data-back>‹ Назад</button><h1>Обсудить проект</h1><p><a href="https://t.me/xxlssss">Написать в Telegram ›</a></p></section>
+<div id="notice" hidden>Загружаем данные…</div>
 <section hidden id="calc"><header><button id="selected" hidden>Выбрано</button><button id="clear">Сбросить</button><h1>Расчёт проекта</h1><input type="search" id="search" placeholder="Поиск услуг" aria-label="Поиск услуг"></header>
 <div id="list"></div><small id="empty" hidden>Ничего не найдено. Попробуйте другое название.</small><footer><div aria-live="polite" id="result"></div><button id="submit" disabled>Оставить заявку</button></footer></section></div>
 <nav aria-label="Разделы"></nav>
 <script>
-const $=id=>document.getElementById(id), frame=$('site'),nav=document.querySelector('nav'),calc=$('calc'),list=$('list');
+const $=id=>document.getElementById(id), nav=document.querySelector('nav'),calc=$('calc'),list=$('list');
 const pages=['Главная','Решения','Расчёт','Проекты','О нас'];
-const icons=['M3 10L12 3 21 10V21H15V14H9V21H3Z','M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z','M5 2H19V22H5ZM8 7H16M9 12H10M14 12H15M9 17H10M14 17H15','M2 5H10L12 8H22V20H2Z','M12 3a4 4 0 1 1 0 8a4 4 0 1 1 0-8M4 21a8 7 0 1 1 16 0Z'];
+const icons=['M3 10L12 3 21 10V21H15V14H9V21H3Z','M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z','M4 12H20M12 4V20','M2 5H10L12 8H22V20H2Z','M12 3a4 4 0 1 1 0 8a4 4 0 1 1 0-8M4 21a8 7 0 1 1 16 0Z'];
 nav.innerHTML=pages.map((t,i)=>'<button data-go="'+i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[i]+'"/></svg>'+t+'</button>').join('');
 
-const sections=['home','business-problems',null,'works','studio'];
-let selectedOnly=false;const picked=new Set(),items=[];
-let doc,active=0,previous=0,inserted='',waiting=null;
-function mark(i){
- active=i;
- Array.from(nav.children).forEach((el,j)=>el.setAttribute('aria-current',String(i===j)));
+const views=['homeview','solutions','calc','caseview','about','product','enquiry'];
+let selectedOnly=false,doc,active=0,inserted='',waiting=null,historyStack=[],pageArgs=[];
+const picked=new Set(),items=[];
+const paths=[
+ 'M2 4H22V18H2ZM7 21H17M2 8H22',
+ 'M2 10L22 3 18 21 10 15 7 19 6 13 18 6 9 14',
+ 'M12 1Q13 11 23 12Q13 13 12 23Q11 13 1 12Q11 11 12 1',
+ 'M2 3H5L8 16H19L22 7H6M10 20H11M17 20H18',
+ 'M3 3H10V10H3ZM14 14H21V21H14ZM10 6H18V14M6 10V18H14',
+ 'M2 20L9 12 13 15 22 4M14 4H22V12',
+ 'M12 2L21 6V12Q20 19 12 22Q4 19 3 12V6ZM8 12L11 15 17 9'
+];
+const services=[
+ ['Разработка сайтов','Лендинги, корпоративные сайты и магазины',/^(Лендинги|Корпоративные сайты|Интернет-магазины)$/],
+ ['Telegram-боты и Mini Apps','Боты, мини-приложения и консьержи',/^(Telegram|Цифровой консьерж)/],
+ ['ИИ-продакшн','Ролики, виртуальные модели и сериалы',/ролик|модел|амбассадор|сериал|серия|сезон/i],
+ ['Сайт по подписке','Тарифы BASE, PRO и MAX',/^Сайт ·/],
+ ['Автоматизация бизнеса','CRM, заявки и интеграции',/CRM|Управление заявками|Интеграция сервисов|Автоматизация процессов|Автоматизация отчётности/i],
+ ['Внедрение ИИ','ИИ-ассистенты и агенты для бизнеса',/^(Продвинутый )?ИИ-/],
+ ['Поддержка и продвижение','Сопровождение, SEO, реклама и карты',/техническ|сопровож|^SEO|^Карты ·|^Рекламные кампании/i]
+];
+function taskFor(i){return services.findIndex(s=>s[2].test(i.name))}
+function greeting(){
+ const name=window.Telegram?.WebApp?.initDataUnsafe?.user?.first_name?.trim().slice(0,32);
+ const h=new Date().getHours();
+ $('greet').textContent=(h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер')+(name?', '+name:'')+'!'
+}
+greeting();
+function show(page,arg,scroll=0){
+ active=page;pageArgs=[page,arg];
+ for(const [i,id] of views.entries())$(id).hidden=i!==page;
+ Array.from(nav.children).forEach((el,j)=>el.setAttribute('aria-current',String(j===(page===5?1:page))));
+ if(page===5)openProduct(arg);
+ if(page===6)loadForm();
+ $(views[page]).scrollTop=scroll;
  const tg=window.Telegram?.WebApp;
- if(tg?.isVersionAtLeast('6.1'))tg.BackButton[i||doc?.querySelector('dialog[open]')?'show':'hide']()
+ if(tg?.isVersionAtLeast('6.1'))tg.BackButton[page?'show':'hide']()
 }
-function locationTab(){
- if(!doc||!calc.hidden)return;
- let tab=0;
- for(const i of [1,3,4])if(doc.getElementById(sections[i])?.getBoundingClientRect().top<=frame.clientHeight*.32)tab=i;
- mark(tab)
+function go(page,arg,push=false){
+ if(page===0)waiting=null;if(!doc&&page!==0){waiting=[page,arg,push];$('notice').hidden=false;return}
+ if(push)historyStack.push([...pageArgs,$(views[active]).scrollTop]);else historyStack=[];
+ show(page,arg)
 }
-function closeCalc(){calc.hidden=true;frame.inert=false;mark(previous)}
-function back(){
- if(!calc.hidden)return closeCalc();
- const modal=doc?.querySelector('dialog[open]');
- if(modal)return modal.close();
- go(0)
+function back(){const last=historyStack.pop();if(last)show(...last);else go(0)}
+function clean(el){
+ const node=el.cloneNode(true);
+ node.querySelectorAll('script,style,svg,.concierge-dialog-close,.service-dialog-close,.price-cta,.contact-glass,iframe,button').forEach(x=>x.remove());
+ node.querySelectorAll('img').forEach(img=>{img.loading='lazy';img.removeAttribute('height')});
+ node.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'});
+ return node
 }
-function go(i){
- if(!doc){waiting=i;return}
- doc.querySelectorAll('dialog[open]').forEach(x=>x.close());
- if(i===2){
-  if(!calc.hidden)return;
-  previous=active;frame.inert=true;calc.hidden=false;mark(2);return
+function fold(parent,title,body){
+ const detail=document.createElement('details'),head=document.createElement('summary');head.textContent=title;detail.append(head,body);parent.append(detail);return detail
+}
+function profile(){
+ const copy=(sel)=>clean(doc.querySelector(sel));
+ $('team').append(copy('.studio-founder-statement'),copy('.studio-team-profile'));
+ $('steps').append(copy('.price-steps'));
+ const root=$('caseContent'),fc=doc.querySelector('#flagship-case');
+ const hero=document.createElement('div');hero.className='feature';hero.innerHTML=document.querySelector('#homeview .feature').innerHTML;hero.querySelector('i').remove();
+ root.append(hero,copy('.fc-intro-copy'));
+ const work=document.createElement('div');work.className='stack';root.append(work);
+ const caseParts=[['website','Сайт ресторана'],['concierge','Цифровой консьерж'],['qr-menu','Интерактивное QR-меню'],['menu','Разработка и печать меню'],['santa','Тайный Санта']];
+ for(const [id,title] of caseParts){
+  const part=copy('#'+id+'-dialog'),body=document.createElement('div');body.append(...part.childNodes);fold(work,title,body)
  }
- if(!calc.hidden)closeCalc();
- const dest=doc.getElementById(sections[i]);
- if(!dest){waiting=i;frame.src='/';return}
- mark(i);
- frame.animate?.([{opacity:.74},{opacity:1}],{duration:210});frame.contentWindow.scrollTo({top:i===0?0:Math.max(0,dest.getBoundingClientRect().top+frame.contentWindow.scrollY-14),behavior:Math.abs(dest.getBoundingClientRect().top)>frame.clientHeight*2||matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ const overview=document.createElement('div');overview.className='stack';
+ fold(overview,'Как связаны сервисы',copy('.fc-architecture'));
+ fold(overview,'Устройства и интерфейсы',copy('.fc-device-showcase'));
+ root.append(overview);
+ const heading=document.createElement('h2');heading.textContent='Что мы внедрили';root.append(heading,copy('.fc-groups'),copy('.fc-site-action'));
+ root.insertAdjacentHTML('beforeend','<button data-go="6" class="action">Обсудить похожий проект</button>');
+ $('enquiry').append(cleanForm());
 }
-nav.onclick=e=>{let b=e.target.closest('button');if(b)go(+b.dataset.go)};
+function cleanForm(){const f=doc.querySelector('#project-enquiry').cloneNode(true);f.querySelector('.lead-tint-surface')?.remove();
+ for(const opt of f.querySelectorAll('option'))if(/Решения для ресторанов/i.test(opt.textContent)){opt.value=opt.value;opt.textContent='Меню, заказы и бронирование'}
+ f.querySelectorAll('a').forEach(a=>a.target='_blank');return f}
+let formLoaded=false;
+function loadForm(){
+ if(formLoaded)return;formLoaded=true;
+ const s=document.createElement('script');s.src='/lead-form.js';
+ s.onload=()=>{const t=document.createElement('script');t.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=initStarkLeadTurnstile&render=explicit';document.head.append(t)};
+ s.onerror=()=>{document.querySelector('.lead-status').textContent='Форма недоступна. Напишите в Telegram.'};document.head.append(s)
+}
+function entry(i){
+ const b=document.createElement('button');b.className='service';const copy=document.createElement('span'),title=document.createElement('b');
+ title.textContent=i.name;copy.append(title,i.price);b.append(copy);b.onclick=()=>go(5,i,true);return b
+}
+function tasks(){
+ const q=$('lookup').value.trim().toLowerCase(),root=$('tasks');root.replaceChildren();
+ if(q){for(const i of items)if(taskFor(i)>=0&&(i.key+' '+services[taskFor(i)]?.[0]?.toLowerCase()).includes(q))root.append(entry(i));if(!root.children.length)root.textContent='Попробуйте другое название';return}
+ services.forEach(([title,sub],n)=>{const path=paths[[0,1,2,3,4,6,5][n]];root.insertAdjacentHTML('beforeend','<button class="service" data-task="'+n+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg><span><b>'+title+'</b>'+sub+'</span></button>')})
+}
+function openProduct(arg){
+ const root=$('product');root.innerHTML='<button data-back class="back">‹ Назад</button><h1></h1>';
+ const h=root.querySelector('h1');
+ if(typeof arg==='number'){
+  h.textContent=services[arg][0];for(const i of items)if(taskFor(i)===arg)root.append(entry(i));return
+ }
+ h.textContent=arg.name;
+ const block=document.createElement('article');block.className='info';
+ if(arg.source){
+ const body=clean(arg.source);
+ if(body.tagName==='TR')block.textContent=body.cells[0].textContent.slice(arg.name.length);
+ else{body.querySelector('h3,h4')?.remove();block.append(...body.childNodes)}
+ }
+ root.append(block);
+ const add=document.createElement('button');add.className='action';add.textContent=picked.has(arg)?'Открыть расчёт':'В расчёт · '+arg.price;
+ add.onclick=()=>{select(arg,true);selectedOnly=true;$('search').value='';sync();go(2,null,true);list.scrollTop=0};
+ root.append(add);if(!arg.cost)root.insertAdjacentHTML('beforeend','<button class="action" data-go="6">Обсудить проект</button>')
+}
+$('lookup').oninput=tasks;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-go],[data-task],[data-back]');if(!b)return;
+ if(b.closest('.board'))window.Telegram?.WebApp?.HapticFeedback?.impactOccurred('light');
+ if(b.hasAttribute('data-back'))back();
+ else if(b.hasAttribute('data-task'))go(5,+b.dataset.task,true);
+ else go(+b.dataset.go,null,!b.closest('nav'))
+});
 function amount(a){return (a.some(i=>/от /i.test(i.price))?'от ':'')+a.reduce((n,i)=>n+i.cost,0).toLocaleString('ru-RU')+' ₽'}
 function totals(){
  const a=[...picked],once=a.filter(x=>!x.month&&x.cost),month=a.filter(x=>x.month&&x.cost);
@@ -105,7 +270,7 @@ function select(item,on){
 function catalog(){
  const saved=new Set([...picked].map(i=>i.key));picked.clear();items.length=0;list.replaceChildren();$('search').value='';
  const groups=new Map(),seen=new Map();
- function add(group,name,price,service='',plan=false){
+ function add(group,name,price,service='',plan=false,source=null){
   if(!name||!price)return;
   name=name.replace(/telegram mini-app/i,'Telegram Mini App').trim().replace(/\s+/g,' ');price=price.trim().replace(/\s+/g,' ');
   const key=name.toLowerCase()+' '+price;if(seen.has(key))return seen.get(key);
@@ -115,10 +280,10 @@ function catalog(){
   }
   const label=document.createElement('label'),box=document.createElement('input'),title=document.createElement('b'),copy=document.createElement('span');
   title.textContent=name;copy.append(title,price);box.type='checkbox';label.append(copy,box);groups.get(group).append(label);
-  const item={key,name,price,cost:number?Number(number[0].replace(/ /g,'')):0,month:plan||/мес/i.test(price),box,service,plan};
+  const item={source,family:group,key,name,price,cost:number?Number(number[0].replace(/ /g,'')):0,month:plan||/мес/i.test(price),box,service,plan};
   box.onchange=()=>select(item,box.checked);items.push(item);seen.set(key,item);if(saved.has(key))picked.add(item);return item
  }
- for(const p of doc.querySelectorAll('.subscription-preview-plan-top'))add('Сайт по подписке','Сайт · '+p.querySelector('strong').textContent.toUpperCase(),p.querySelector('span').textContent,'Сайт по подписке',true);
+ for(const p of doc.querySelectorAll('.subscription-preview-plan-top'))add('Сайт по подписке','Сайт · '+p.querySelector('strong').textContent.toUpperCase(),p.querySelector('span').textContent,'Сайт по подписке',true,[...doc.querySelectorAll('.subscription-plan')].find(x=>x.querySelector('h3')?.textContent.trim().toLowerCase()===p.querySelector('strong').textContent.trim().toLowerCase()));
  for(const d of doc.querySelectorAll('dialog.service-detail-dialog:not(.subscription-preview-dialog)')){
   const name=d.querySelector('h3')?.textContent;
   if(['solution-01-01','solution-01-02','solution-01-03','solution-02-01','solution-02-02','solution-02-03','solution-04-02','solution-04-04','solution-03-01'].includes(d.id))continue;
@@ -129,34 +294,19 @@ function catalog(){
   let choices=(variants.length?[]:prices).map(p=>{
    const tier=p.closest('.ai-offer-tier');
    const title=tier?.querySelector('h4')?.textContent||name;
-   return add(group,title.charAt(0).toUpperCase()+title.slice(1),p.textContent,tier?.querySelector('[data-project-service]')?.dataset.projectService||service)
+   return add(group,title.charAt(0).toUpperCase()+title.slice(1),p.textContent,tier?.querySelector('[data-project-service]')?.dataset.projectService||service,false,tier||d)
   }).filter(Boolean);
   for(const strong of variants){
    const cost=strong.nextElementSibling?.nextSibling?.textContent?.trim();
-   if(cost?.includes('₽'))choices.push(add(group,(d.id==='solution-extra-listings'?'Карты · ':'')+strong.textContent,cost,service))
+   if(cost?.includes('₽'))choices.push(add(group,(d.id==='solution-extra-listings'?'Карты · ':'')+strong.textContent,cost,service,false,strong.parentElement))
   }
   if(!choices.length){
    const matching=[...doc.querySelectorAll('.ai-offer-tier h4')].find(t=>t.textContent.trim()===name?.trim());
    if(matching)continue;
-   choices=[add(group,name,'По запросу',service)].filter(Boolean)
+   choices=[add(group,name,'По запросу',service,false,d)].filter(Boolean)
   }
-  if(!choices.length)continue;
-  if(choices.length>1){
-   const tiers=d.querySelectorAll('.ai-offer-tier, :scope > div[style]');
-   if(tiers.length===choices.length){
-    tiers.forEach((tier,i)=>{
-     const action=doc.createElement('button');action.type='button';action.className='app-estimate';action.textContent='Добавить в расчёт';
-     action.onclick=()=>{d.close();selectedOnly=false;go(2);select(choices[i],true);$('search').value='';filter();choices[i].box.closest('details').open=true;choices[i].box.scrollIntoView({block:'center'})};
-     tier.append(action)
-    });
-    continue
-   }
-  }
-  const button=doc.createElement('button');button.className='app-estimate';button.type='button';button.textContent=choices.length===1?'Добавить в расчёт':'Выбрать в расчёте';
-  button.onclick=()=>{d.close();selectedOnly=false;go(2);if(choices.length===1)select(choices[0],true);$('search').value='';filter();choices[0].box.closest('details').open=true;choices[0].box.scrollIntoView({block:'center'})};
-  d.append(button)
  }
- for(const row of doc.querySelectorAll('#pricing tr'))if(row.cells.length===2&&row.querySelector('td strong'))add('Рестораны',row.querySelector('td strong').textContent,row.cells[1].textContent,'Решения для ресторанов');
+ for(const row of doc.querySelectorAll('#pricing tr'))if(row.cells.length===2&&row.querySelector('td strong'))add('Заказы и брони',row.querySelector('td strong').textContent,row.cells[1].textContent,'Решения для ресторанов',false,row);
  sync()
 }
 function filter(){
@@ -168,7 +318,7 @@ function filter(){
 $('selected').onclick=()=>{selectedOnly=!selectedOnly;$('search').value='';sync();list.scrollTop=0};
 $('search').oninput=()=>{selectedOnly=false;sync();list.scrollTop=0};$('clear').onclick=()=>{picked.clear();sync();$('search').value='';filter()};
 $('submit').onclick=()=>{
- const f=doc.querySelector('#project-enquiry');if(!f)return;
+ const f=document.querySelector('#project-enquiry');if(!f)return;
  const {details,service}=f.elements;
  const chosen=[...picked];
  let text=details.value;if(inserted&&text.startsWith(inserted))text=text.slice(inserted.length).trimStart();
@@ -177,30 +327,20 @@ $('submit').onclick=()=>{
  service.value=chosen.length===1&&chosen[0].service||'Другое / нужна консультация';
  if(!service.value)service.value='Другое / нужна консультация';
  service.dispatchEvent(new Event('change',{bubbles:true}));inserted=prefix;details.value=prefix+'\n\n'+text;
- closeCalc();f.scrollIntoView({block:'start',behavior:'instant'})
+ go(6,null,true)
 };
-function attach(){
- const d=frame.contentDocument;if(!d?.body||d===doc)return;
- if(!d.querySelector('#business-problems')){if(d.readyState==='complete'&&d.URL!=='about:blank'){doc=null;mark(4)}return}
- doc=d;$('retry').hidden=true;
- const css=d.createElement('link');css.rel='stylesheet';css.href='/miniapp-shell.css?v=1';d.head.append(css);
- const scene=d.querySelector('#scene');
- if(scene)setTimeout(()=>{
-  if(!scene.querySelector('canvas')){scene.style.display='none';d.querySelector('.home-hero')?.style.setProperty('min-height','auto')}
- },4000);
- d.querySelectorAll('a[href*="privacy.html"],a[href*="consent.html"],a[hreflang]').forEach(a=>{a.target='_blank';a.rel='noopener'});
- catalog();
- const observer=new MutationObserver(()=>mark(active));d.querySelectorAll('dialog').forEach(el=>observer.observe(el,{attributes:true,attributeFilter:['open']}));
- d.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.href.startsWith('https://t.me/')&&window.Telegram?.WebApp?.initData){e.preventDefault();window.Telegram.WebApp.openTelegramLink(a.href)}});
- d.querySelector('#project-enquiry')?.addEventListener('reset',()=>{inserted='';picked.clear();sync()});
- let tick=false;frame.contentWindow.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;locationTab()})}},{passive:true});
- locationTab();if(waiting!==null){let i=waiting;waiting=null;go(i)}
-}
-frame.addEventListener('load',attach);
-const timer=setInterval(()=>{if(frame.contentDocument?.readyState!=='loading')attach();if(doc)clearInterval(timer)},120);
-setTimeout(()=>{clearInterval(timer);if(!doc)$('retry').hidden=false},16000);
+show(0);
+async function init(){
+ try{
+ const res=await fetch('/',{cache:'no-cache',signal:AbortSignal.timeout(18000)});if(!res.ok)throw Error(res.status);
+ const tmp=document.createElement('template');tmp.innerHTML=await res.text();
+ if(!tmp.content.querySelector('#flagship-case'))throw Error('Missing content');doc=tmp.content;catalog();profile();tasks();$('notice').hidden=true;
+ document.querySelector('#project-enquiry').addEventListener('reset',()=>{inserted='';picked.clear();sync()});
+ if(waiting)go(...waiting)
+ }catch(e){console.error(e);$('notice').hidden=true;$('retry').hidden=false}
+}init();
 window.addEventListener('DOMContentLoaded',()=>{const tg=window.Telegram?.WebApp;if(tg){
-tg.ready();
+tg.ready();greeting();
 if(tg.isVersionAtLeast('6.9'))tg.setHeaderColor('#d5bfa6');
 if(tg.isVersionAtLeast('8.0')&&typeof tg.requestFullscreen==='function'){
   tg.onEvent('fullscreenFailed',()=>{if(!tg.isFullscreen)tg.expand()});
