@@ -249,8 +249,9 @@ document.addEventListener('click',e=>{
 });
 function amount(a){return (a.some(i=>/от /i.test(i.price))?'от ':'')+a.reduce((n,i)=>n+i.cost,0).toLocaleString('ru-RU')+' ₽'}
 function totals(){
- const a=[...picked],once=a.filter(x=>!x.month&&x.cost),month=a.filter(x=>x.month&&x.cost);
- return [once.length?'Разово — '+amount(once):'',month.length?'В месяц — '+amount(month):'',a.some(x=>x.price.includes('/час'))?'За 1 час':'',a.some(x=>x.price.includes('/стр'))?'За 1 стр.':'',a.some(x=>x.plan)?'Подписка от 12 месяцев':'',a.some(x=>!x.cost)?'По запросу — уточним отдельно':''].filter(Boolean).join(' · ')
+ const a=[...picked],hasUnit=x=>/\/\s*(?:час|стр)/i.test(x.price);
+ const once=a.filter(x=>!x.month&&x.cost&&!hasUnit(x)),month=a.filter(x=>x.month&&x.cost);
+ return [once.length?'Разово — '+amount(once):'',month.length?'В месяц — '+amount(month):'',a.some(hasUnit)?'Почасовые и постраничные ставки в итог не входят: нужен объём':'',a.some(x=>x.plan)?'Подписка от 12 месяцев':'',a.some(x=>!x.cost)?'По запросу — уточним отдельно':''].filter(Boolean).join(' · ')
 }
 function sync(){
  for(const i of items)i.box.checked=picked.has(i);
